@@ -15,12 +15,21 @@ Keep one conversation and one plan per outcome. Resume the current plan before y
 
 ## Identify missing capabilities
 
+For a deployment, guide the requester through [Plan 003](../execution-plans/003-guided-deployment.md) one question at a time.
+Resume the [checkpoint](../rollout/deployment.yaml) before asking for details. Record skipped decisions in `deferred` without inventing facts.
+Distinguish the teams that advise from the teams that need [agent packages](../rollout/agent-package.yaml).
+Keep the feature walkthrough, operator, safe fallback and next contact visible, even if other answers are missing.
+
 1. Identify the target environment and customer scope. Without evidence, start with [no available services](../rollout/blank-slate.md).
 2. Compare each need with the [buildout list](../rollout/buildouts.yaml). Include partner services, controls, support and recovery.
 3. For each dependency, find the current case and verified result in that scope. Link the ID and revision in `requires`.
 4. For a missing capability, draft a separate intake and coverage sheet. Reuse one draft across dependent requests.
 5. If no responsible people or channels exist, start with the `mandate` interview. Do not simulate a submission.
 6. Hold dependent requests until the evidence applies. Before each brief, repeat the [dependency review](../rollout/blank-slate.md#verify-a-dependency-before-reuse).
+
+At rollout or after an infrastructure change, resume the [infrastructure plan](../execution-plans/002-infrastructure-rollout.md) with the requester.
+Use the [worksheet](../rollout/infrastructure.yaml) to identify each actual service, operator and trial result.
+Keep untested claims separate from verified services. Link unresolved rows to the affected buildout and name the next action.
 
 Ask the requester about priority and missing partners. Do not ask them to certify an installation.
 Dependencies in `requires` cross use cases. The local planner reports work status from the plan. It does not inspect other cases.
@@ -114,4 +123,4 @@ Use the [full coverage check](cover-use-case.md#review-the-result-together) at r
 Lead with the proposed outcome and how to measure it. Separate facts from assumptions and disagreements.
 Name who can help, why, what can start now, what must wait and any existing request references.
 End with the next decision or up to three questions. Offer the draft and the scoped briefs.
-Do not send the requester a list of all missing stations.
+For a deployment, ask one question at a time. Do not send the requester a list of all missing stations.

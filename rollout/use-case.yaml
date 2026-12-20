@@ -26,9 +26,9 @@ alignment:
 
 # Name what changes or cite the existing arrangement that still applies.
 impact:
-  infrastructure: FILL
+  infrastructure: FILL  # Link the infrastructure worksheet. Unknown stays FILL.
   data_models: FILL
-  deployment: FILL
+  deployment: FILL      # Link the Plan 003 checkpoint. A deferral is not an exception.
   maintenance: FILL
   operations: FILL
 

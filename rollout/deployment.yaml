@@ -1,0 +1,60 @@
+# Optional checkpoint for execution-plans/003-guided-deployment.md.
+# Start with any answer. FILL means unknown, never approved. Keep references, not secrets.
+# Copy the customer case ID and revision, not a prerequisite's revision.
+use_case: FILL
+revision: FILL
+environment_id: FILL
+customer: FILL
+outcome: FILL
+success: FILL  # Proposed measure. Record actual agreement and results in the use-case sheet.
+
+# Only the requested outcomes. The feature catalog supplies their prerequisites.
+# Use `python3 -m rollout.deployment --draft --target freshness-stamps` for a sample shape.
+features: {}
+#  freshness-stamps:
+#    revision: "1"
+#    trigger: FILL
+#    result: FILL
+#    on_failure: FILL
+#    trial: FILL
+#    lead: FILL
+#    operator: FILL
+#    decision_owner: FILL
+
+# Name actual contacts only when known. A team can advise without a new agent build.
+contacts:
+  sponsor: FILL
+  partner: FILL
+  product_owner: FILL
+  administration_owner: FILL
+  on_call: FILL
+agent_scope: FILL  # Which tasks need agents? Which stay manual or out of scope?
+agents: {}         # Keys: intake, engineering, administration. No activation by default.
+#  administration:
+#    builder: FILL
+#    roles: FILL
+#    package_ref: FILL    # Versioned agent-package.yaml for this team
+#    rehearsal_ref: FILL  # Result, including failures, not an authorization
+
+# Point to the authoritative records. Do not copy observations or approvals into this plan.
+records:
+  intake: FILL
+  coverage: FILL
+  infrastructure: FILL
+  feature_reviews: FILL
+  decisions: FILL
+
+pilot:
+  audience_and_window: FILL
+  version_and_steps: FILL
+  watch: FILL
+  stop_if: FILL
+  fallback_and_owner: FILL
+  recovery_test: FILL
+  handover: FILL
+
+# Key = the question ID. Value = who can resolve it and when to revisit.
+# Remove a deferral only after recording the answer or a documented scope change.
+deferred: {}
+#  environment_id: "Ask the provider after the sponsor chooses a region."
+next_review: FILL

@@ -1,0 +1,61 @@
+# Synthetic checkpoint. No platform, contact, approval, deployment or test result is implied.
+use_case: finance-window-status
+revision: "1"
+environment_id: FILL
+customer: Finance close team
+outcome: Finance can tell whether yesterday's total is current before using it.
+success: FILL
+
+features:
+  freshness-stamps:
+    revision: "1"
+    trigger: Finance opens the daily report for a specific reporting date.
+    result: Show the date, grain, watermark and freshness of that window next to the total.
+    on_failure: Never label a missing or late stamp fresh. Identify the affected window and leave healthy windows unchanged.
+    trial: Compare normal, missing, late, halted and recovered test windows with Finance.
+    lead: "Proposed: Metric Steward for serving and Reliability Engineer for monitoring."
+    operator: FILL
+    decision_owner: "Data product owner sets service targets. Named contact pending."
+  support-runbooks:
+    revision: "1"
+    trigger: A reader reports that a window marked fresh is late.
+    result: T1 checks the published procedure. T2 gathers the stamp and window for the supervisor's freshness handoff.
+    on_failure: Without a permitted record, withhold the claim. Never correct the stamp or state a value on the ticket.
+    trial: Compare a correct stale notice with a late window incorrectly marked fresh.
+    lead: "Proposed: administration supervisor."
+    operator: FILL
+    decision_owner: "Administration owner decides any new runbook step. Named contact pending."
+
+contacts:
+  sponsor: FILL
+  partner: FILL
+  product_owner: FILL
+  administration_owner: FILL
+  on_call: FILL
+agent_scope: Rehearse the serving and support paths with simulated tools first. People retain the decisions.
+agents:
+  engineering:
+    builder: FILL
+    roles: Metric Steward, serving worker, Reliability Engineer and product Supervisor.
+    package_ref: FILL
+    rehearsal_ref: FILL
+  administration:
+    builder: FILL
+    roles: Administration supervisor, T1, T2 and ticket worker.
+    package_ref: FILL
+    rehearsal_ref: FILL
+
+records: {intake: FILL, coverage: FILL, infrastructure: FILL, feature_reviews: FILL, decisions: FILL}
+pilot:
+  audience_and_window: FILL
+  version_and_steps: FILL
+  watch: Compare the displayed status with the delivery manifest and the approved cutoff.
+  stop_if: A late window appears fresh or a support reply exposes a governed value.
+  fallback_and_owner: FILL
+  recovery_test: Repeat the failing case and an unaffected daily window before any restart.
+  handover: FILL
+
+deferred:
+  success: Finance will identify the cutoff and tolerance at its next close review.
+  environment_id: Ask the platform provider after the sponsor identifies a test environment.
+next_review: Walk through a late delivery with Finance. Identify the operator and backup before scheduling a pilot.

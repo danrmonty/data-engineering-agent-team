@@ -4,6 +4,17 @@ This repository specifies three teams. The intake team turns an AI idea into a u
 
 The Markdown files define the operating rules. The Python programs check intake plans, use-case coverage, vocabulary, environment records and recorded ticket actions. They do not start agents, submit requests, connect to a warehouse or change access. An external runtime must supply the agents, tools and shared record store (the **blackboard**).
 
+## Plan a deployment
+
+Start with [Plan 003: guided deployment](execution-plans/003-guided-deployment.md). No setup or completed forms are necessary.
+
+> Help me plan a rollout using Plan 003. Ask one question at a time. Let me skip details and resume later.
+
+The Coordinator explains how each feature works, which services it needs and who will operate it.
+The [example checkpoint](rollout/deployment.example.yaml) shows a partial plan for Finance.
+The [agent package](rollout/agent-package.yaml) describes what to build and rehearse before any agent gets live tools.
+After [setup](#run-the-checks), `python3 -m rollout.deployment` suggests the first question.
+
 ## Start with an empty environment
 
 Follow the [blank-slate rollout](rollout/blank-slate.md). Start with the first customer's decision and the sponsor who can name the owners.
@@ -11,6 +22,10 @@ Each [feature buildout](rollout/buildouts.yaml) uses the same intake and 40-stat
 
 After [setup](#run-the-checks), run `python3 -m rollout.buildouts` for the full list or `python3 -m rollout.buildouts --target freshness-stamps` for one dependency chain.
 Use `python3 -m rollout.buildouts --case mandate` for the first interview.
+
+Use the [infrastructure rollout plan](execution-plans/002-infrastructure-rollout.md) to identify what supplies each capability.
+Fill the [worksheet](rollout/infrastructure.yaml) with the operator, service, trial result and next action for each gap.
+For a first support interview, run `python3 -m rollout.infrastructure --target support-entry`.
 
 ## Start a use case
 
@@ -47,6 +62,7 @@ The last command runs the same checks as [continuous integration](.github/workfl
 - `python3 environment-binding/binding_prototype.py` exercises the example binding and its failure cases.
 - `python3 environments/templates/check_templates.py` checks blank templates and a filled copy in memory.
 - `python3 tests/check_support.py` checks each [support case](tests/fixtures/support/) against the written ticket. It then compares synthetic traces with those cases. It does not evaluate a live agent.
+- `python3 -m rollout.deployment` suggests the next planning question. It does not authorize a release.
 - `python3 -m unittest discover -s tests` runs the regression tests.
 
 Each command above expects exit `0`. The suite also runs `python3 environments/templates/check_templates.py --dir environments/templates`. That directory contains blanks, so the expected result is exit `2` with `FILL` diagnostics. For a filled directory, exit `1` means the records failed validation. Only exit `0` means the records are ready.
@@ -60,6 +76,7 @@ For an individual use case, run `python3 rollout/check_use_case.py rollout/daily
 3. **Procedure:** Follow the [skill for the trigger](skills/README.md). A skill tells the assigned seat how to act. It cannot add a permission.
 4. **Environment:** The designated writers supply the [environment records](environments/templates/README.md). The [binding prototype](environment-binding/README.md) provides a test example, not production configuration.
 5. **Evidence:** Compare the [illustrative tickets](data-administration-build.current.md#illustrative-tickets) with the [product handoffs](data-agent-build.current.md#illustrative-handoffs) and trace fixtures.
+6. **Rollout:** Start with [Plan 003](execution-plans/003-guided-deployment.md). Use the feature catalog, infrastructure worksheet and agent package for the selected scope.
 
 If the documents disagree, follow the [conflict procedure](library/README.md#precedence). The [execution plan](execution-plans/001-repository-improvements.md) tracks repository changes, not operating permissions.
 

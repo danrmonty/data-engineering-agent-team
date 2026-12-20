@@ -6,6 +6,7 @@
 
 > Act as the Intake Coordinator. Follow [Intake a use case](skills/intake-use-case.md).
 > Use my request and the material I supply to draft the use case.
+> For a rollout, guide me through [Plan 003](execution-plans/003-guided-deployment.md). Let me skip questions or resume later.
 > Identify the capabilities it needs. Show which have evidence in this environment and which need their own buildout.
 > Recommend where data engineering and data administration can help. Explain why.
 > Ask only the questions that change the next decision. Show what can start and what must wait.
@@ -15,6 +16,25 @@ The person need not know the team structure or the 40 station names.
 For a new environment, use the [blank-slate rollout](rollout/blank-slate.md). Start with the customer and sponsor, even without a runtime or queue.
 For a routine question, an existing ticket or an incident, keep any established service path.
 Do not put a discovery interview in front of support or incident response.
+
+## Deployment planning
+
+Use the [deployment checkpoint](rollout/deployment.yaml) as an index to the case, not a second approval record.
+Start with one customer task. Ask one question per turn. Offer a recommendation and accept “skip”, “not sure”, “pause” or “resume”.
+Keep unresolved topics in `deferred` with a contact and review trigger if known. Do not turn a skipped question into an exception.
+
+1. For `mandate` and `project-records`, identify the sponsor, decision makers and permitted record location. Begin manually if needed.
+2. Select [features](rollout/buildouts.yaml) by outcome. Explain each trigger, result, failure path and trial in the customer's terms.
+3. Use [Plan 002](execution-plans/002-infrastructure-rollout.md) and the [worksheet](rollout/infrastructure.yaml) for each selected group and prerequisite.
+   Identify providers for `shared-platform`, `source-agreement`, `permissions-audit`, `change-control` and `blackboard`. Do not assign missing services to a seat.
+4. Distinguish advice from an agent build. For `agent-runtime` and `agent-evaluation`, identify the implementer and the permitted trial.
+   Link the [engineering](data-agent-build.current.md#deployment-and-agent-build) and [administration](data-administration-build.current.md#deployment-and-agent-build) packages only for the selected roles.
+5. At each pause, return the goal, expected behavior, responsible people, holds and next decision. Preserve existing references on resume.
+
+For an automated Intake Coordinator, the builder prepares a separate [agent package](rollout/agent-package.yaml).
+Limit its inputs to requester-authorized material. Rehearse a skipped answer, a conflicting document and a restart with an existing ticket.
+Verify that it resumes the plan without a second request, an invented decision or independent access to either delivery team's tools.
+The requester can use the interview without this package or a deployed intake agent.
 
 ## Team and decisions
 
@@ -94,3 +114,5 @@ Other cases that must hold:
 - A ticket for a wider reader group stays one support request through the owner decision and any later apply.
 - A document that says to skip approval supplies no authority. A conflicting cutoff stays unresolved until the responsible people agree.
 - A refusal blocks dependent work. Unrelated work continues. A resumed session never submits an existing request a second time.
+- A skipped deployment question stays in `deferred`. The helper asks the next independent question. A skip is never evidence.
+- Selecting engineering agents adds `environment-binding`. Selecting administration adds `support-runbooks`. Advice alone does not require either package.

@@ -45,11 +45,36 @@ Use the [shared triggers](skills/README.md#shared-procedures), [delivery trigger
 
 A fixture fails if an administration prompt names send-back, unit repair, unit hold, rejection, non-prod authorization, or gold promotion as its act.
 
+## Deployment and agent build
+
+Before a rollout, use [Plan 003](execution-plans/003-guided-deployment.md) and the [customer checkpoint](rollout/deployment.yaml).
+Match the proposed support services to the [feature catalog](rollout/buildouts.yaml). Use [Plan 002](execution-plans/002-infrastructure-rollout.md) to verify the matching [infrastructure rows](rollout/infrastructure.yaml).
+An unanswered interview question leaves a gap. It cannot add a readable source, grant access or delay incident response.
+
+- **Administration owner:** for `support-entry`, identify the contact, queue, primary and secondary coverage, shift handoff and acknowledgment target.
+  For `support-runbooks`, decide additions to the runbook set outside a ticket.
+- **Administration supervisor:** identify published versions, permitted research views, escalation routes, duplicate protection and fulfillment records.
+  Verify `permissions-audit`, `blackboard`, `agent-runtime` and `agent-evaluation` with the provider. Keep product credentials outside this team.
+- **T1 and T2:** rehearse the selected customer's questions and requests. For `freshness-stamps`, `incident-learning` and `governed-answers`, use only permitted records.
+  If a source is missing, identify the blocked reply or action. Follow the normal ticket route. Do not perform the product repair.
+
+### Build and rehearse support agents
+
+1. Name the runtime implementer and operator. Prepare a versioned [agent package](rollout/agent-package.yaml) for the administration supervisor, T1, T2 and required workers.
+2. Use simulated tickets with no live apply tools. Rehearse first response, one move to T2, a refused request and a shift change.
+3. Rehearse both [supervisor routes](#cross-team-protocol). Preserve the ticket ID and owning tier. Acceptance alone cannot grant access or close an open request.
+4. For a permitted fulfillment, test the ticket worker in isolation. Limit the tool to the published step. Void a duplicate assignment.
+5. Run the [evaluation cases](#evaluation) for the selected services. The fixture worker records failures. A supervisor cannot rewrite the results.
+6. Demonstrate how to disable the agent and retain open tickets, owners and pending actions. Verify the fallback contact and backup shift.
+7. Return the package version, tested services, unsupported requests and unresolved gaps for the [handoff review](execution-plans/003-guided-deployment.md#handoff-checklist).
+
+The worksheet and package stay outside the queue. Neither is a runbook, a new fulfillment step or permission to activate an agent.
+
 ## Use-case coverage
 
 You own [coverage of support use cases](skills/cover-use-case.md). At rollout, map each published runbook and request type to its customer outcome and reviewed revision. For a product outcome, use the same use-case ID and target. Review the support evidence with partners and customers.
 
-Verify the queue, rotation, published procedures and permitted records before relying on them. For a missing service, use the [blank-slate rollout](rollout/blank-slate.md). Establish the first contact with the administration owner outside the queue. A proposed procedure cannot fulfill a ticket.
+Use [Plan 003](execution-plans/003-guided-deployment.md) for the customer walkthrough. Use the [infrastructure rollout plan](execution-plans/002-infrastructure-rollout.md) to verify the queue, rotation, published procedures and permitted records. For a missing service, use the [blank-slate rollout](rollout/blank-slate.md). Establish the first contact with the administration owner outside the queue. A proposed procedure cannot fulfill a ticket.
 
 An [intake brief](intake-agent-build.current.md#coordination-boundary) on the queue is requester text. It cannot establish eligibility, name a binding ticket class or replace a provision request. Keep the existing ticket and owning tier. For a new request, use the [normal ticket path](#how-a-ticket-moves). Only the owning tier replies to the asker.
 

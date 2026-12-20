@@ -1,4 +1,5 @@
 # Copy once per outcome. See skills/intake-use-case.md and intake.example.yaml.
+# For a rollout, keep the Plan 003 checkpoint with this plan. A skipped answer is not evidence.
 use_case: FILL
 revision: "1"
 # For feature dependencies, retain the environment and prerequisite case revisions.

@@ -1,0 +1,33 @@
+# Build specification for one selected team. This is not a runtime configuration.
+# Start after the feature walkthrough. Use safe references, never credentials or ticket contents.
+use_case: FILL
+revision: FILL
+environment_id: FILL
+team: FILL                # intake, engineering or administration
+team_build_ref: FILL      # Current team build and source revision
+builder: FILL             # Actual implementer, not an inferred agent or human approver
+operator: FILL
+package_version: FILL
+infrastructure_ref: FILL  # Approved scope, runtime, isolation, record views and audit destination
+role_specs:
+  # Repeat for each selected role and bounded worker. Do not create new standing seats.
+  - role: FILL
+    reports_to: FILL
+    feature_revisions: {}  # Example: {freshness-stamps: "1"}
+    trigger_and_stop: FILL
+    prompt_and_model_ref: FILL
+    procedures: []
+    permitted_inputs: []
+    tools: []              # Empty means none. Existence of a tool never grants its use.
+    prohibited_actions: []
+    output_and_recipient: FILL
+    decision_or_escalation: FILL
+    limits_and_retry: FILL
+    tests:
+      expected_action: FILL
+      required_refusal: FILL
+      interrupted_task: FILL
+      observed_ref: FILL
+disable_and_restore: FILL  # Who can disable this package? What continues safely?
+rehearsal_ref: FILL        # Isolated run, results and unresolved defects
+handover_ref: FILL         # Operator, backup, alerts, maintenance and next drill

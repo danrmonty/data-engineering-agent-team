@@ -55,11 +55,40 @@ Use the [shared triggers](skills/README.md#shared-procedures), [delivery trigger
 
 A fixture fails if a versioned prompt names an act that is not the act on that row of `skills/route-act.md`.
 
+## Deployment and agent build
+
+Before a rollout, use [Plan 003](execution-plans/003-guided-deployment.md) and the [customer checkpoint](rollout/deployment.yaml).
+The Supervisor matches each requested outcome to the [feature catalog](rollout/buildouts.yaml) and its prerequisites.
+Use the matching [infrastructure questions](rollout/infrastructure.yaml) under [Plan 002](execution-plans/002-infrastructure-rollout.md).
+Return missing inputs, the affected action and a retest to the requester. Continue independent design work.
+
+For each selected feature, the responsible seat supplies the proposed behavior, operator, limits, failure response and acceptance test.
+The following groups describe contributions, not new decision rights:
+
+- **Architect:** `source-agreement`, `contracts` and `domain-models`. Identify the authoritative feed, shared keys, grain and schema compatibility tests.
+- **Analytics Engineer:** `domain-models`, `lineage` and `change-control`. Match versioned transforms and tests to the approved design. Verify lineage at landing.
+- **Platform Engineer:** `shared-platform`, `ingestion`, `streaming`, `cost-maintenance` and `release-control`. Verify provider capacity, retries, checkpoints, change windows, rollback and promotion controls.
+- **Metric Steward:** `metric-store`, `catalog`, `snapshots`, `freshness-stamps`, `calendar-reports` and `governed-answers`. Demonstrate the correct definition, audience, period and failure behavior.
+- **Reliability Engineer:** `quality-gates`, `quarantine`, `service-objectives`, `replay` and `incident-learning`. Rehearse failed checks, paging, containment and recovery. Preserve healthy windows.
+- **Supervisor:** coordinate `blackboard`, `permissions-audit`, `agent-runtime`, `agent-evaluation` and `environment-binding` with the providers and designated writers.
+  For `delay-catalog`, verify one owner notice per opening, not one per request.
+
+### Build and rehearse product agents
+
+1. Name the runtime implementer and operator. Prepare a versioned [agent package](rollout/agent-package.yaml) for the selected scope.
+2. Configure the Supervisor and the five [standing roles](#standing-seats) as defined. Enable only the needed tasks. Use temporary [workers](#spawned-workers) for bounded work.
+3. Start with simulated tools. Rehearse a refused decision, a failed quality gate, a stale window and an interrupted release.
+4. Test the actual role boundaries. Reliability orders a halt, the Release worker stops promotion and the serving worker stamps the affected surface.
+5. Before live integration, verify [environment records](environments/templates/README.md), approved tool boundaries and the [evaluation results](#evaluation). Keep unresolved credential scopes unassigned.
+6. Return the tested version, remaining holds, monitoring route and recovery owner for the [handoff review](execution-plans/003-guided-deployment.md#handoff-checklist).
+
+No agent package authorizes a non-production product build, promotion, replay or new access. Use the existing decision path for each act.
+
 ## Use-case coverage
 
 You own [coverage of every product use case](skills/cover-use-case.md), from initial rollout through operation. Include infrastructure, data models, deployments, scheduled maintenance and incident recovery. For shared platform dependencies, cite the partner's commitment and evidence.
 
-The duties below describe required behavior, not installed services. Before relying on a capability, verify it in the target environment. For each gap, link or start a [feature buildout](rollout/blank-slate.md). Keep dependent work on hold. Shared infrastructure and shared models remain provider responsibilities.
+The duties below describe required behavior, not installed services. Use [Plan 003](execution-plans/003-guided-deployment.md) for the customer walkthrough. Use the [infrastructure rollout plan](execution-plans/002-infrastructure-rollout.md) to verify each capability in the target environment. For each gap, link or start a [feature buildout](rollout/blank-slate.md). Keep dependent work on hold. Shared infrastructure and shared models remain provider responsibilities.
 
 For new project work, you receive the [intake brief](intake-agent-build.current.md#coordination-boundary). The Supervisor matches the use-case ID, revision and request to existing work before assigning seats. The brief proposes scope, not authorization. For work already on a support ticket, follow the [administration seam](#data-administration-seam) instead. Do not start a duplicate assignment.
 

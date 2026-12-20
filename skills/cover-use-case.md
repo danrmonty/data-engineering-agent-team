@@ -9,6 +9,10 @@ The reviews below translate the map into data engineering work.
 
 ## Start or reuse a record
 
+For deployments, link the [Plan 003 checkpoint](../rollout/deployment.yaml) in `impact.deployment` and the infrastructure worksheet in `impact.infrastructure`.
+Use the [handoff checklist](../execution-plans/003-guided-deployment.md#handoff-checklist) before live use. A deferral is not a station exception.
+Include each agent package and version in `applies_to` once it exists. Keep future pilot results unknown until observed.
+
 1. At rollout, identify required capabilities with the first customer. Follow the [blank-slate procedure](../rollout/blank-slate.md) for each unverified capability.
 2. For a new outcome, start a record with a stable ID. Include internal and partner-supplied features.
 3. For a change, start a new revision. Keep the prior evidence only where the scope and assumptions still match.

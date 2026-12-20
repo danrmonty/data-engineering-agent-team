@@ -1,5 +1,8 @@
 # Start with no services
 
+For a guided conversation, start with [Plan 003](../execution-plans/003-guided-deployment.md).
+Use this feature plan for the dependencies behind each selected outcome. Return unresolved decisions to the [checkpoint](deployment.yaml).
+
 A **feature buildout** is a use case for a capability that a customer, partner or operator needs.
 It uses the [intake interview](../skills/intake-use-case.md) and [six rollout reviews](../skills/cover-use-case.md#review-the-six-stages).
 The [buildout list](buildouts.yaml) describes proposed outcomes, not installed services. A role description states a duty. It does not prove that anyone can perform it.
@@ -44,7 +47,10 @@ Each buildout has its own six reviews. Its position in the list is not a rollout
 - **Customer delivery:** select the required reports, streaming or governed answers. A periodic report does not require a conversational agent.
 
 For each request, compare its needs with the list. Include infrastructure, data models, deployment, maintenance and operations.
+Use the [infrastructure rollout plan](../execution-plans/002-infrastructure-rollout.md) to identify the provider, service and proof for each selected dependency.
+Run `python3 -m rollout.infrastructure --target freshness-stamps` for an example interview. Keep the worksheet with the customer case.
 Link the existing case for each shared outcome. For a missing outcome, add a buildout with a stable ID, source, question, trial and prerequisites.
+For a new buildout, add its infrastructure questions and gap instructions to the [worksheet](infrastructure.yaml) under the same ID.
 Use `manual` for human or provider work. Otherwise name each team's contribution and the existing entry route (`product` by default).
 Do not assign shared storage, compute or shared models to product staff.
 
