@@ -1,17 +1,25 @@
 # Cover a use case
 
-Use this procedure at team rollout, for each new use case, and after a change to an existing one.
+Use this procedure for a customer outcome at team rollout, for each new customer outcome, and after a change to an existing one.
 One use case is one customer outcome. A pipeline, a dashboard and a support runbook can serve the same outcome.
 
 Limestone Digital's [AI Transformation Map](https://limestonedigital.com/ai-transformation-map) has six lines and 40 stations. See the [saved image](../rollout/source-map.png).
 The [editable record](../rollout/use-case.yaml) keeps the original station names. Each ID combines the line letter and station number.
 The reviews below translate the map into data engineering work.
 
+For a feature buildout or an infrastructure item, the map is a guideline. Use the listed stations as interview prompts.
+The required intersections are [handoffs](../library/in-force/handoff-packet.md) and recommendations.
+A recommendation is not a commitment. Other stations are worth considering when they change the next decision.
+Do not open a six-stage deployment plan for each feature or infrastructure item.
+Keep [human gates](../library/data-eng/in-force/human-gate.md), access rules and live controls mandatory.
+Feature reuse depends on [scoped evidence](../rollout/blank-slate.md#verify-a-dependency-before-reuse), not on 40 completed stations.
+
 ## Start or reuse a record
 
-For deployments, link the [Plan 003 checkpoint](../rollout/deployment.yaml) in `impact.deployment` and the infrastructure worksheet in `impact.infrastructure`.
+For a customer deployment, link the [Plan 003 checkpoint](../rollout/deployment.yaml) in `impact.deployment` and the infrastructure worksheet in `impact.infrastructure`.
 Use the [handoff checklist](../execution-plans/003-guided-deployment.md#handoff-checklist) before live use. A deferral is not a station exception.
 Include each agent package and version in `applies_to` once it exists. Keep future pilot results unknown until observed.
+A feature or infrastructure record can keep the same sheet. Fill only the stations that change the next decision.
 
 1. At rollout, identify required capabilities with the first customer. Follow the [blank-slate procedure](../rollout/blank-slate.md) for each unverified capability.
 2. For a new outcome, start a record with a stable ID. Include internal and partner-supplied features.
@@ -88,14 +96,15 @@ Follow the affected line to other dependent decisions.
 
 ## Review the result together
 
-Run the checker from the repository root. Replace the [synthetic example](../rollout/daily-close.example.yaml) with the path to your record.
+Run the checker from the repository root. Replace the [synthetic example](../rollout/daily-close.example.yaml) with the path to your customer record.
 
 ```bash
 python3 rollout/check_use_case.py rollout/daily-close.example.yaml
 ```
 
 Exit `0` means that the required fields and all 40 stations have entries. The checker cannot verify the cited evidence or agreement.
-If the check fails, correct the reported gaps before you claim full coverage.
+If the check fails, correct the reported gaps before you claim full coverage of a customer outcome.
+A failed coverage check does not by itself block feature reuse. Reuse uses the [availability review](../rollout/blank-slate.md#verify-a-dependency-before-reuse).
 
 Review the evidence with the representatives. Record the recommendation, its reason and the next review.
 If the target fails or a disagreement remains, do not recommend expansion.

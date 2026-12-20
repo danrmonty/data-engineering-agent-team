@@ -72,7 +72,8 @@ The worksheet and package stay outside the queue. Neither is a runbook, a new fu
 
 ## Use-case coverage
 
-You own [coverage of support use cases](skills/cover-use-case.md). At rollout, map each published runbook and request type to its customer outcome and reviewed revision. For a product outcome, use the same use-case ID and target. Review the support evidence with partners and customers.
+You own [coverage of support customer outcomes](skills/cover-use-case.md). At rollout, map each published runbook and request type to its customer outcome and reviewed revision. For a product outcome, use the same use-case ID and target. Review the support evidence with partners and customers.
+For a feature or infrastructure item, use the map as a guideline. Keep the handoff, the recommendation and the live controls.
 
 Use [Plan 003](execution-plans/003-guided-deployment.md) for the customer walkthrough. Use the [infrastructure rollout plan](execution-plans/002-infrastructure-rollout.md) to verify the queue, rotation, published procedures and permitted records. For a missing service, use the [blank-slate rollout](rollout/blank-slate.md). Establish the first contact with the administration owner outside the queue. A proposed procedure cannot fulfill a ticket.
 

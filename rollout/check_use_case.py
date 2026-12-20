@@ -14,64 +14,92 @@ STATIONS = {
     )
     for number in range(first, last + 1)
 }
+PLACEHOLDERS = ("", "fill", "tbd", "n/a", "not applicable", "done")
+
+
+def _require(errors, record, path, *fields):
+    if not isinstance(record, dict):
+        errors.append(f"{path}: expected a mapping")
+        return
+    for field in fields:
+        value = record.get(field)
+        if not isinstance(value, str) or value.strip().casefold() in PLACEHOLDERS:
+            errors.append(f"{path}.{field}: supply text instead of a blank or placeholder")
+
+
+def _require_entries(errors, entries, path, *fields):
+    if not isinstance(entries, list) or not entries:
+        errors.append(f"{path}: expected at least one entry")
+        return
+    for index, entry in enumerate(entries):
+        _require(errors, entry, f"{path}[{index}]", *fields)
+
+
+def availability_errors(case: object) -> list[str]:
+    """Reuse needs scoped trial evidence and a decision. Station coverage is separate."""
+    if not isinstance(case, dict):
+        return ["expected a use-case mapping"]
+    errors = []
+    _require(errors, case, "case", "use_case", "revision", "environment_id", "outcome")
+    _require_entries(errors, case.get("applies_to"), "applies_to", "id", "version")
+    _require(errors, case.get("measure"), "measure", "target", "observed")
+    measure = case.get("measure")
+    if isinstance(measure, dict) and str(measure.get("target")).strip().lower().startswith("proposed trial:"):
+        errors.append("measure.target: replace the proposed trial with the agreed target")
+    if "requires" not in case or not isinstance(case.get("requires"), dict):
+        errors.append("requires: map prerequisite case IDs to their revisions")
+    else:
+        for key in case["requires"]:
+            _require(errors, case["requires"], "requires", key)
+    result = case.get("review")
+    _require(errors, result, "review", "recommendation", "verification_ref", "decision_ref")
+    if isinstance(result, dict):
+        if result.get("available") is not True:
+            errors.append("review.available: reuse needs an explicit true decision")
+        decision, _, reason = str(result.get("recommendation")).partition(":")
+        if decision.strip().lower() not in ("maintain", "expand"):
+            errors.append("review.recommendation: availability needs 'Maintain:' or 'Expand:' and a reason")
+        _require(errors, {"reason": reason}, "review.recommendation", "reason")
+    return errors
 
 
 def validate(case: object) -> list[str]:
     if not isinstance(case, dict):
         return ["expected a use-case mapping"]
     errors = []
-
-    def require(record, path, *fields):
-        if not isinstance(record, dict):
-            errors.append(f"{path}: expected a mapping")
-            return
-        for field in fields:
-            value = record.get(field)
-            if not isinstance(value, str) or value.strip().casefold() in (
-                "", "fill", "tbd", "n/a", "not applicable", "done",
-            ):
-                errors.append(f"{path}.{field}: supply text instead of a blank or placeholder")
-
-    def require_entries(entries, path, *fields):
-        if not isinstance(entries, list) or not entries:
-            errors.append(f"{path}: expected at least one entry")
-            return
-        for index, entry in enumerate(entries):
-            require(entry, f"{path}[{index}]", *fields)
-
-    require(case, "case", "use_case", "revision", "outcome")
-    require_entries(case.get("applies_to"), "applies_to", "id", "version")
-    require(case.get("measure"), "measure", "baseline", "target", "window", "source", "observed")
-    require(
-        case.get("impact"), "impact", "infrastructure", "data_models", "deployment",
+    _require(errors, case, "case", "use_case", "revision", "outcome")
+    _require_entries(errors, case.get("applies_to"), "applies_to", "id", "version")
+    _require(errors, case.get("measure"), "measure", "baseline", "target", "window", "source", "observed")
+    _require(
+        errors, case.get("impact"), "impact", "infrastructure", "data_models", "deployment",
         "maintenance", "operations",
     )
-    require(case.get("review"), "review", "recommendation", "next_review")
+    _require(errors, case.get("review"), "review", "recommendation", "next_review")
     if "requires" in case:
-        require(case, "case", "environment_id")
+        _require(errors, case, "case", "environment_id")
         if not isinstance(case["requires"], dict):
             errors.append("requires: map prerequisite case IDs to their revisions")
         else:
             for key in case["requires"]:
-                require(case["requires"], "requires", key)
+                _require(errors, case["requires"], "requires", key)
         result = case.get("review")
         if isinstance(result, dict) and result.get("available") is True:
-            require(result, "review", "verification_ref", "decision_ref")
+            _require(errors, result, "review", "verification_ref", "decision_ref")
             measure = case.get("measure")
             if isinstance(measure, dict) and str(measure.get("target")).strip().lower().startswith("proposed trial:"):
                 errors.append("measure.target: replace the proposed trial with the agreed target")
             decision, _, reason = str(result.get("recommendation")).partition(":")
             if decision.strip().lower() not in ("maintain", "expand"):
                 errors.append("review.recommendation: availability needs 'Maintain:' or 'Expand:' and a reason")
-            require({"reason": reason}, "review.recommendation", "reason")
+            _require(errors, {"reason": reason}, "review.recommendation", "reason")
 
     alignment = case.get("alignment")
     if not isinstance(alignment, dict):
         errors.append("alignment: expected a mapping")
     else:
         for group in ("team", "partners", "customers"):
-            require_entries(
-                alignment.get(group), f"alignment.{group}", "representative", "commitment", "agreement",
+            _require_entries(
+                errors, alignment.get(group), f"alignment.{group}", "representative", "commitment", "agreement",
             )
 
     stations = case.get("stations")
@@ -86,9 +114,9 @@ def validate(case: object) -> list[str]:
         if station in seen:
             errors.append(f"{station}: duplicate station")
         seen.add(station)
-        require(row, station, "owner", "evidence")
+        _require(errors, row, station, "owner", "evidence")
         if "reason" in row or "revisit" in row:
-            require(row, station, "reason", "revisit")
+            _require(errors, row, station, "reason", "revisit")
     for station in sorted(STATIONS - seen):
         errors.append(f"{station}: missing station")
     return errors

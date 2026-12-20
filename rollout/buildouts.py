@@ -1,4 +1,4 @@
-"""Order feature intakes and print a starter plan or coverage sheet. No writes."""
+"""Order feature intakes and print a starter plan or optional coverage sheet. No writes."""
 
 import argparse
 from graphlib import CycleError, TopologicalSorter
@@ -8,7 +8,7 @@ import sys
 
 import yaml
 
-from rollout.check_use_case import STATIONS, validate
+from rollout.check_use_case import STATIONS, availability_errors
 from rollout.plan_intake import ENTRY_TEAM, entries, review, text
 
 
@@ -81,7 +81,7 @@ def available_features(features, sheets, environment):
         return available
     for key, feature in features.items():
         sheet = sheets.get(key)
-        if not sheet or validate(sheet):
+        if not sheet or availability_errors(sheet):
             continue
         if sheet.get("environment_id") != environment or sheet["use_case"] != key:
             continue
@@ -143,7 +143,7 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--case", help="Print this feature's intake plan instead of the inventory")
     selection.add_argument("--target", help="List only this feature and its prerequisites")
-    parser.add_argument("--draft", action="store_true", help="With --case, print its 40-station sheet")
+    parser.add_argument("--draft", action="store_true", help="With --case, print an optional coverage sheet")
     parser.add_argument("--environment", help="Target environment ID, not a deployment command")
     parser.add_argument("--records", type=Path, help="Directory of reviewed <use_case>.yaml sheets")
     args = parser.parse_args()

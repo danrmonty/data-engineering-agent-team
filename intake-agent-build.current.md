@@ -94,7 +94,8 @@ Without an authorized channel, give the requester the brief to submit. Never cla
 Keep the [intake plan](rollout/intake.yaml) and the [use-case sheet](rollout/use-case.yaml) together in controlled project records.
 Until an approved location exists, return a non-sensitive draft to the requester. Never claim that another session can retrieve it.
 Use the same ID and revision. The plan preserves what people reported, assumptions, pending decisions and the work list.
-The sheet preserves the goal and evidence across all 40 stations. Each team still owns its coverage.
+For a customer outcome, the sheet preserves the goal and evidence across all 40 stations. Each team still owns its coverage.
+For a feature or infrastructure item, keep scoped evidence, the handoff and the recommendation. The map is a guideline.
 
 At each review, reconcile the open requests with actual responses. Report the next action, owner and review trigger.
 An accepted request is not delivery. A completed task is not customer acceptance.

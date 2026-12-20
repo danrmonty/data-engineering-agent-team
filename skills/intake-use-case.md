@@ -23,7 +23,7 @@ Keep the feature walkthrough, operator, safe fallback and next contact visible, 
 1. Identify the target environment and customer scope. Without evidence, start with [no available services](../rollout/blank-slate.md).
 2. Compare each need with the [buildout list](../rollout/buildouts.yaml). Include partner services, controls, support and recovery.
 3. For each dependency, find the current case and verified result in that scope. Link the ID and revision in `requires`.
-4. For a missing capability, draft a separate intake and coverage sheet. Reuse one draft across dependent requests.
+4. For a missing capability, draft a separate intake and evidence sheet. Reuse one draft across dependent requests. Use the map as a guideline.
 5. If no responsible people or channels exist, start with the `mandate` interview. Do not simulate a submission.
 6. Hold dependent requests until the evidence applies. Before each brief, repeat the [dependency review](../rollout/blank-slate.md#verify-a-dependency-before-reuse).
 

@@ -12,7 +12,7 @@ import yaml
 from rollout.buildouts import (
     CATALOG, available_features, for_target, intake, ordered_features, requirements,
 )
-from rollout.check_use_case import STATIONS, validate
+from rollout.check_use_case import STATIONS, availability_errors, validate
 from rollout.plan_intake import TEMPLATE, review
 
 
@@ -53,7 +53,7 @@ class BuildoutTests(unittest.TestCase):
         self.assertIn("sponsor", plan["next_review"])
         self.assertIn("customer", plan["next_review"])
 
-    def test_all_proposals_use_the_same_intake_and_full_coverage(self):
+    def test_all_proposals_use_the_same_intake_and_optional_coverage_sheet(self):
         earlier = set()
         for key, feature in self.features.items():
             with self.subTest(key=key):
@@ -145,10 +145,10 @@ class BuildoutTests(unittest.TestCase):
         sheet["measure"]["target"] = "Proposed trial: not agreed"
         self.assertFalse(available_features(self.features, {"mandate": sheet}, "test"))
 
-    def test_prerequisites_must_match_scope_revision_and_coverage(self):
+    def test_prerequisites_must_match_scope_and_revision(self):
         for change in (
             {"environment_id": "different"}, {"use_case": "different"}, {"revision": "2"},
-            {"stations": []}, {"requires": {"unknown": "1"}},
+            {"requires": {"unknown": "1"}},
         ):
             with self.subTest(change=change):
                 sheet = {**self.evidence("mandate"), **change}
@@ -156,6 +156,18 @@ class BuildoutTests(unittest.TestCase):
         sheets = {key: self.evidence(key) for key in ("mandate", "project-records")}
         sheets["project-records"]["requires"]["mandate"] = "0"
         self.assertEqual(available_features(self.features, sheets, "test"), {"mandate"})
+
+    def test_reuse_does_not_require_forty_stations(self):
+        sheet = self.evidence("mandate")
+        sheet["stations"] = []
+        del sheet["alignment"]
+        del sheet["impact"]
+        self.assertTrue(validate(sheet))
+        self.assertEqual(availability_errors(sheet), [])
+        self.assertEqual(available_features(self.features, {"mandate": sheet}, "test"), {"mandate"})
+        sheet["measure"]["observed"] = "FILL"
+        self.assertTrue(availability_errors(sheet))
+        self.assertFalse(available_features(self.features, {"mandate": sheet}, "test"))
 
     def test_withdrawal_blocks_dependents_but_not_independent_work(self):
         features = for_target(self.features, "freshness-stamps")

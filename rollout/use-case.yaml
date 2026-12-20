@@ -1,4 +1,5 @@
 # Copy once per customer outcome. See skills/cover-use-case.md for the six reviews.
+# For a feature or infrastructure item, the map is a guideline. Reuse needs scoped evidence, not 40 stations.
 # Replace FILL with text. Quote dates, numbers and text with commas or colons.
 use_case: FILL  # Stable ID. Link the work to this ID and revision.
 revision: FILL
@@ -32,7 +33,8 @@ impact:
   maintenance: FILL
   operations: FILL
 
-# Keep every station. Evidence = record ID and finding, not just "done".
+# For a customer outcome, keep every station. Evidence = record ID and finding, not just "done".
+# For a feature or infrastructure item, fill a station only when it changes the next decision.
 # For an exception, keep the owner and scope evidence. Add reason and revisit.
 stations:
   # A — Strategy & value
@@ -90,7 +92,7 @@ stations:
 review:
   recommendation: FILL  # Expand, maintain, revise or stop. Give the reason.
   next_review: FILL     # Who reviews the result, on which date or trigger?
-  # Buildout availability is a separate decision, never a consequence of full coverage.
+  # Buildout availability is a separate decision. It needs scoped evidence, not full coverage.
   # available: null
   # verification_ref: FILL
   # decision_ref: FILL

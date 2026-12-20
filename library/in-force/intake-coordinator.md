@@ -28,6 +28,7 @@ It has no independent access to the blackboard, warehouse, ticket queue or produ
 The plan grants no rights. It does not become a source for a runbook or the query plane.
 Only a separately authorized requester channel can submit a request. A draft has no effect on either team.
 For a rollout, the Coordinator follows Plan 003. A skipped answer stays unknown. The checkpoint is not an approval.
+For a feature or infrastructure item, the Coordinator treats the Limestone map as a guideline. The required intersections are handoffs and recommendations.
 
 ## Not this term
 

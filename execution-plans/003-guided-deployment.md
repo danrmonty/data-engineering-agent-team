@@ -43,7 +43,7 @@ Ask: **Who needs the result first? How will they know it helped?**
 Use the [intake interview](../skills/intake-use-case.md) to extract facts, sources, conflicts and contact limits.
 Ask where engineering or support can help only if it changes the work. If the requester has no preference, propose the smallest team.
 
-Keep one [intake plan](../rollout/intake.yaml) and [coverage sheet](../rollout/use-case.yaml) per outcome.
+Keep one [intake plan](../rollout/intake.yaml) and [evidence sheet](../rollout/use-case.yaml) per outcome. For a customer outcome, that sheet can hold the full coverage review.
 Use their case ID and revision in the checkpoint. Keep separate copies for each environment. Never use a test result as proof for production.
 If nobody can identify the owner, start the [mandate conversation](../rollout/blank-slate.md#first-conversation). Do not assume a queue exists.
 
@@ -53,9 +53,10 @@ Ask: **What starts the task? What should the customer see when it works or fails
 
 For each selected outcome, put a short walkthrough in `features`. Use the [feature catalog](../rollout/buildouts.yaml) for the proposed result and trial.
 Identify the input and its permitted use, the rule or transformation, the output and its audience. Include one counterexample.
-Name the delivery lead, operator and decision owner. List separate decisions separately. Keep the actual agreement in the coverage sheet.
+Name the delivery lead, operator and decision owner. List separate decisions separately. Keep the actual agreement in the evidence sheet.
 
-Follow the [feature plan](../rollout/blank-slate.md#select-the-smallest-set-for-the-customer) through the prerequisites. Reuse matching reviews. Do not start every buildout.
+Follow the [feature plan](../rollout/blank-slate.md#select-the-smallest-set-for-the-customer) through the prerequisites. Reuse matching evidence. Do not start every buildout.
+Do not force this six-stage walkthrough onto each feature or infrastructure item. For those items, keep the handoff, the recommendation and the live controls.
 Use [Plan 002](002-infrastructure-rollout.md) to ask the operator which service supplies each need, how it is isolated and how it recovers.
 Record the actual service, owner, test and next action in the [infrastructure worksheet](../rollout/infrastructure.yaml).
 An untested tool name is a lead, not proof.
@@ -129,8 +130,10 @@ For agent activation, use the authorized runtime operator and the approved packa
 ## 6. Expand, maintain, revise or stop
 
 Review the measured result with the customer, partners and teams. Resolve disagreements or record them.
-Complete the [six reviews and all 40 stations](../skills/cover-use-case.md#review-the-six-stages) for the customer case and each applicable buildout.
-Record justified exceptions, the recommendation, handover evidence and next review. A complete form does not justify expansion after a failed trial.
+For the customer case, use the [map](../skills/cover-use-case.md#review-the-six-stages) as the coverage review.
+For each applicable feature or infrastructure item, keep the handoff, the recommendation and the scoped availability evidence.
+Do not require a six-stage plan or 40 completed stations for each of those items.
+Record the recommendation, handover evidence and next review. A complete form does not justify expansion after a failed trial.
 After a material change, preserve the previous revision. Revisit affected dependencies, agent tests and connected stations.
 
 ## Example: a late Finance report

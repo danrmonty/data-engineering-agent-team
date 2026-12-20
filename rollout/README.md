@@ -8,7 +8,7 @@ For each team that needs agents, prepare an [agent package](agent-package.yaml) 
 The [saved image](source-map.png) is a screenshot of that map.
 
 For a new environment, start with the [blank-slate rollout](blank-slate.md).
-The [feature list](buildouts.yaml) supplies candidates for the same intake and coverage records. It is not a service inventory.
+The [feature list](buildouts.yaml) supplies candidates for intake and scoped evidence. The map is a guideline for those features. It is not a service inventory.
 Use the [infrastructure plan](../execution-plans/002-infrastructure-rollout.md) and [worksheet](infrastructure.yaml) to identify services, verify evidence and route gaps.
 
 For a new request, start with the [Intake Coordinator](../intake-agent-build.current.md).

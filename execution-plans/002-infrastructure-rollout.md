@@ -11,6 +11,8 @@ Ask one question at a time during the guided interview. Record skipped items as 
 Use this plan to answer three questions: What supplies each required capability here? Who operates it? What stops without it?
 The [feature catalog](../rollout/buildouts.yaml) describes customer outcomes. The worksheet identifies the services, controls and people each outcome needs.
 One service can meet several needs. A separate question does not mean a separate purchase.
+The [Limestone map](../skills/cover-use-case.md) is a guideline for each infrastructure item. Do not open a six-stage deployment plan for each row.
+Keep handoffs, recommendations, human gates, access rules and live controls in force.
 
 ## Start the interview
 
@@ -130,7 +132,7 @@ It does not edit records, change feature availability or authorize a release.
 
 - [ ] Return the verified scope, unresolved rows, held work, next contact and review trigger to the requester.
 - [ ] Link the worksheet revision in the [use-case sheet](../rollout/use-case.yaml) under `impact.infrastructure`. Record effects on models, deployment, maintenance and operations.
-- [ ] Review the affected [stations and shared stops](../skills/cover-use-case.md#review-the-six-stages) with the team, partners and customers. Keep the full 40-station review for each buildout.
+- [ ] Record the handoff and recommendation for each affected team or provider. Use the [map](../skills/cover-use-case.md#review-the-six-stages) as a guideline for stations that change the next decision.
 - [ ] Ask the designated writers to update applicable environment records. Keep `credential_scope: unassigned` and the layout proposal separate and unapplied.
 - [ ] Before binding publication, [validate the full environment directory](../environments/templates/README.md#prove-the-records). A scoped worksheet cannot substitute for missing sections.
 - [ ] Repeat the [availability review](../rollout/blank-slate.md#verify-a-dependency-before-reuse) for the same environment and revisions. Only the responsible decision makers can accept the result.

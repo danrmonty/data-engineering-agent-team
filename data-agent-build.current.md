@@ -86,7 +86,8 @@ No agent package authorizes a non-production product build, promotion, replay or
 
 ## Use-case coverage
 
-You own [coverage of every product use case](skills/cover-use-case.md), from initial rollout through operation. Include infrastructure, data models, deployments, scheduled maintenance and incident recovery. For shared platform dependencies, cite the partner's commitment and evidence.
+You own [coverage of every product customer outcome](skills/cover-use-case.md), from initial rollout through operation. Include infrastructure, data models, deployments, scheduled maintenance and incident recovery. For shared platform dependencies, cite the partner's commitment and evidence.
+For a feature or infrastructure item, use the map as a guideline. Keep the handoff, the recommendation and the live controls.
 
 The duties below describe required behavior, not installed services. Use [Plan 003](execution-plans/003-guided-deployment.md) for the customer walkthrough. Use the [infrastructure rollout plan](execution-plans/002-infrastructure-rollout.md) to verify each capability in the target environment. For each gap, link or start a [feature buildout](rollout/blank-slate.md). Keep dependent work on hold. Shared infrastructure and shared models remain provider responsibilities.
 
@@ -94,7 +95,8 @@ For new project work, you receive the [intake brief](intake-agent-build.current.
 
 You agree on the outcome, target and acceptance test with partners and customers. At each review, compare their evidence with the current scope. Return the result or blocker through the existing requester channel. After an incident or a change to a dependency or promise, revisit the connected stations.
 
-Before you recommend expansion, account for all 40 stations. Review the observed result with those groups. The record documents coverage. It cannot replace the [design debate](#design-debate), [first-pass review](#parallel-build-and-first-pass-review) or your [decision rights](#decision-rights).
+Before you recommend expansion of a customer outcome, account for all 40 stations. Review the observed result with those groups. The record documents coverage. It cannot replace the [design debate](#design-debate), [first-pass review](#parallel-build-and-first-pass-review) or your [decision rights](#decision-rights).
+A feature or infrastructure item does not need that full station review before reuse. Reuse needs scoped evidence and the responsible decision.
 
 ## What you still hold
 

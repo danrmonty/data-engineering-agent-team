@@ -18,7 +18,7 @@ After [setup](#run-the-checks), `python3 -m rollout.deployment` suggests the fir
 ## Start with an empty environment
 
 Follow the [blank-slate rollout](rollout/blank-slate.md). Start with the first customer's decision and the sponsor who can name the owners.
-Each [feature buildout](rollout/buildouts.yaml) uses the same intake and 40-station review as a customer request. No service is available by default.
+Each [feature buildout](rollout/buildouts.yaml) uses intake and scoped evidence. The [Limestone map](skills/cover-use-case.md) is a guideline for features and infrastructure. No service is available by default.
 
 After [setup](#run-the-checks), run `python3 -m rollout.buildouts` for the full list or `python3 -m rollout.buildouts --target freshness-stamps` for one dependency chain.
 Use `python3 -m rollout.buildouts --case mandate` for the first interview.
@@ -37,7 +37,7 @@ The [intake interview](skills/intake-use-case.md) produces a draft, a recommenda
 
 Try `python3 rollout/plan_intake.py rollout/intake.example.yaml` after [setup](#run-the-checks). Add `--draft` to print the initial use-case sheet. The [example](rollout/intake.example.yaml) keeps one existing ticket and identifies separate engineering work.
 
-At team rollout, [map every use case](skills/cover-use-case.md) to a shared customer outcome. Use the same process for new work and changes.
+At team rollout, [map every customer outcome](skills/cover-use-case.md) to a shared result. Use the map as a guideline for features and infrastructure. Keep handoffs and recommendations as the required intersections.
 The [source map](rollout/source-map.png) connects 40 decisions across six stages, from Frame to Expand.
 
 Copy the [use-case record](rollout/use-case.yaml) once per outcome. Agree on the target with the team, partners and customers.
@@ -67,7 +67,7 @@ The last command runs the same checks as [continuous integration](.github/workfl
 
 Each command above expects exit `0`. The suite also runs `python3 environments/templates/check_templates.py --dir environments/templates`. That directory contains blanks, so the expected result is exit `2` with `FILL` diagnostics. For a filled directory, exit `1` means the records failed validation. Only exit `0` means the records are ready.
 
-For an individual use case, run `python3 rollout/check_use_case.py rollout/daily-close.example.yaml` with your record path. Exit `0` means the record covers all stations. It does not authorize a release.
+For a customer outcome, run `python3 rollout/check_use_case.py rollout/daily-close.example.yaml` with your record path. Exit `0` means the record covers all stations. It does not authorize a release. Feature reuse uses scoped evidence, not that coverage check.
 
 ## Find the rule
 
