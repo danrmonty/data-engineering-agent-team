@@ -11,7 +11,7 @@ The [product registry](registry.md) lists [data engineering](data-eng/) and [sha
 ## Precedence
 
 1. The in-force scope note defines the local meaning. The industry definition applies only where that note is silent.
-2. The [intake build](../intake-agent-build.current.md), [product build](../data-agent-build.current.md) and [administration build](../data-administration-build.current.md) assign duties. Neither a recognized term nor a skill assigns a seat.
+2. The [intake build](../builds/intake.md), [product build](../builds/product.md) and [administration build](../builds/administration.md) assign duties. Neither a recognized term nor a skill assigns a seat.
 3. If a build document or skill conflicts with a scope note, stop the affected action. Delivery teams record the conflict on the blackboard. Intake flags the conflict in the plan for the responsible owner. The data product owner corrects scope notes, skills or the product build. The administration owner corrects the administration build.
 4. For registry disagreements and retired names, follow [Resolve a label](../skills/resolve-label.md). The [resolved names](support/conflicts.md) explain the decisions. Do not infer a third meaning.
 

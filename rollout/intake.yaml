@@ -3,7 +3,7 @@
 use_case: FILL
 revision: "1"
 # For feature dependencies, retain the environment and prerequisite case revisions.
-# See blank-slate.md. Use {} for the first buildout. These links prove no availability.
+# See FIRST-PRINCIPLES.md. Use {} for the first buildout. These links prove no availability.
 # environment_id: FILL
 # requires: {freshness-stamps: "1"}
 requester_view: not stated

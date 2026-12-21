@@ -1,4 +1,4 @@
-# Working copy for execution-plans/002-infrastructure-rollout.md. No installation is presumed.
+# Working copy for rollout/infrastructure.yaml. No installation is presumed.
 # Use one copy per environment and customer case revision. Keep real answers in controlled records.
 # Select buildout IDs in targets, for example [support-entry]. Include prerequisites in the review.
 # Edit only the header and answer fields. Quote numbers, dates and text that contains a colon.
@@ -16,7 +16,7 @@ inventory:
   # Establish contacts and custody without relying on a system that does not exist.
   mandate:
     - id: decision-contacts
-      source: intake-agent-build.current.md#team-and-decisions
+      source: builds/intake.md#what-the-coordinator-holds
       ask: "Requester: How can the customer, sponsor and both owners reach the right decision maker?"
       verify: Walk a non-sensitive request through one product decision and one administration exception. Identify both contacts and their substitutes.
       gap: Ask the sponsor to identify missing people. Continue interviews only. Do not assume approval or a ticket route.
@@ -24,7 +24,7 @@ inventory:
 
   project-records:
     - id: case-archive
-      source: intake-agent-build.current.md#records-and-completion
+      source: builds/intake.md#records-and-completion
       ask: "Records custodian: Where can we retain, restrict, version and recover plans, agreements and supporting evidence?"
       verify: Restore an earlier case revision for a second authorized reader. Verify that an unrelated reader has no access.
       gap: Request an approved location and retention rule. Return a non-sensitive draft to the requester until then.
@@ -32,21 +32,21 @@ inventory:
 
   shared-platform:
     - id: environment-boundary
-      source: data-agent-build.current.md#architecture-standards-the-architect-must-apply
+      source: builds/product.md#architecture-standards-the-architect-must-apply
       records: [01-identity, 02-connections]
       ask: "Platform provider: Which accounts, catalogs, region, engine, dialect and network paths separate production from non-production?"
       verify: Reach the intended test catalog through the approved route. Show that a test writer cannot change production.
       gap: Request isolated environments and connectivity from the provider. Keep work on paper until isolation is demonstrated.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: storage-retention
-      source: data-agent-build.current.md#architecture-standards-the-architect-must-apply
+      source: builds/product.md#architecture-standards-the-architect-must-apply
       records: [06-retention]
       ask: "Provider and data product owner: Where do immutable inputs, silver tables and gold versions live? Which retention rules apply?"
       verify: Read a prior test version after a new write. Demonstrate separate history, time travel and quarantine retention policies.
       gap: Request versioned storage and explicit retention decisions. Hold ingestion that cannot preserve the agreed history.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: compute-pools
-      source: data-agent-build.current.md#standing-seats
+      source: builds/product.md#span
       records: [09-scaling]
       ask: "Platform provider: Which pools run transforms, quality, queries and refreshes? What capacity and quotas apply?"
       verify: Run a bounded mixed workload. Verify that transforms share neither the quality warehouse nor the natural-language warehouse.
@@ -61,7 +61,7 @@ inventory:
 
   source-agreement:
     - id: producer-interface
-      source: data-agent-build.current.md#architecture-standards-the-architect-must-apply
+      source: builds/product.md#architecture-standards-the-architect-must-apply
       records: [01-identity, 05-name-map]
       ask: "Producer and Architect: Which feed, key, clock, shared dimensions and permitted uses define the source boundary?"
       verify: Match a permitted sample and counterexample to the producer manifest and shared key version. Verify the cutoff in the agreed timezone.
@@ -70,13 +70,13 @@ inventory:
 
   support-entry:
     - id: ticket-queue
-      source: data-administration-build.current.md#how-a-ticket-moves
+      source: builds/administration.md#ticket-path
       ask: "Administration owner: Where can a requester submit a question, receive an ID and get a reply from the owning tier?"
       verify: Split a mixed test ticket into separate asks. Move one to T2 once. Retain the requester thread, tier and closure history.
       gap: Establish a contact outside the missing queue. Ask for a controlled queue or approved manual register before accepting routine work.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: duty-roster
-      source: data-administration-build.current.md#on-call
+      source: builds/administration.md#on-call
       ask: "Administration owner: Which roster, clock, acknowledgment targets and escalation channel cover each shift?"
       verify: Simulate a missed acknowledgment at shift change. Reach the backup and transfer the open ticket without an apply or product packet.
       gap: Obtain primary and secondary coverage, a fallback contact and a shift record. Do not promise coverage for an unstaffed interval.
@@ -84,20 +84,20 @@ inventory:
 
   permissions-audit:
     - id: identities-and-tools
-      source: data-agent-build.current.md#open-assignments
+      source: builds/product.md#open-assignment
       records: [02-connections]
       ask: "Security and provider: Which identities, secret references and tool boundaries exist? Which worker decisions remain open?"
       verify: Demonstrate a permitted test read, a denied write and revocation. Trace secret rotation without exposing a credential.
       gap: Request a least-privilege decision from security. Keep credential_scope unassigned. Withhold tools that lack a decision.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: data-policies
-      source: data-administration-build.current.md#out-of-scope
+      source: builds/administration.md#out-of-scope
       ask: "Data product owner and provider: Where do row policies, column masks and consumer commitments meet the identity directory?"
       verify: Compare two permitted test personas and an excluded persona on the same object. Verify the expected rows and masked columns.
       gap: Request the missing policy or contract decision. Do not substitute a group membership for a new predicate or mask.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: audit-destination
-      source: data-agent-build.current.md#evaluation
+      source: builds/product.md#evaluation
       records: [10-audit-log]
       ask: "Platform Engineer and security: Where are action IDs, denials, tool calls, latency and cost retained? Who can read them?"
       verify: Trace an allowed and a denied test action to the responsible actor and version. Verify that the trace contains no secrets.
@@ -106,14 +106,14 @@ inventory:
 
   change-control:
     - id: revision-and-build
-      source: data-agent-build.current.md#how-buildout-uses-the-library
+      source: builds/product.md#shared-rules
       records: [04-sql-standards]
       ask: "Engineering and provider: Where are code, infrastructure definitions, prompts, configuration and test inputs versioned and reviewed?"
       verify: Rebuild a fixed revision twice. Match the artifacts and SQL dialect. Show that a failing check blocks the change.
       gap: Request version control, automated checks and artifact retention. Do not deploy an untraceable local copy.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: deployment-runner
-      source: data-agent-build.current.md#decision-rights
+      source: builds/product.md#decision-rights
       ask: "Platform provider: Which runner separates test changes from production promotion and retains the previous version?"
       verify: Restore the previous test revision. Show that a non-production authorization cannot promote a production version.
       gap: Separate the environments and release tools. Hold deployments until rollback and approval boundaries work.
@@ -121,20 +121,20 @@ inventory:
 
   blackboard:
     - id: shared-memory
-      source: data-agent-build.current.md#blackboard
+      source: builds/product.md#blackboard
       records: [02-connections]
       ask: "Runtime provider: Which durable store supports record IDs, revision conflicts, writer restrictions and recovery across sessions?"
       verify: Resume an interrupted session with the same decision ID. Reject a conflicting update. Restore a prior record.
       gap: Request a recoverable shared record store. Keep project notes separate. Chat history cannot replace the blackboard.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: audience-filters
-      source: data-administration-build.current.md#knowledge-the-runbooks-may-read
+      source: builds/administration.md#knowledge-the-runbooks-may-read
       ask: "Both owners: Which views expose only the records permitted for support, preview users and the natural-language agent?"
       verify: Retrieve a released record by ID. Hide draft SQL from support and hide tickets and fulfillment records from the query plane.
       gap: Request filtered views. Withhold the affected lookup instead of sharing an unfiltered export.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: decision-records
-      source: data-agent-build.current.md#decision-rights
+      source: builds/product.md#decision-rights
       ask: "Both owners: How does each supervisor obtain and record a human decision for exactly one act and revision?"
       verify: Record a refusal and a timeout. Neither permits a change. Retrieve the matching decision without exposing other deliberations.
       gap: Identify each owner and controlled decision channel. Keep the affected act pending. Silence is not approval.
@@ -148,7 +148,7 @@ inventory:
       gap: Request supplier and data-use review. Continue human discovery without sending material to an unapproved model.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: worker-runtime
-      source: data-agent-build.current.md#standing-seats
+      source: builds/product.md#span
       ask: "Runtime provider: What isolates workers, binds permitted tools, limits retries and supports cancellation and resume?"
       verify: Interrupt a bounded test task. Resume once without duplicate actions or extra tools. Stop a retry loop.
       gap: Request a sandbox and bounded worker controls. Keep automated work off until the limits hold.
@@ -156,7 +156,7 @@ inventory:
 
   agent-evaluation:
     - id: fixture-runner
-      source: data-administration-build.current.md#evaluation
+      source: builds/administration.md#evaluation
       ask: "Both supervisors: Where do versioned product and ticket fixtures run, and who preserves failures?"
       verify: Run one passing and one failing case per team. Retrieve each fixture result from the blackboard without supervisor edits.
       gap: Establish isolated evaluation and protected results. Repository examples alone do not qualify a live agent.
@@ -165,7 +165,7 @@ inventory:
   # Data path, definitions and serving.
   contracts:
     - id: schema-registry
-      source: data-agent-build.current.md#spawned-workers
+      source: builds/product.md#spawned-workers
       records: [05-name-map, 13-object-directory]
       ask: "Architect and platform provider: Where are contract versions, compatibility checks, preview audiences and released schemas kept?"
       verify: Compare a compatible addition and a breaking change. Retrieve the old contract and keep the preview out of released views.
@@ -174,14 +174,14 @@ inventory:
 
   ingestion:
     - id: feed-landing
-      source: data-agent-build.current.md#architecture-standards-the-architect-must-apply
+      source: builds/product.md#architecture-standards-the-architect-must-apply
       records: [02-connections]
       ask: "Producer and Platform Engineer: Which connector, landing path, manifest and watermark identify each delivery?"
       verify: Repeat a delivery and reconcile keys, late records and rejects. Preserve the immutable input without duplicate rows.
       gap: Obtain an approved feed and immutable landing area. Use synthetic records for design until the source path works.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: pipeline-scheduler
-      source: data-agent-build.current.md#standing-seats
+      source: builds/product.md#span
       ask: "Platform Engineer: What schedules the pipeline, stores task state and exposes retries, dependencies and last failure times?"
       verify: Restart a failed task without duplicate output. Keep dependent tasks blocked and unrelated tasks active.
       gap: Request scheduling and durable run history. Do not substitute an agent retry loop for pipeline orchestration.
@@ -189,7 +189,7 @@ inventory:
 
   metric-store:
     - id: metric-service
-      source: data-agent-build.current.md#blackboard
+      source: builds/product.md#blackboard
       records: [13-object-directory, 14-reader-registry]
       ask: "Metric Steward: Where do the glossary, KPI hierarchy, versioned definitions and semantic bindings live?"
       verify: Resolve two readers to the same metric ID, grain and window. An ambiguous term returns choices.
@@ -198,7 +198,7 @@ inventory:
 
   catalog:
     - id: asset-and-reader-index
-      source: data-agent-build.current.md#architecture-standards-the-architect-must-apply
+      source: builds/product.md#architecture-standards-the-architect-must-apply
       records: [13-object-directory, 14-reader-registry]
       ask: "Platform Engineer and Metric Steward: Which directory links assets to releases, commitments, reader versions and notice recipients?"
       verify: Resolve an observed test object to its contract, definition and affected readers. Verify that drafts stay hidden.
@@ -207,7 +207,7 @@ inventory:
 
   lineage:
     - id: dependency-graph
-      source: data-agent-build.current.md#spawned-workers
+      source: builds/product.md#spawned-workers
       ask: "Engineering: Where does the transform worker record table and column lineage, task IDs and downstream readers?"
       verify: Trace a changed test column to the affected readers and last failed task. Reject a unit without its lineage record.
       gap: Add lineage capture and a permitted lookup. Do not invent a pointer or assign the write to Reliability.
@@ -215,7 +215,7 @@ inventory:
 
   quality-gates:
     - id: check-engine
-      source: data-agent-build.current.md#evaluation
+      source: builds/product.md#evaluation
       records: [12-quality]
       ask: "Reliability and Platform Engineers: Which runner enforces contract clauses and records results, baselines and actions?"
       verify: Inject a duplicate key. Retrieve the failed clause and dimension without row values. Verify that the dependent task cannot publish.
@@ -224,7 +224,7 @@ inventory:
 
   quarantine:
     - id: rejected-data-store
-      source: data-agent-build.current.md#standing-seats
+      source: builds/product.md#span
       records: [06-retention, 12-quality]
       ask: "Reliability Engineer: Where are rejected rows, reason codes, retention dates and disposition playbooks stored?"
       verify: Isolate a test slice. Expose only the reason to support. Withhold incomplete totals and reject an unauthorized drain.
@@ -233,7 +233,7 @@ inventory:
 
   domain-models:
     - id: transformation-workspace
-      source: data-agent-build.current.md#parallel-build-and-first-pass-review
+      source: builds/product.md#parallel-build-and-first-pass-review
       records: [04-sql-standards, 05-name-map, 15-layout-proposal]
       ask: "Analytics Engineer: Which isolated workspace compiles versioned transforms, tests and metric bindings for each table?"
       verify: Build a test table once per assignment. Verify its grain and shared keys. Keep the layout proposal separate and unapplied.
@@ -242,7 +242,7 @@ inventory:
 
   snapshots:
     - id: calendar-store
-      source: data-agent-build.current.md#architecture-standards-the-architect-must-apply
+      source: builds/product.md#architecture-standards-the-architect-must-apply
       records: [01-identity, 06-retention]
       ask: "Metric Steward and provider: Which store preserves daily versions and rolls them into weekly and monthly results?"
       verify: Add a late test event. Reproduce a closed result unchanged. Verify the next eligible period.
@@ -252,14 +252,14 @@ inventory:
   # Operations, recovery and release.
   service-objectives:
     - id: service-monitors
-      source: data-agent-build.current.md#what-you-still-hold
+      source: builds/product.md#what-you-still-hold
       records: [08-alarm-routes, 12-quality]
       ask: "Data product owner and Reliability Engineer: Where are the per-window targets, clocks, measurements and error budgets?"
       verify: Simulate late and low-volume input, distribution drift and an availability loss. Distinguish an early warning from budget exhaustion.
       gap: Ask the owner for targets and Reliability for monitors. Hold service promises without measurements.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: product-paging
-      source: data-agent-build.current.md#operating-loops
+      source: builds/product.md#operating-loops
       records: [08-alarm-routes]
       ask: "Reliability Engineer: Which tested destinations reach the engineer and product owner on duty? What happens on a missed page?"
       verify: Rehearse a burn warning and exhausted budget with test destinations. Verify receipt, escalation and ID-only payloads.
@@ -268,7 +268,7 @@ inventory:
 
   freshness-stamps:
     - id: window-metadata
-      source: data-agent-build.current.md#spawned-workers
+      source: builds/product.md#spawned-workers
       ask: "Metric Steward: Where can the serving worker stamp a surface, grain and window? How do readers retrieve that stamp?"
       verify: Exercise missing, stale, halted and recovered windows. Keep a healthy daily result unchanged. Support reads but cannot write.
       gap: Request a versioned metadata path. Treat missing stamps as unverified. The object statistics watermark does not establish freshness.
@@ -276,7 +276,7 @@ inventory:
 
   replay:
     - id: replay-workspace
-      source: data-agent-build.current.md#operating-loops
+      source: builds/product.md#operating-loops
       records: [06-retention]
       ask: "Reliability and Analytics Engineers: Where can we restore inputs, pin logic and compare a bounded repair before any write?"
       verify: Repeat one isolated repair with identical results. Verify that a published replay needs the owner's decision.
@@ -285,14 +285,14 @@ inventory:
 
   incident-learning:
     - id: incident-channel
-      source: data-agent-build.current.md#operating-loops
+      source: builds/product.md#operating-loops
       records: [08-alarm-routes]
       ask: "Reliability Engineer: Which channel carries incident orders, Supervisor updates, ticket attachments and recovery notices?"
       verify: Rehearse incident command and a support attachment. Distinguish an order from a status message. Verify the fallback channel.
       gap: Name a reachable command channel and backup. Do not transfer incident command to support or delay an existing response.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: incident-history
-      source: data-agent-build.current.md#blackboard
+      source: builds/product.md#blackboard
       records: [11-incident-index, 12-quality]
       ask: "Reliability Engineer: Where does the incident timeline link to impact, playbook, recovery evidence and a regression test?"
       verify: Retrieve a past test incident through the index and reproduce its failure with the linked regression test.
@@ -301,14 +301,14 @@ inventory:
 
   cost-maintenance:
     - id: usage-history
-      source: data-agent-build.current.md#playback
+      source: builds/product.md#playback
       records: [06-retention, 07-query-log, 09-scaling]
       ask: "Platform Engineer: Where can operators read actual access history, workload measurements, charges and the approved quota?"
       verify: Attribute a bounded run to its pool. Reconcile usage with charges. Identify the first constraint under the required growth scenarios.
       gap: Request measured history and quota decisions. Mark estimates as estimates. Do not apply a scale change from a projection.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: maintenance-window
-      source: data-agent-build.current.md#standing-seats
+      source: builds/product.md#span
       records: [07-query-log, 13-object-directory, 15-layout-proposal]
       ask: "Platform Engineer: What schedules compaction, vacuum, statistics and layout review outside critical reporting windows?"
       verify: Rehearse a maintenance job, a conflicting window and a safe stop. Compare query cost and retained history before and after.
@@ -317,7 +317,7 @@ inventory:
 
   release-control:
     - id: promotion-and-halt
-      source: data-agent-build.current.md#decision-rights
+      source: builds/product.md#decision-rights
       records: [13-object-directory, 14-reader-registry]
       ask: "Data product owner and Platform Engineer: Which release tool enforces approval, halts, fallback and version announcements?"
       verify: Rehearse a registry-only change during a halt. No catalog publication or announcement follows. Rehearse a separate approved promotion and notice.
@@ -327,37 +327,37 @@ inventory:
   # Administration needs more than a queue. Review the actual services in scope.
   support-runbooks:
     - id: runbook-library
-      source: data-administration-build.current.md#situations-with-no-runbook
+      source: builds/administration.md#situations-with-no-runbook
       ask: "Administration owner: Where are approved versions, allowed steps, required inputs, research sources and exceptions published?"
       verify: Resolve the exact version for a test ticket. A draft or missing check cannot authorize an action.
       gap: Use the runbook proposal process outside the ticket. Hold fulfillment until the approved procedure is published.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: research-views
-      source: data-administration-build.current.md#knowledge-the-runbooks-may-read
+      source: builds/administration.md#knowledge-the-runbooks-may-read
       ask: "Administration supervisor: Which permitted views supply record IDs, check results, freshness, refusal reasons and task failure times?"
       verify: Cite a permitted explanation for a test dispute without a governed value, raw row, draft or retry tool.
       gap: Request only the missing permitted view. Link its producer buildout. Do not grant broad warehouse access or invent a reply.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: supervisor-exchange
-      source: data-administration-build.current.md#cross-team-protocol
+      source: builds/administration.md#cross-team-protocol
       ask: "Both supervisors: Which exchange links a handoff or provision request to its ticket, decision, return count and disposition?"
       verify: Return an incomplete packet once and refuse the next failure. Preserve T2 ownership on a linked request. Acceptance alone grants nothing.
       gap: Request an authenticated, traceable route between supervisors. Keep the ticket with its tier. Do not use direct worker messages.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: identity-lifecycle
-      source: data-administration-build.current.md#illustrative-tickets
+      source: builds/administration.md#evidence
       ask: "Identity provider and administration owner: Which directory supplies principal attributes, group rules, commitment marks and leaver or mover events?"
       verify: Reconcile a test mover, leaver and marked group. Verify that an incomplete lookup never authorizes group disablement.
       gap: Obtain authoritative lifecycle events and complete group records. Escalate missing revocation capability urgently through the responsible human contact.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: space-provisioning
-      source: data-administration-build.current.md#operating-loops
+      source: builds/administration.md#operating-loops
       ask: "Platform provider and administration owner: Where are space names, quotas, workspace boundaries and the empty-space tool recorded?"
       verify: Rehearse an empty space within quota and a refusal above quota. No table, policy or quota change occurs.
       gap: Obtain the namespace inventory and recorded quota. Withhold creation. Use the existing product route for quota decisions.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: fulfillment-controls
-      source: data-administration-build.current.md#spawned-workers
+      source: builds/administration.md#spawned-workers
       ask: "Administration supervisor: What restricts each apply to one runbook step, prevents duplicate targets and records fulfillment?"
       verify: Race two test assignments for one target. Void the second. Retrieve runbook ID, target and time. Verify expiry of temporary access.
       gap: Request scoped ticket tools, duplicate protection and a fulfillment log. Withhold applies. A break-glass extension needs an administration decision.
@@ -366,7 +366,7 @@ inventory:
   # Select delivery paths only for named customer needs.
   calendar-reports:
     - id: report-distribution
-      source: data-agent-build.current.md#operating-loops
+      source: builds/product.md#operating-loops
       records: [14-reader-registry]
       ask: "Metric Steward and customer: What schedules reports, limits recipients and records delivery and failures?"
       verify: Deliver a test report to an eligible reader. Reconcile the snapshot and metric. Withhold distribution to an excluded reader.
@@ -383,7 +383,7 @@ inventory:
 
   delay-catalog:
     - id: delay-notices
-      source: data-agent-build.current.md#blackboard
+      source: builds/product.md#blackboard
       records: [08-alarm-routes]
       ask: "Product Supervisor: Which store counts requests per delayed window and records delivery of the first owner notice?"
       verify: Send two test requests for one stale window. Count both requests, issue one opening notice and send no per-answer page.
@@ -392,7 +392,7 @@ inventory:
 
   governed-answers:
     - id: read-only-query
-      source: data-agent-build.current.md#spawned-workers
+      source: builds/product.md#spawned-workers
       records: [03-guardrails, 13-object-directory, 14-reader-registry]
       ask: "Metric Steward and provider: Which query endpoint enforces released-only reads, row and cost limits, timeouts and refusal records?"
       verify: Compare one permitted answer with its definition and lineage. Verify refusal on a restricted request and enforcement of each limit.
@@ -401,7 +401,7 @@ inventory:
 
   streaming:
     - id: stream-state
-      source: data-agent-build.current.md#spawned-workers
+      source: builds/product.md#spawned-workers
       records: [08-alarm-routes, 09-scaling]
       ask: "Producer and Platform Engineer: Which event transport, checkpoint store, lag monitor and serving refresh meet the measured deadline?"
       verify: Interrupt and resume a test stream. Reconcile offsets without duplicates. Preserve healthy daily results during near-real-time lag.

@@ -1,7 +1,7 @@
 """Validate v1 support traces, not live agents.
 
-Sources: data-administration-build.current.md (Illustrative tickets 1–14)
-and data-agent-build.current.md (Illustrative handoffs, same numbers).
+Sources: builds/administration.md (Illustrative tickets 1–14)
+and builds/product.md (Illustrative handoffs, same numbers).
 
 Case files hold the expected contract: input, initial state, prohibited
 writes, ordered steps, and final state. Each case step is

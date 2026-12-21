@@ -16,7 +16,7 @@
 
 - use_case: project-records
   requires: [mandate]
-  source: intake-agent-build.current.md
+  source: builds/intake.md
   outcome: A second person can resume a case from an authorized record without access to the original conversation.
   manual: Ask the sponsor and records custodian to establish a controlled place for versions, agreements, decisions and recovery copies.
   question: Where can the team retain records, for how long and with whose permission?
@@ -43,7 +43,7 @@
 
 - use_case: support-entry
   requires: [project-records]
-  source: data-administration-build.current.md
+  source: builds/administration.md
   outcome: Requesters have a known contact for questions, access requests and urgent problems.
   manual: Ask the administration owner to establish the queue, accountable people, escalation contacts, rotation and acknowledgment targets.
   question: Who receives the first request? If that person is unavailable, who responds?

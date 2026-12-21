@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DocumentationTests(unittest.TestCase):
     def test_local_links(self):
-        documents = [ROOT / "README.md", *ROOT.glob("*.current.md")]
+        documents = [ROOT / "README.md", ROOT / "FIRST-PRINCIPLES.md"]
         for folder in (
             "library", "skills", "environment-binding", "environments/templates",
-            "execution-plans", "terms", "tests", "rollout",
+            "builds", "terms", "tests", "rollout",
         ):
             documents.extend((ROOT / folder).rglob("*.md"))
         for document in documents:

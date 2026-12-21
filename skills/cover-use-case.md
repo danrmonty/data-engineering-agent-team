@@ -12,16 +12,16 @@ The required intersections are [handoffs](../library/in-force/handoff-packet.md)
 A recommendation is not a commitment. Other stations are worth considering when they change the next decision.
 Do not open a six-stage deployment plan for each feature or infrastructure item.
 Keep [human gates](../library/data-eng/in-force/human-gate.md), access rules and live controls mandatory.
-Feature reuse depends on [scoped evidence](../rollout/blank-slate.md#verify-a-dependency-before-reuse), not on 40 completed stations.
+Feature reuse depends on [scoped evidence](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default), not on 40 completed stations.
 
 ## Start or reuse a record
 
 For a customer deployment, link the [Plan 003 checkpoint](../rollout/deployment.yaml) in `impact.deployment` and the infrastructure worksheet in `impact.infrastructure`.
-Use the [handoff checklist](../execution-plans/003-guided-deployment.md#handoff-checklist) before live use. A deferral is not a station exception.
+Use the [handoff checklist](../rollout/interview.md#handoff-review) before live use. A deferral is not a station exception.
 Include each agent package and version in `applies_to` once it exists. Keep future pilot results unknown until observed.
 A feature or infrastructure record can keep the same sheet. Fill only the stations that change the next decision.
 
-1. At rollout, identify required capabilities with the first customer. Follow the [blank-slate procedure](../rollout/blank-slate.md) for each unverified capability.
+1. At rollout, identify required capabilities with the first customer. Follow [no service is available by default](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default) for each unverified capability.
 2. For a new outcome, start a record with a stable ID. Include internal and partner-supplied features.
 3. For a change, start a new revision. Keep the prior evidence only where the scope and assumptions still match.
 4. List each workflow, job, contract or runbook ID and version in `applies_to`. Link the work to the use-case ID and revision.
@@ -70,7 +70,7 @@ Follow the affected line to other dependent decisions.
 
 - **A04 + F35:** Trace one real request from source to customer. Compare the simplest existing tool with the proposed change.
 - **B10:** Rehearse the task with each role. Include the person who responds to failure.
-- **C17:** Test grain, keys, joins, time rules and quality against the [design debate](../data-agent-build.current.md#design-debate) or existing contract.
+- **C17:** Test grain, keys, joins, time rules and quality against the [design debate](../builds/product.md#design-debate) or existing contract.
 - **D23:** Demonstrate isolation in non-prod. Include the limits on data and tools.
 - **A05 + E28 + B11:** Compare the target with the baseline. Show users a correct result, an AI limitation and a safe alternative.
 
@@ -104,7 +104,7 @@ python3 rollout/check_use_case.py rollout/daily-close.example.yaml
 
 Exit `0` means that the required fields and all 40 stations have entries. The checker cannot verify the cited evidence or agreement.
 If the check fails, correct the reported gaps before you claim full coverage of a customer outcome.
-A failed coverage check does not by itself block feature reuse. Reuse uses the [availability review](../rollout/blank-slate.md#verify-a-dependency-before-reuse).
+A failed coverage check does not by itself block feature reuse. Reuse uses the [availability review](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
 
 Review the evidence with the representatives. Record the recommendation, its reason and the next review.
 If the target fails or a disagreement remains, do not recommend expansion.

@@ -48,7 +48,7 @@ Unqualified DAG is a retired label.
 | `reviewing-data-pipeline-code` | Models exist. | Add the SQL checks to `skills/review-unit.md`. | The act name stays in `skills/route-act.md`. |
 | `managing-data-lineage-openlineage` | You store lineage events. | Take the event shape for the lineage record. | The Reliability Engineer reads that record. The Reliability Engineer does not write it. |
 | `writing-idempotent-transformations` | You write the warehouse transforms. | Take the write rule. Point the rule at `library/data-eng/in-force/idempotency.md`. | |
-| `building-feature-pipelines` | A feature consumer exists. | | The current charge has no feature consumer. The out-of-scope note is in `data-agent-build.current.md`. |
+| `building-feature-pipelines` | A feature consumer exists. | | The current charge has no feature consumer. The out-of-scope note is in `builds/product.md`. |
 | `masking-pii-data` | You staff the credential-scope assignment. | Use the skill as a reference for that open assignment. | The skill does not decide credential scope. |
 | `designing-medallion-architecture` | Do not open this skill. | | This org has one silver layer. Served snapshots do not move. Conformed dimensions are not remodeled. |
 
@@ -74,9 +74,9 @@ Open these files again only when the local skill has a hole.
 | --- | --- | --- |
 | [designing-backfills-and-replays](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/designing-backfills-and-replays/SKILL.md) | `skills/plan-replay.md` | The upstream file stays upstream. |
 | [omh-data-pipelines](https://github.com/rlaope/oh-my-hermes/blob/main/skills/omh-data-pipelines/SKILL.md) | `skills/plan-replay.md` | Leave the rule that waits until every reader is adapted. This org halts. Then it applies the registry. It keeps the last good version until you approve. |
-| [designing-data-contracts](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/designing-data-contracts/SKILL.md) | Fixtures in `data-agent-build.current.md` | If no file in `library/in-force/` or `library/data-eng/in-force/` states the rule, do not add a fixture. |
-| [handling-schema-evolution](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/handling-schema-evolution/SKILL.md) | Fixtures in `data-agent-build.current.md` | If no file in `library/in-force/` or `library/data-eng/in-force/` states the rule, do not add a fixture. |
-| [implementing-data-quality-checks](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/implementing-data-quality-checks/SKILL.md) | Fixtures in `data-agent-build.current.md` | If no file in `library/in-force/` or `library/data-eng/in-force/` states the rule, do not add a fixture. |
+| [designing-data-contracts](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/designing-data-contracts/SKILL.md) | Fixtures in `builds/product.md` | If no file in `library/in-force/` or `library/data-eng/in-force/` states the rule, do not add a fixture. |
+| [handling-schema-evolution](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/handling-schema-evolution/SKILL.md) | Fixtures in `builds/product.md` | If no file in `library/in-force/` or `library/data-eng/in-force/` states the rule, do not add a fixture. |
+| [implementing-data-quality-checks](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/implementing-data-quality-checks/SKILL.md) | Fixtures in `builds/product.md` | If no file in `library/in-force/` or `library/data-eng/in-force/` states the rule, do not add a fixture. |
 
 The five fields from `omh-data-pipelines` are the lineage map, the schema-impact list, the idempotency contract, the window, and the quality gate.
 

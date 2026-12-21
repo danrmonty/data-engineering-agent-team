@@ -6,4 +6,4 @@ This folder is the vocabulary for the on-call queue. The term list is `terms/ter
 
 Lookup is `registry.md`. When that label also appears in `library/registry.md` and both open the same file, that file is the meaning. `conflicts.md` is the rewrite list for names that already have one act.
 
-The operating model is `data-administration-build.current.md`. A situation with no published runbook uses `skills/propose-runbook.md`.
+The operating model is `builds/administration.md`. A situation with no published runbook uses `skills/propose-runbook.md`.

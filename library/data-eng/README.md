@@ -6,4 +6,4 @@ This folder is the vocabulary for the data-product org. The term lists are `term
 
 Lookup for this org and for the shared notes is `library/registry.md`. Support lookup is `library/support/registry.md`.
 
-The operating model is `data-agent-build.current.md`.
+The operating model is `builds/product.md`.

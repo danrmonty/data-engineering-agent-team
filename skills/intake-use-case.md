@@ -1,6 +1,6 @@
 # Intake a use case
 
-Use the [Intake Coordinator](../intake-agent-build.current.md) for a new AI idea, a feature buildout or a change to a current case.
+Use the [Intake Coordinator](../builds/intake.md) for a new AI idea, a feature buildout or a change to a current case.
 Keep one conversation and one plan per outcome. Resume the current plan before you ask another question.
 
 ## Read the request
@@ -15,19 +15,19 @@ Keep one conversation and one plan per outcome. Resume the current plan before y
 
 ## Identify missing capabilities
 
-For a deployment, guide the requester through [Plan 003](../execution-plans/003-guided-deployment.md) one question at a time.
+For a deployment, guide the requester through [Plan 003](../rollout/interview.md) one question at a time.
 Resume the [checkpoint](../rollout/deployment.yaml) before asking for details. Record skipped decisions in `deferred` without inventing facts.
 Distinguish the teams that advise from the teams that need [agent packages](../rollout/agent-package.yaml).
 Keep the feature walkthrough, operator, safe fallback and next contact visible, even if other answers are missing.
 
-1. Identify the target environment and customer scope. Without evidence, start with [no available services](../rollout/blank-slate.md).
+1. Identify the target environment and customer scope. Without evidence, start with [no available services](../FIRST-PRINCIPLES.md).
 2. Compare each need with the [buildout list](../rollout/buildouts.yaml). Include partner services, controls, support and recovery.
 3. For each dependency, find the current case and verified result in that scope. Link the ID and revision in `requires`.
 4. For a missing capability, draft a separate intake and evidence sheet. Reuse one draft across dependent requests. Use the map as a guideline.
 5. If no responsible people or channels exist, start with the `mandate` interview. Do not simulate a submission.
-6. Hold dependent requests until the evidence applies. Before each brief, repeat the [dependency review](../rollout/blank-slate.md#verify-a-dependency-before-reuse).
+6. Hold dependent requests until the evidence applies. Before each brief, repeat the [dependency review](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
 
-At rollout or after an infrastructure change, resume the [infrastructure plan](../execution-plans/002-infrastructure-rollout.md) with the requester.
+At rollout or after an infrastructure change, resume the [infrastructure plan](../rollout/infrastructure.yaml) with the requester.
 Use the [worksheet](../rollout/infrastructure.yaml) to identify each actual service, operator and trial result.
 Keep untested claims separate from verified services. Link unresolved rows to the affected buildout and name the next action.
 
@@ -52,7 +52,7 @@ Consider the simplest non-AI alternative. Do not assume that a new data product 
 
 ## Decide who can help
 
-First read the [participation rules](../intake-agent-build.current.md#match-the-work-to-the-outcome).
+First read the [participation rules](../builds/intake.md#match-the-work-to-the-outcome).
 Keep the requester's expectation in `requester_view`. If they gave none, use `not stated`.
 In `routing_reason`, connect each recommended contribution to the facts. Explain any difference from the requester's view.
 
@@ -72,7 +72,7 @@ If they do not know, identify who can supply it. Continue independent work.
 ## Coordinate requests
 
 1. For each independent deliverable, add one item to `work`. Use a stable local `id` within the case revision.
-2. Choose one [entry point](../intake-agent-build.current.md#coordination-boundary) in `via`. Include only the needed `engineering` or `administration` contributions, or both.
+2. Choose one [entry point](../builds/intake.md#coordination-boundary) in `via`. Include only the needed `engineering` or `administration` contributions, or both.
 3. Name the `expected` result and its acceptance evidence. Link the relevant `stations` without marking them complete.
 4. In `depends_on`, list the local IDs of items that must finish first. For independent work, use an empty list.
 5. Reuse an existing request and `reference`. Before submission, look for the same outcome, revision, item and external target.

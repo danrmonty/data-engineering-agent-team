@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ADMIN_BUILD = ROOT / "data-administration-build.current.md"
-PRODUCT_BUILD = ROOT / "data-agent-build.current.md"
+ADMIN_BUILD = ROOT / "builds/administration.md"
+PRODUCT_BUILD = ROOT / "builds/product.md"
 
 APPLY_WRITES = {
     "membership.add",

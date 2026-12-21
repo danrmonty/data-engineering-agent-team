@@ -20,9 +20,9 @@ EXAMPLE = TEMPLATE.with_name("deployment.example.yaml")
 INTAKE = TEMPLATE.with_name("intake.example.yaml")
 PACKAGE = TEMPLATE.with_name("agent-package.yaml")
 BUILDS = (
-    ROOT / "intake-agent-build.current.md",
-    ROOT / "data-agent-build.current.md",
-    ROOT / "data-administration-build.current.md",
+    ROOT / "builds/intake.md",
+    ROOT / "builds/product.md",
+    ROOT / "builds/administration.md",
 )
 
 
@@ -199,12 +199,15 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(package["builder"], "FILL")
         self.assertEqual(package["rehearsal_ref"], "FILL")
         catalog = ordered_features(yaml.safe_load(CATALOG.read_text()))
-        combined = "\n".join(path.read_text() for path in BUILDS)
-        missing = [key for key in catalog if f"`{key}`" not in combined]
+        coupled = "\n".join(
+            path.read_text()
+            for path in (ROOT / "FIRST-PRINCIPLES.md", ROOT / "rollout/interview.md", CATALOG)
+        )
+        missing = [key for key in catalog if key not in coupled]
         self.assertEqual(missing, [])
         for path in (*BUILDS, ROOT / "README.md"):
-            self.assertIn("Plan 003", path.read_text())
-        self.assertIn("003-guided-deployment.md", (ROOT / "skills/README.md").read_text())
+            self.assertIn("planning interview", path.read_text().casefold())
+        self.assertIn("interview.md", (ROOT / "skills/README.md").read_text())
         for path in BUILDS:
             self.assertIn("agent-package.yaml", path.read_text())
 

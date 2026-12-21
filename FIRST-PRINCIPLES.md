@@ -1,12 +1,12 @@
-# First principles: team rebuild
+# First principles
 
-This document is a copy of [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md). Keep that earlier file. This copy adds the load-bearing duties of the three agent teams, so a rebuild can rewrite those team documents from first principles.
+This document specifies a data-product organization. The current tree was rebuilt from it. Keep it with the library. The three team builds were rewritten from section 13. Unused prior files live in [archive/](archive/README.md). A later rebuild still starts here.
 
 Keep this document with the [vocabulary library](library/README.md). Together they specify a data-product organization that can be deployed into a new or existing data environment.
 
 The current repository is a **specification**. Markdown files define operating rules. Python programs check intake plans, use-case coverage, vocabulary, environment records, and recorded ticket actions. The planning helper prints one next question. These programs do not start agents, submit requests, connect to a warehouse, or change access. An external runtime must supply the agents, tools, and shared record store.
 
-A rebuild that copies every current file will recreate the sprawl. A rebuild that keeps only the library will lose duties, procedures, environment facts, and evidence. Start from the principles below, then add layers only when a named customer outcome needs them.
+A later rebuild that copies every current file will recreate the sprawl. A later rebuild that keeps only the library will lose duties, procedures, environment facts, and evidence. Start from the principles below, then add layers only when a named customer outcome needs them.
 
 ## 1. The job
 
@@ -130,9 +130,9 @@ The deletion test is: if this piece disappears, can the organization still give 
 
 ### 3.1 Kernel
 
-These pieces are the rebuild kernel.
+These pieces are the kernel. The first rebuild kept them.
 
-**Library.** Keep the whole library in the first rebuild. That includes:
+**Library.** The first rebuild kept the whole library. That includes:
 
 - 134 in-force notes. These notes define duties, gates, writes, and banned synonyms.
 - Recognized notes, the three source term lists in `terms/`, and both registries.
@@ -143,11 +143,13 @@ A recognized term is an industry word from a source list. An agent can need to u
 
 The checker proves that each source-list bullet has one home, that each id is unique, and that each registry row opens the correct file or heading.
 
-**Three team builds, rewritten from section 13.** The current files assign seats and decision rights. They also repeat library text, rollout plans, diagrams, and illustrative stories. A rebuild writes new build documents from the load-bearing duties in section 13. The current files are source material:
+**Three team builds, rewritten from section 13.** The live duty documents are:
 
-- [intake-agent-build.current.md](intake-agent-build.current.md)
-- [data-agent-build.current.md](data-agent-build.current.md)
-- [data-administration-build.current.md](data-administration-build.current.md)
+- [builds/intake.md](builds/intake.md)
+- [builds/product.md](builds/product.md)
+- [builds/administration.md](builds/administration.md)
+
+The prior full-state builds remain source material in [archive/builds](archive/builds/).
 
 A rebuilt build keeps every seat, worker, gate, write, and evaluation failure named in section 13. A framework may host this contract. It must not rename the seats.
 
@@ -167,6 +169,8 @@ A rebuilt build keeps every seat, worker, gate, write, and evaluation failure na
 | [Propose a runbook](skills/propose-runbook.md) | An uncovered ticket does not invent a step |
 
 [Intake a use case](skills/intake-use-case.md) stays if intake remains a team. [Cover a use case](skills/cover-use-case.md) holds the 40-station map. That map is an appendix for overall maturity. It is not a gate for the first deployment.
+
+[Public skill repos](skills/public-skill-repos.md) stays as a reference list. It is not a skill. Open it after you pick an engine. Copy a check into a local skill only when a scope note already requires that check.
 
 **Environment binding.** Fourteen section records plus one layout proposal, each with a designated writer. Agents read the records. They do not read the template README. `FILL` means the slot is empty. A raw password is forbidden. `secret://` handles are the credential form. The natural-language slice includes released gold only.
 
@@ -280,7 +284,7 @@ Environment binding sections, in fill order: identity, connections, guardrails, 
 
 ## 6. Rebuild sequence
 
-Use this order. Do not start agents first.
+This tree already completed steps 1–3. A later rebuild uses the same order. Do not start agents first.
 
 1. **Copy the kernel.** The full library, including recognized notes and the source term lists, plus registries, retired labels, conflicts, the coverage checker, and this document.
 2. **Rewrite the three builds from section 13.** Restore the act-naming skills. Keep one writer per act.
@@ -307,7 +311,7 @@ evidence/                    fixtures and traces
 rollout/                     capability names, planning helper, resume record
 ```
 
-The current repository uses `*.current.md` at the root, `environment-binding/`, and `tests/`. A rebuild may keep those names. The names are not the principle. The one-home rule is.
+This tree uses `builds/` for the duty documents. It keeps `environment-binding/` and `tests/`. The names are not the principle. The one-home rule is. Unused prior files are in `archive/`.
 
 ## 7. Acceptance for a rebuild
 
@@ -331,11 +335,10 @@ These artifacts helped this repository grow. They are not the kernel.
 - Plan 001, the repository-change log.
 - The unused Plan 003 parts: the six-stage narrative, the Finance example, and the Plan 003 handoff-checklist page. The handoff review in sections 6 and 7 stays.
 - Feature-catalog YAML and infrastructure worksheets, once the capability layers in this document are encoded another way. Until then, the interview uses the current catalog IDs as names for those layers.
-- The current full-state team builds, after section 13 has rewritten them.
+- The prior full-state team builds. Section 13 rewrote them. They live in `archive/builds/`.
 - Illustrative tickets, illustrative handoffs, and the illustrative design debate, once the same branches live in fixtures.
 - Mermaid diagrams that only restate a span or a packet arrow.
 - Repeated Plan 002 and unused Plan 003 walkthroughs inside the team builds.
-- Public skill-repo notes. Copy a check into a local skill only when a scope note already requires that check.
 - Agent memory, insight blocks, personas, and similar in-force notes that refine a path the first customer did not ask for. Keep the notes that a selected capability cites.
 - Feature store, online inference, and MLOps crews. Nothing in the current charge is a model-serving product.
 - Framework choice. Any runtime that can host the seats, workers, blackboard, gates, and skills is acceptable.
@@ -344,12 +347,12 @@ These artifacts helped this repository grow. They are not the kernel.
 
 Decided:
 
-- Recognized terms stay in the first rebuild. Keep the source term lists, the recognized notes, and the registry rows that open them.
+- Recognized terms stayed in the first rebuild. Keep the source term lists, the recognized notes, and the registry rows that open them.
 - The 40-station map stays as an appendix for overall maturity. See section 11.
 - Keep these Plan 003 parts: conversation rules, five-line status, Python helper, and catalog coupling. See section 12.
 - Catalog coupling in the interview ties to the capability layers, records, owners, and teams named in this document.
-- A rebuild rewrites the three team documents from section 13. The current full-state builds are source material.
-- No rebuild starts from this document yet.
+- The live team documents were rewritten from section 13. The prior full-state builds are source material in `archive/builds/`.
+- The first rebuild from this document is in the live tree. Later rebuilds still start here.
 
 A rebuild must not invent:
 
@@ -361,9 +364,9 @@ A rebuild must not invent:
 
 ## 10. How to use this document with the library
 
-1. Read this document for the job, the invariants, the kernel, and the rebuild order.
+1. Read this document for the job, the invariants, the kernel, and the order of a later rebuild.
 2. Resolve every operating term through the library before writing a prompt, record, or tool call. Apply the in-force scope note. Read a recognized entry only as industry meaning.
-3. Rewrite the three builds from section 13. Keep every seat, worker, gate, and write named there. Cite the library for meaning and the skills for procedure.
+3. Use the three builds in `builds/`. A later rebuild rewrites them from section 13. Keep every seat, worker, gate, and write named there. Cite the library for meaning and the skills for procedure.
 4. Bind the target environment. Do not copy another environment’s records.
 5. Start the planning interview in section 12 when a requester names a new outcome or a change to a live service.
 6. Select capabilities from section 4. Prove them. Then, and only then, add agents.
@@ -453,11 +456,11 @@ Use the map in section 11 later, to judge maturity. The first interview uses the
 
 A rebuild may replace `rollout/buildouts.yaml` after section 4 is encoded another way. Until then, keep the current IDs so the helper and the catalog stay aligned.
 
-Current Plan 003 text: [execution-plans/003-guided-deployment.md](execution-plans/003-guided-deployment.md). Keep the four parts in this section. Leave the unused parts named in section 8.
+Current Plan 003 text: [rollout/interview.md](rollout/interview.md). Keep the four parts in this section. Leave the unused parts named in section 8.
 
 ## 13. Rebuild the three team documents
 
-The current team builds are over-complete. A rebuild writes three shorter duty documents from this section. Each rebuilt build assigns seats, workers, gates, and writes. It cites the library for meaning and the skills for procedure.
+The live duty documents are [builds/intake.md](builds/intake.md), [builds/product.md](builds/product.md), and [builds/administration.md](builds/administration.md). They were written from this section. A later rebuild writes the three duty documents from this section again. Each rebuilt build assigns seats, workers, gates, and writes. It cites the library for meaning and the skills for procedure.
 
 A rebuilt build contains:
 
@@ -754,9 +757,9 @@ Out of scope: schema evolution, gold promotion, metric meaning, freshness-stamp 
 1. Start the build with the human owner and the one agent report.
 2. Copy the span, seat table, and worker table for that team from this section.
 3. Copy the decision rights, operating path, and seam.
-4. Copy the evaluation failures. Keep any current evaluation item that this section has not yet compressed, until a fixture covers it.
+4. Copy the evaluation failures. Keep any evaluation item from the prior full-state build that this section has not yet compressed, until a fixture covers it.
 5. Cite library notes and skills. Do not paste their full definitions into the build.
 6. Leave out the unused material named in section 8.
-7. Make sure that the rewritten build still fails the same gates as the current build and the fixtures.
+7. Make sure that the rewritten build still fails the same gates as the prior full-state build and the fixtures.
 
-If a current build sentence assigns a seat, a gate, or a write that this section omitted, add that duty here before the rewrite drops it. The library still wins on meaning.
+If a prior full-state build sentence assigns a seat, a gate, or a write that this section omitted, add that duty here before the rewrite drops it. The library still wins on meaning.

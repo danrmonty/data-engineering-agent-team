@@ -3,7 +3,7 @@
 # Replace FILL with text. Quote dates, numbers and text with commas or colons.
 use_case: FILL  # Stable ID. Link the work to this ID and revision.
 revision: FILL
-# For feature dependencies, copy both links from the intake plan. See blank-slate.md.
+# For feature dependencies, copy both links from the intake plan. See FIRST-PRINCIPLES.md.
 # environment_id: FILL
 # requires: {freshness-stamps: "1"}
 applies_to:  # One entry per workflow, job, contract or runbook in scope.
