@@ -2,6 +2,8 @@
 
 This document specifies a data-product organization. The current tree was rebuilt from it. Keep it with the library. The three team builds were rewritten from section 13. Unused prior files live in [archive/](archive/README.md). A later rebuild still starts here.
 
+For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
+
 Keep this document with the [vocabulary library](library/README.md). Together they specify a data-product organization that can be deployed into a new or existing data environment.
 
 The current repository is a **specification**. Markdown files define operating rules. Python programs check intake plans, use-case coverage, vocabulary, environment records, and recorded ticket actions. The planning helper prints one next question. These programs do not start agents, submit requests, connect to a warehouse, or change access. An external runtime must supply the agents, tools, and shared record store.
@@ -170,7 +172,7 @@ A rebuilt build keeps every seat, worker, gate, write, and evaluation failure na
 
 [Intake a use case](skills/intake-use-case.md) stays if intake remains a team. [Cover a use case](skills/cover-use-case.md) holds the 40-station map. That map is an appendix for overall maturity. It is not a gate for the first deployment.
 
-[Public skill repos](skills/public-skill-repos.md) stays as a reference list. It is not a skill. Open it after you pick an engine. Copy a check into a local skill only when a scope note already requires that check.
+[Public skill repos](reference/public-skill-repos.md) stays as a reference list. It is not a skill. Open it after you pick an engine. Copy a check into a local skill only when a scope note already requires that check.
 
 **Environment binding.** Fourteen section records plus one layout proposal, each with a designated writer. Agents read the records. They do not read the template README. `FILL` means the slot is empty. A raw password is forbidden. `secret://` handles are the credential form. The natural-language slice includes released gold only.
 
@@ -305,6 +307,7 @@ library/                     in-force notes, recognized notes, registries, check
 terms/                       source term lists
 builds/                      three duty documents rewritten from section 13
 skills/                      procedures
+reference/                   public skill repos; not a skill
 environments/templates/      blank binding records
 binding/                     validation rules
 evidence/                    fixtures and traces
@@ -340,7 +343,7 @@ These artifacts helped this repository grow. They are not the kernel.
 - Mermaid diagrams that only restate a span or a packet arrow.
 - Repeated Plan 002 and unused Plan 003 walkthroughs inside the team builds.
 - Agent memory, insight blocks, personas, and similar in-force notes that refine a path the first customer did not ask for. Keep the notes that a selected capability cites.
-- Feature store, online inference, and MLOps crews. Nothing in the current charge is a model-serving product.
+- Feature store, online inference, and MLOps crews. Nothing in the current charge is a model-serving product. For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
 - Framework choice. Any runtime that can host the seats, workers, blackboard, gates, and skills is acceptable.
 
 ## 9. Decided and open choices
@@ -657,7 +660,7 @@ Keep the full current product evaluation list until fixtures encode every remain
 
 Open assignment: credential scope for workers other than the natural-language agent.
 
-Out of scope until a consumer exists: feature store, online inference, and MLOps crews. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not.
+Out of scope until a consumer exists: feature store, online inference, and MLOps crews. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not. For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
 
 ### 13.4 Administration team build
 

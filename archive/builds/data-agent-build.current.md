@@ -464,4 +464,4 @@ These duties are real and have no single writer in this document. Do not staff t
 
 Feature store, online inference, and MLOps crews stay unstaffed. Nothing in the current charge is a model-serving product. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not.
 
-Framework choice is an implementation preference. Any framework that hosts this contract must host five standing seats, spawned workers, the blackboard, and the gates in this document. It must also host the skills in `skills/`. Meanings come from `library/data-eng/in-force/` and from the shared notes in `library/in-force/`. Procedures come from `skills/`. Open `skills/public-skill-repos.md` after you pick an engine.
+Framework choice is an implementation preference. Any framework that hosts this contract must host five standing seats, spawned workers, the blackboard, and the gates in this document. It must also host the skills in `skills/`. Meanings come from `library/data-eng/in-force/` and from the shared notes in `library/in-force/`. Procedures come from `skills/`. Open `reference/public-skill-repos.md` after you pick an engine.

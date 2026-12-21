@@ -2,6 +2,8 @@
 
 This repository specifies three teams. The intake team turns an AI idea into a use case and coordinates the work. The data engineering (product) team owns definitions, pipelines, releases and incidents. The administration team answers questions and runs published procedures.
 
+For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
+
 The Markdown files define the operating rules. The Python programs check intake plans, use-case coverage, vocabulary, environment records and recorded ticket actions. They do not start agents, submit requests, connect to a warehouse or change access. An external runtime must supply the agents, tools and shared record store (the **blackboard**).
 
 This repository was rebuilt from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md). Use the live [builds](builds/README.md), [skills](skills/README.md), [library](library/README.md), and [planning interview](rollout/interview.md). A later rebuild still starts from FIRST-PRINCIPLES.md. Do not copy files from [archive/](archive/README.md).

@@ -4,7 +4,7 @@ A skill is a procedure. The [intake build](../builds/intake.md), [product build]
 
 A skill does not add a seat, a human gate, or a write. A skill does not give a label a second meaning.
 
-Load each skill only on its trigger. [Public packs](public-skill-repos.md) are references, not local procedures. Copy a check into a local skill only when a scope note already requires that check.
+Load each skill only on its trigger. [Public packs](../reference/public-skill-repos.md) are references, not local procedures. Copy a check into a local skill only when a scope note already requires that check.
 
 ## Shared procedures
 

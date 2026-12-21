@@ -13,7 +13,7 @@ class DocumentationTests(unittest.TestCase):
     def test_local_links(self):
         documents = [ROOT / "README.md", ROOT / "FIRST-PRINCIPLES.md"]
         for folder in (
-            "library", "skills", "environment-binding", "environments/templates",
+            "library", "skills", "reference", "environment-binding", "environments/templates",
             "builds", "terms", "tests", "rollout",
         ):
             documents.extend((ROOT / folder).rglob("*.md"))
