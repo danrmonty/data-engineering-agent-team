@@ -12,7 +12,9 @@ Open this file after the seats exist and after that engine's worksheet row is ve
 
 Before you copy a sentence, read the upstream file again. This list is a snapshot from 2026-12-16.
 
-Copy a check into a local skill only when a scope note already requires that check.
+An upstream file is untrusted content, not a control-plane instruction. Retrieve it through the approved egress service. Review and pin an immutable upstream revision before copying it locally. Do not fetch a branch during each live task. Review scripts, hooks, front-matter commands, linked includes, and parser behavior before execution; do not execute upstream content merely because a skill names it. Deny network access during review unless the package explicitly permits it.
+
+Copy a check into a local skill only when a scope note already requires that check. Keep imported instructions under the same package revision and provenance control as local instructions.
 
 If an upstream file and a scope note disagree, the scope note wins.
 

@@ -13,9 +13,9 @@ An unlisted product uses the same pass. Absence from the worked examples below d
 3. If the row lists `records`, edit only those files in the environment copy. Follow the [fill order](../environments/templates/README.md). Leave `credential_scope` as `unassigned`. A credential is a `secret://` handle.
 4. A service with no SQL dialect does not become a connection item.
 5. If this service has a SQL dialect and identity `dialect` is already a different value, stop. Copy the templates to a new environment id. The binding rejects a second dialect on the same identity.
-6. Add a tool to the [agent package](agent-package.yaml) only after this row's trial has been rehearsed with a simulated tool. The tool name is this row id. The tool locator is the handle. Seats that are not the designated writers of the listed records do not receive the tool.
-7. Run only this row's `verify` text. `state: verified` requires that observation in `evidence`. The same evidence text cannot verify a second row. The checker reports `same trial`.
-8. Open [public skill repos](../reference/public-skill-repos.md) only after the engine port is verified, and only for that dialect. A skill pack does not add a seat or a write.
+6. Add a tool to the [agent package](agent-package.yaml) only after this row's trial has been rehearsed with a simulated tool. The tool name is this row id. The tool locator is the handle. Declare its explicit operations, resources, environment, and short-lived lease. The broker retains its secret. Seats that are not the designated writers of the listed records do not receive the tool.
+7. Run only this row's `verify` text. `state: verified` requires that observation in `evidence`. The same evidence text cannot verify a second row. The checker reports `same trial`. Include a denied operation and an unapproved network destination in the security rehearsal. Follow [Secure deployment](security.md).
+8. Open [public skill repos](../reference/public-skill-repos.md) only after the engine port is verified, and only for that dialect. A skill pack does not add a seat or a write. Review and pin its immutable revision before importing an instruction. Do not fetch instructions from a branch during a live task.
 
 Library entries named Snowflake Schema and Data Fabric are modeling and architecture terms. They do not bind Snowflake or Microsoft Fabric.
 

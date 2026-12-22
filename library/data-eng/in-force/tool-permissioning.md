@@ -16,7 +16,7 @@ distinguishes:
 
 ## Definition
 
-Tool permissioning gives each agent only the tools its task needs. Least privilege is the security principle: a process holds the minimum authority that still lets it do the job. Tool calling for database access is one of those tools, and it is not automatically a write.
+Tool permissioning gives each agent only the tools its task needs. Least privilege is the security principle: a process holds the minimum authority that still lets it do the job. Tool calling for database access is one of those tools, and it is not automatically a write. An external runtime binds each role to its allowed operations and resources. A prompt list alone does not revoke a tool.
 
 ## Scope in this org
 

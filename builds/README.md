@@ -8,7 +8,7 @@ These documents assign seats, workers, gates, and writes. They cite the [library
 | [Product team](product.md) | Data product owner | Supervisor |
 | [Administration team](administration.md) | Administration owner | Administration supervisor |
 
-A skill cannot add a seat, a gate, or a write. If a skill and a scope note disagree, stop and record the conflict.
+A skill cannot add a seat, a gate, or a write. If a skill and a scope note disagree, stop and record the conflict. A prompt is not a security boundary. Read [Secure deployment](../rollout/security.md) before you give any team live inputs or tools.
 
 People can walk these duties by hand. An agent package is an optional executor. Start with simulated tools. Keep the package disabled until the [handoff review](../FIRST-PRINCIPLES.md#7-acceptance-for-a-rebuild).
 

@@ -16,11 +16,12 @@ def main() -> int:
         (TEMPLATES,),
         (TEMPLATES, "--dir", "environments/templates"),
         ("tests/check_support.py",),
+        ("rollout/check_agent_package.py",),
         ("-m", "unittest", "discover", "-s", "tests"),
     )
     for args in checks:
         print(f"\n> python3 {' '.join(args)}", flush=True)
-        blank = args[0] == TEMPLATES and "--dir" in args
+        blank = (args[0] == TEMPLATES and "--dir" in args) or args == ("rollout/check_agent_package.py",)
         result = subprocess.run(
             [sys.executable, "-B", *args], cwd=ROOT, text=True, capture_output=blank
         )

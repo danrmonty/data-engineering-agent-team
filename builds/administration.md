@@ -49,9 +49,9 @@ T2 binds the asker’s words to one published record when the text matches, cite
 - **Ticket worker**, one per ticket, under the owning tier. Only this worker performs an apply under [fulfillment](../library/in-force/fulfillment.md). The apply tool exists only for that step. The worker has no product write tools. The tier releases the worker at ticket closure.
 - **Fixture worker**, one per evaluation run. The administration supervisor does not rewrite a failure into a pass.
 
-Two ticket workers never receive the same principal on the same group, or the same data space name. The owning tier records void the apply.
+Two ticket workers never receive the same principal on the same group, or the same data space name. The runtime atomically reserves the tenant, environment, operation, principal, and group or space before the identity mutation. The decision ID does not change this logical target. The second reservation receives void the apply before any second mutation. A retry uses the same stable action ID and full action payload. A changed payload receives action conflict and no new mutation. If the provider result is uncertain, reconcile provider state before retrying; do not blindly repeat a non-idempotent apply.
 
-The administration supervisor records the runbook ID, target ID, and time.
+The administration supervisor records the runbook ID, target ID, and time. Recording void the apply after two mutations is not sufficient protection against duplicate grants.
 
 ## Knowledge the runbooks may read
 
@@ -221,7 +221,11 @@ A failure is an org defect. The owner approves a prompt or policy change if it t
 
 ## Agent package
 
-Name the runtime implementer and operator. Prepare a versioned [agent package](../rollout/agent-package.yaml) for the administration supervisor, T1, T2, and required workers. Use simulated tickets with no live apply tools. Rehearse first response, one move to T2, a refused request, and a shift change. Keep the package disabled until the handoff review.
+Name the runtime implementer and operator. Prepare a versioned [agent package](../rollout/agent-package.yaml) for the administration supervisor, T1, T2, and required workers. Follow the administration threat model and controls in [Secure deployment](../rollout/security.md).
+
+Authenticate the ticket channel and each supervisor. Bind the ticket, decision, runbook, action, target, environment, and expiry at the broker. Accepting a packet grants nothing. Enforce break-glass expiry at the identity provider. Escape ticket text in replies and alerts, and keep unrestricted ticket text out of logs.
+
+Use simulated tickets with no live apply tools. Rehearse first response, one move to T2, a refused request, and a shift change. Race two workers on one target and replay a valid provision request. Only one mutation can succeed. Prove that a changed replay receives action conflict, an in-flight replay does not repeat the mutation, and an unrelated target is not blocked. Prove that a packet from another environment, a stale decision, and a revoked lease fail closed. Rehearse revocation after broker authorization and before the provider mutation. Keep the package disabled until the handoff review. Record those results in `security_rehearsals`.
 
 ## Open assignment
 

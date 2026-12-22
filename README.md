@@ -17,6 +17,7 @@ Start with the [planning interview](rollout/interview.md). No setup or completed
 The Coordinator explains how each capability works, which services it needs and who will operate it.
 The [example checkpoint](rollout/deployment.example.yaml) shows a partial plan.
 The [agent package](rollout/agent-package.yaml) describes what to build and rehearse before any agent gets live tools.
+Read [Secure deployment](rollout/security.md) for the independent intake, product, and administration threat models. It specifies runtime-enforced controls, not only prompt instructions.
 After [setup](#run-the-checks), `python3 -m rollout.deployment` suggests the first question.
 
 ## Start with an empty environment
@@ -67,6 +68,7 @@ The last command runs the same checks as [continuous integration](.github/workfl
 - `python3 environments/templates/check_templates.py` checks blank templates and a filled copy in memory.
 - `python3 tests/check_support.py` checks each [support case](tests/fixtures/support/) against the written ticket. It then compares synthetic traces with those cases. It does not evaluate a live agent.
 - `python3 -m rollout.deployment` suggests the next planning question. It does not authorize a release.
+- `python3 rollout/check_agent_package.py` checks the blank agent-package structure and security controls. It returns exit `2` for the remaining `FILL` slots. Supply a completed package path for exit `0`.
 - `python3 -m unittest discover -s tests` runs the regression tests.
 
 Each command above expects exit `0`. The suite also runs `python3 environments/templates/check_templates.py --dir environments/templates`. That directory contains blanks, so the expected result is exit `2` with `FILL` diagnostics. For a filled directory, exit `1` means the records failed validation. Only exit `0` means the records are ready.

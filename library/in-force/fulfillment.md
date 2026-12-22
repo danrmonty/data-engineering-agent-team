@@ -34,7 +34,7 @@ Only the ticket worker performs the apply, and only during the published runbook
 
 Before any fulfillment, T1 splits a mixed ticket into one record per ask. The act name is **two records**. It does not limit a ticket to two asks. One fulfillment record contains one apply.
 
-Two ticket workers never receive the same principal on the same group, or the same data space name. The act is void the apply. The tier that owns the ticket voids the second assignment.
+Two ticket workers never receive the same principal on the same group, or the same data space name. The act is void the apply. The tier that owns the ticket voids the second assignment. The runtime must reserve the target atomically before the identity mutation, independently of the decision ID. A second worker is denied before a second apply. A stable action ID with a changed payload receives action conflict and no new mutation. On an uncertain provider result, reconcile provider state before retrying. A log entry after duplicate mutations does not satisfy this rule.
 
 Fulfillment grants no consumer commitment, raises no quota, applies no schema registry, and registers no catalog entry. It does not halt gold promotion. A missing rule, a missing field, or a failed check withholds the apply.
 

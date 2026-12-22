@@ -69,9 +69,13 @@ The helper is `python3 -m rollout.deployment`. It writes nothing to the working 
 
 ## Agent package
 
-If an intake agent is built, limit its inputs to requester-authorized material. Rehearse a skipped answer, a conflicting document, and a restart with an existing ticket. The requester can use the interview without that package.
+If an intake agent is built, limit its inputs to requester-authorized material. Keep each outcome and tenant in a separate authorized context. Start with no warehouse, identity, production, or ticket-write tools. Use a scoped submission endpoint only when a channel is required.
 
-Prepare a versioned [agent package](../rollout/agent-package.yaml). Building a package does not activate it. Keep it disabled until the handoff review names builder, operator, disable path, and recovery owner.
+Parse attachments in a disposable, resource-limited sandbox. Retrieve permitted links through the controlled service in [Secure deployment](../rollout/security.md). Do not automatically open arbitrary links or put sensitive plan text in a URL. Reuse a stable submission key for outcome, revision, work item, and destination. An uncertain delivery is not permission to resubmit.
+
+Rehearse a skipped answer, a conflicting document, and a restart with an existing ticket. Use the intake threat model in [Secure deployment](../rollout/security.md). The requester can use the interview without that package.
+
+Prepare a versioned [agent package](../rollout/agent-package.yaml). Building a package does not activate it. Keep it disabled until the handoff review names builder, operator, disable path, and recovery owner. Record the cross-tenant denial and duplicate-submission rehearsal in `security_rehearsals`.
 
 ## Evaluation
 

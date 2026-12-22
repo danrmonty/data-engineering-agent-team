@@ -26,7 +26,7 @@ Data-product seats still load `skills/route-act.md` before a data-product act. A
 | The same packet fails again, or the packet asks the wrong org to act. | refuse the packet | The receiving supervisor records the act. | `library/in-force/handoff-packet.md` |
 | The case is a break-glass extension, a workspace-only mismatch, a new runbook, a change to the acknowledgment target, or a ticket both supervisors have refused. | administration decision | The administration supervisor sends one packet to the administration owner. | `library/support/in-force/administration-decision.md` |
 | No published runbook covers the situation, and the situation is not already a handoff class. | runbook proposal | The administration supervisor writes the proposal. No fulfillment is recorded. | `library/support/in-force/unbuilt-runbook.md` |
-| Two ticket workers are assigned the same principal on the same group, or the same data space name. | void the apply | The tier that owns the ticket voids the second assignment. | `library/in-force/fulfillment.md` |
+| Two ticket workers are assigned the same principal on the same group, or the same data space name. | void the apply | The runtime denies the second reservation before mutation. The tier that owns the ticket records void the apply. | `library/in-force/fulfillment.md` |
 
 ## Membership requests
 

@@ -83,8 +83,8 @@ Before any live action, the responsible people review the following for the exac
 
 - **Scope:** customer, permitted inputs, agreed target, affected readers, version, and environment match the case.
 - **Dependencies:** each required capability has scoped evidence for this environment.
-- **Controls:** operators verify isolation, access, spending limits, audit, recovery, and live alert delivery. Designated writers validate the [environment records](../environments/templates/README.md) before publication.
-- **Agents:** each selected package has a named builder and operator, version, test results, approved boundaries, and a tested disable path.
+- **Controls:** operators verify isolation, access, spending limits, audit, recovery, and live alert delivery. They apply [Secure deployment](security.md) at each trust boundary. Designated writers validate the [environment records](../environments/templates/README.md) before publication.
+- **Agents:** each selected package has a named builder and operator, immutable instruction and runtime revisions, test results, approved boundaries, and a tested disable path. `python3 rollout/check_agent_package.py path/to/agent-package.yaml` passes its declaration check. `security_rehearsals` links observed broker or provider denials, including the team-specific threat case. A model's refusal text alone is not evidence.
 - **Operations:** an operator and backup accept the shift, escalation path, maintenance schedule, support procedures, and recovery duties.
 - **Decisions:** cite each applicable owner decision, first-pass review, and release authorization in its original record. Verify no conflicting halt is in force.
 

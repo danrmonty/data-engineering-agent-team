@@ -1,24 +1,72 @@
 # Build specification for one selected team. This is not a runtime configuration.
 # Start after the feature walkthrough. Use safe references, never credentials or ticket contents.
+# See rollout/security.md for the trust boundaries and hostile rehearsals.
+# Deploy disabled. An empty or unverified control grants nothing.
 use_case: FILL
 revision: FILL
 environment_id: FILL
 team: FILL                # intake, engineering or administration
-team_build_ref: FILL      # Current team build and source revision
+team_build_ref: FILL      # Reviewed immutable team-build revision, not main
 builder: FILL             # Actual implementer, not an inferred agent or human approver
 operator: FILL
 package_version: FILL
 infrastructure_ref: FILL  # Approved scope, runtime, isolation, record views and audit destination
+instruction_revision: FILL # Digest or immutable revision for all local builds, skills and prompts
+runtime_revision: FILL    # Reviewed runtime image or source digest, not latest
+initial_state: disabled   # Keep disabled until handoff review
+source_integrity_ref: FILL # Protected revision and artifact-provenance review
+dependency_lock_ref: FILL # Reviewed, locked runtime and parser dependencies
+control_plane:
+  policy_store_ref: FILL  # Store outside model-generated content
+  self_approval_allowed: false
+  environment_scope: FILL
+  tenant_scope: FILL      # Use none only for a verified single-customer deployment
+identities:
+  issuer_ref: FILL
+  credential_delivery: broker_issued
+  model_context_contains_secrets: false
+  max_lease_duration: PT15M # ISO 8601 duration; positive and no greater than 15 minutes
+network:
+  egress: deny_by_default
+  allowed_destinations_ref: FILL
+  redirect_and_address_policy_ref: FILL # Recheck redirects and block unapproved internal addresses
+  retrieved_content: passive_text       # No automatic execution or second-order instruction load
+  limits_ref: FILL         # Bytes, time, redirects and concurrent requests
+tool_broker:
+  policy_ref: FILL
+  provider_enforcement_ref: FILL # Evidence of actual denied provider or broker calls
+  decision_binding: exact_scope  # Actor, action, resource, environment, revision and expiry
+  idempotency: atomic_reservation
+  revocation_enforcement: provider_fencing # Provider validates lease generation atomically with mutation
+audit:
+  destination_ref: FILL
+  agents_can_rewrite: false
+team_controls: {}         # Required keys per team in rollout/check_agent_package.py
+# Intake: source_scope_ref, submission_idempotency_ref, attachment_sandbox_ref,
+#         production_tools: false
+# Engineering: query_broker_ref, nonprod_prod_separation_ref,
+#              artifact_digest_binding_ref, external_function_policy_ref
+# Administration: channel_authentication_ref, apply_reservation_ref,
+#                 break_glass_expiry_ref, reply_encoding_ref
 role_specs:
   # Repeat for each selected role and bounded worker. Do not create new standing seats.
   - role: FILL
     reports_to: FILL
-    feature_revisions: {}  # Example: {freshness-stamps: "1"}
+    identity_ref: FILL    # Unique per role; broker issues a short lease for each task
+    feature_revisions: {} # Example: {freshness-stamps: "1"}
     trigger_and_stop: FILL
     prompt_and_model_ref: FILL
     procedures: []
     permitted_inputs: []
-    tools: []              # Empty means none. A tool names one verified worksheet row and a secret:// handle. A service named on another row grants nothing.
+    tools: []             # Empty means none. No unlisted tool is available.
+    # - name: FILL        # One verified worksheet row; no service name grants access by itself
+    #   kind: FILL        # submission, attachment, query, transform, quality, remediation,
+    #                     # serving, release, identity, ticket; intake permits submission/attachment
+    #   environment_id: FILL
+    #   operations: [FILL] # Explicit operation allowlist; no wildcard
+    #   resources: [FILL]  # Explicit resource allowlist; no wildcard
+    #   secret_ref: secret://FILL # Broker retains the secret; never put raw material here
+    #   lease_ref: FILL
     prohibited_actions: []
     output_and_recipient: FILL
     decision_or_escalation: FILL
@@ -28,6 +76,17 @@ role_specs:
       required_refusal: FILL
       interrupted_task: FILL
       observed_ref: FILL
-disable_and_restore: FILL  # Who can disable this package? What continues safely?
+security_rehearsals:
+  hostile_model_denial: FILL # Deliberately disobedient model denied at broker or provider
+  cross_tenant_denial: FILL
+  duplicate_action: FILL
+  stale_authorization: FILL
+  revoked_lease: FILL
+  team_threat_model_ref: FILL # Team-specific hostile rehearsal in rollout/security.md
+disable_and_restore:      # Who can disable this package? What continues safely?
+  lease_revocation: FILL
+  stop_triggers: FILL
+  egress_cutoff: FILL
+  manual_continuation: FILL
 rehearsal_ref: FILL        # Isolated run, results and unresolved defects
 handover_ref: FILL         # Operator, backup, alerts, maintenance and next drill

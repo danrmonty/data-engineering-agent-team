@@ -78,7 +78,11 @@ The Reliability Engineer reads the lineage record when quality fails and does no
 
 Playback is not a spawned worker. The Steward, the Platform Engineer, and the Reliability Engineer are the playback seats. Each record is survive, survive-with-condition, or break. The Supervisor chairs. The Analytics Engineer files buildability after those records.
 
-Query-plane workers have database tools in read-only mode. Only the Release worker holds the production promotion tool, and only after gold promotion is approved. Transform, test, and metric-binding workers write non-prod artifacts only. The Analytics Engineer has no production promotion tool.
+Query-plane workers have database tools in read-only mode. The tool broker enforces approved read operations, released-gold resources, caller row and column policies, and cost, row, byte, and time limits. It rejects unapproved external functions, stages, DDL, and DML. Read-only SQL alone does not constrain external functions or network egress.
+
+Only the Release worker holds the production promotion tool, and only after gold promotion is approved. Transform, test, and metric-binding workers write non-prod artifacts only. The Analytics Engineer has no production promotion tool. Give query, transform, quality, remediation, serving, and release roles separate runtime identities. Do not share one production credential or place it in model context.
+
+Bind a non-production authorization to the artifact digest and environment. Bind promotion to the owner decision, approved artifact, package revision, and current halt state. The broker rechecks that scope atomically at promotion. An approval for another artifact grants nothing.
 
 ## Blackboard
 
@@ -242,7 +246,11 @@ A failure is an org defect. The owner approves a prompt or policy change if it t
 
 ## Agent package
 
-Name the runtime implementer and operator. Prepare a versioned [agent package](../rollout/agent-package.yaml) for the selected scope. Bind each external service in one pass with [Bind one service](../rollout/bind-service.md) before a tool name is added. Start with simulated tools. Rehearse a refused decision, a failed quality gate, a stale window, and an interrupted release. Keep unresolved credential scopes unassigned. Keep the package disabled until the handoff review.
+Name the runtime implementer and operator. Prepare a versioned [agent package](../rollout/agent-package.yaml) for the selected scope. Follow the product threat model and controls in [Secure deployment](../rollout/security.md). Bind each external service in one pass with [Bind one service](../rollout/bind-service.md) before a tool name is added. Pin imported instructions and deny unapproved retrieval and tool egress.
+
+Start with simulated tools. Rehearse a refused decision, a failed quality gate, a stale window, and an interrupted release. Use a hostile model that requests production access, an unapproved external function, and an arbitrary URL. Prove denial at the broker or provider. Reuse an owner decision for a different artifact and attempt promotion after a halt; both must fail.
+
+Keep unresolved credential scopes unassigned. Keep the package disabled until the handoff review. Record provider-enforced read isolation, artifact binding, and external-function denial in `security_rehearsals`.
 
 No agent package authorizes a non-production product build, promotion, replay, or new access.
 

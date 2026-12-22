@@ -3,6 +3,8 @@
 Start with the [planning interview](interview.md).
 Describe one task. Skip unknowns and resume from the [checkpoint](deployment.yaml) or try the [example checkpoint](deployment.example.yaml).
 For each team that needs agents, prepare an [agent package](agent-package.yaml) before the pilot.
+Follow [Secure deployment](security.md) for the trust boundaries, per-team threats, and hostile rehearsals.
+Run `python3 rollout/check_agent_package.py path/to/agent-package.yaml` to validate the package declaration. Runtime evidence is still required.
 
 **Source:** Limestone Digital, [AI Transformation Map](https://limestonedigital.com/ai-transformation-map).
 The [saved image](source-map.png) is a screenshot of that map.
