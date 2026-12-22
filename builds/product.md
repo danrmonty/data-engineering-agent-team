@@ -247,6 +247,6 @@ Credential scope for workers other than the natural-language agent.
 
 ## Out of scope
 
-Feature store, online inference, and MLOps crews stay unstaffed until a consumer exists. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not. For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
+Feature store, online inference, and MLOps crews stay unstaffed until a consumer exists. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not. For a machine-learning or data-science agent team, use [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team).
 
 Framework choice is an implementation preference. Any runtime that can host the seats, workers, blackboard, gates, and skills is acceptable. It must not rename the seats. Open [public skill repos](../reference/public-skill-repos.md) after you pick an engine.

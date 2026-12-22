@@ -2,7 +2,7 @@
 
 This document specifies a data-product organization. The current tree was rebuilt from it. Keep it with the library. The three team builds were rewritten from section 13. Unused prior files live in [archive/](archive/README.md). A later rebuild still starts here.
 
-For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
+For a machine-learning or data-science agent team, use [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team).
 
 Keep this document with the [vocabulary library](library/README.md). Together they specify a data-product organization that can be deployed into a new or existing data environment.
 
@@ -343,7 +343,7 @@ These artifacts helped this repository grow. They are not the kernel.
 - Mermaid diagrams that only restate a span or a packet arrow.
 - Repeated Plan 002 and unused Plan 003 walkthroughs inside the team builds.
 - Agent memory, insight blocks, personas, and similar in-force notes that refine a path the first customer did not ask for. Keep the notes that a selected capability cites.
-- Feature store, online inference, and MLOps crews. Nothing in the current charge is a model-serving product. For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
+- Feature store, online inference, and MLOps crews. Nothing in the current charge is a model-serving product. For a machine-learning or data-science agent team, use [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team).
 - Framework choice. Any runtime that can host the seats, workers, blackboard, gates, and skills is acceptable.
 
 ## 9. Decided and open choices
@@ -660,7 +660,7 @@ Keep the full current product evaluation list until fixtures encode every remain
 
 Open assignment: credential scope for workers other than the natural-language agent.
 
-Out of scope until a consumer exists: feature store, online inference, and MLOps crews. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not. For a machine-learning or data-science agent team, use [data-sci-agent-team](https://github.com/danrmonty/data-sci-agent-team).
+Out of scope until a consumer exists: feature store, online inference, and MLOps crews. Catalog retrieval for the natural-language agent is in scope. A training-data or feature pipeline is not. For a machine-learning or data-science agent team, use [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team).
 
 ### 13.4 Administration team build
 
