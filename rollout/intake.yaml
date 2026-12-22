@@ -20,7 +20,7 @@ next_review: FILL
 # Use [] for discovery alone. Repeat this shape for each independent request.
 work: []
 # - id: local-id
-#   via: product  # product or support
+#   via: product  # product or support. A governance half stays in questions.
 #   engineering: "Requested contribution"     # Omit if not needed.
 #   administration: "Requested contribution"  # Omit if not needed.
 #   stations: [C18, D24]

@@ -1,6 +1,6 @@
 # Data engineering agent team
 
-This repository specifies three teams. The intake team turns an AI idea into a use case and coordinates the work. The data engineering (product) team owns definitions, pipelines, releases and incidents. The administration team answers questions and runs published procedures.
+This repository specifies three teams. The intake team turns an AI idea into a use case and coordinates the work. The data engineering (product) team publishes numbers, pipelines, releases and incidents. The administration team answers questions and runs published procedures. Metric meaning and the business glossary stay with the governance peer. The two peers keep separate blackboards, stores, and ticket paths. They share named published ids. When this environment has no published id, a bootstrap id may stand under the serve rule.
 
 For a machine-learning or data-science agent team, use [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team). For policies, standards, ownership, metric governance, and privacy compliance, use [data-governance-agent-team](https://github.com/danrmonty/data-governance-agent-team).
 

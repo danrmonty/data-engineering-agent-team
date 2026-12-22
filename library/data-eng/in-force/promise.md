@@ -19,7 +19,7 @@ A standing commitment a consumer or a later agent is allowed to rely on. In serv
 
 ## Scope in this org
 
-A promise is one of: published grain, metric meaning, an SLO, a consumer commitment, an architecture standard, or served-snapshot immutability. Non-prod authorization is valid only when every current promise still stands. A playback or a build that needs a promise to change cannot be authorized by the Supervisor.
+A promise is one of: published grain, the binding of a published number to a served metric definition, an SLO, a consumer commitment, an architecture standard, or served-snapshot immutability. That served definition cites an approved id or a bootstrap id. A bootstrap binding stays unapproved. Metric meaning and a cited glossary definition are promises of the governance peer. Non-prod authorization is valid only when every current promise still stands. A playback or a build that needs a promise to change cannot be authorized by the Supervisor.
 
 ## Not this term
 

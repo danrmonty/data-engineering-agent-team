@@ -1,11 +1,11 @@
 # Product team build
 
-The reader of this build is the data product owner. Agents take tactical execution. The owner keeps grain, metric meaning, consumer commitments, SLOs, architecture standards, served-snapshot immutability, and every human gate in [human gate](../library/data-eng/in-force/human-gate.md).
+The reader of this build is the data product owner. Agents take tactical execution. The owner keeps grain, the published number, the binding of that number to a served metric definition, consumer commitments, SLOs, architecture standards, served-snapshot immutability, and every human gate in [human gate](../library/data-eng/in-force/human-gate.md).
 
 ## What you still hold
 
 - Domain boundary: which entities are conformed dimensions from shared models, and which are service-owned facts and local dimensions.
-- Governed metric definitions and the KPI hierarchy.
+- The binding of a published number to a served metric definition, and the served KPI hierarchy of served metric ids. Each served id cites an approved id or a bootstrap id. A bootstrap id stays unapproved. Metric meaning and glossary definitions stay with the governance peer.
 - Freshness, volume, and availability SLOs, and the error-budget policy. When the error budget is exhausted, the Reliability Engineer orders the halt and pages you. Widening the budget, or changing the SLO, still comes to you.
 - Consumer commitments to other departments.
 - Every human gate in [human gate](../library/data-eng/in-force/human-gate.md).
@@ -38,7 +38,7 @@ The owner has one agent report, the Supervisor. The Supervisor's span is five st
 | Architect | Conceptual model, logical model, grain, contracts, schema-evolution proposals | Deploy, schema-registry apply |
 | Analytics Engineer | Buildability, unit split, first-pass review, metric implementation | Metric redefinition, grain change, allowed-lateness change, production promotion tool |
 | Platform Engineer | Pipeline DAG, retries, placement, maintenance, cost quotas | Incident command, identity-group create |
-| Metric Steward | Metric store, glossary, query-plane spawn, serving-worker spawn, version announcement after gold promotion | Schema-registry apply, promotion tool, halt of gold promotion, KPI publish without the owner gate |
+| Metric Steward | Metric store as the served copy of approved definitions, each citing one `approved_id`, query-plane spawn, serving-worker spawn, version announcement after gold promotion | Schema-registry apply, promotion tool, halt of gold promotion, a change to metric meaning, KPI publish without the owner gate |
 | Reliability Engineer | Monitors, error budget, quarantine disposition, incident command, halt order | Lineage-record write, promotion tool |
 
 When a delay catalog opens, the Supervisor notifies the owner once. A later request for that window does not send another notice.
@@ -51,7 +51,7 @@ The Analytics Engineer files buildability on a revision. After a non-prod author
 
 The Platform Engineer owns quality gates on the pipeline DAG. When a gate fires, the remediation worker fails the task whose check failed. A downstream task that needs that task does not run. A task that does not need it keeps running. The words are pipeline DAG. This act is not an agent DAG.
 
-The Metric Steward cannot publish a changed KPI without the owner gate. After the Release worker executes a gold promotion, this seat sends the version announcement. A registry apply during a halt does not include that announcement.
+The Metric Steward writes each served copy with [Serve one definition](../skills/serve-definition.md). The Steward cannot publish a changed KPI binding without the owner gate. A change to metric meaning names the governance peer. After the Release worker executes a gold promotion, this seat sends the version announcement. A registry apply during a halt does not include that announcement.
 
 The Reliability Engineer reads the lineage record when quality fails and does not write it. This seat decides quarantine disposition from a written playbook. The remediation worker drains the store only as that playbook says. A replay into a published surface still comes to the owner.
 
@@ -68,9 +68,9 @@ The Reliability Engineer reads the lineage record when quality fails and does no
 | Insight worker | Metric Steward | Anomaly explanation and what-if, in a separate insight block | Spawn only when the customer needs explanation. The insight never replaces the governed number |
 | Quality worker | Reliability Engineer | Completeness, accuracy, consistency, uniqueness, validity, timeliness | Inline reject or quarantine |
 | Remediation worker | Reliability Engineer | Playbook tools only: quarantine, fail the failed pipeline-DAG task, pause a consumer, checkpoint replay, backfill proposal | Does not decide disposition. No imputation. Silver or gold rewrite, and a replay into a published surface, wait on the owner gate |
-| Transform worker | Analytics Engineer | One table, including its partitions. Writes the lineage record when the table lands | Two workers never share a table. Does not change grain, allowed lateness, or metric meaning. Does not rebuild shared conformed dimensions |
+| Transform worker | Analytics Engineer | One table, including its partitions. Writes the lineage record when the table lands | Two workers never share a table. Does not change grain, allowed lateness, or the approved metric definition. Does not rebuild shared conformed dimensions |
 | Test worker | Analytics Engineer | Schema, data, and business-logic tests for that table | A weaker substitute for a contract test fails review |
-| Metric-binding worker | Analytics Engineer | Binds table SQL to the Steward's existing definition | Fails when the SQL works only if that definition changes |
+| Metric-binding worker | Analytics Engineer | Binds table SQL to the approved definition served in the metric store | Fails when the SQL works only if that definition changes |
 | Model critic | Supervisor | One structural alternative. No write tools | Does not receive the physical layout. A second critic is not spawned |
 | Fixture worker | Supervisor | Writes the evaluation result | Not a standing seat. The Supervisor does not rewrite a failure into a pass |
 
@@ -82,7 +82,7 @@ Query-plane workers have database tools in read-only mode. Only the Release work
 
 ## Blackboard
 
-Blackboard contents for this team: domain boundary, grain map, contracts, schema versions, metric-change decision records, lineage, SLO and stamp policy, quarantine policy, playbooks, incident memory, open owner decisions, debate and build acts, and delay catalogs. Glossary and governed definitions live in the metric store.
+Blackboard contents for this team: domain boundary, grain map, contracts, schema versions, metric-binding decision records, lineage, SLO and stamp policy, quarantine policy, playbooks, incident memory, open owner decisions, debate and build acts, and delay catalogs. Served copies of approved glossary entries and metric definitions live in the metric store. Each served copy cites one `approved_id`. The approved versions live with the governance peer.
 
 A blackboard record is not a warehouse write. The natural-language agent does not see credentials, unreleased transforms, draft contracts, or production write tools.
 
@@ -109,7 +109,7 @@ See [one silver](../library/data-eng/in-force/one-silver.md), [served snapshot](
 8. Platform playback runs 10x and 100x on volume, source count, and concurrent consumers. It does not multiply cardinality. Name the first cliff and the multiple where it hits. The cliff list is: partition count, small files, shuffle-key cardinality, streaming state, a backfill longer than the freshness SLO, a high-cardinality partition the grain needs, cost past the FinOps quota, and a schema the natural-language agent can no longer link. A cliff inside 10x with no condition the team can implement now is a break. Accepting that cliff is a human gate.
 9. Reliability playback injects duplicate keys, late events after a served snapshot, null foreign keys, schema add and schema break, shared-dimension version skew, a quarantined slice that shrinks a denominator while the stamp says fresh, and a measure whose meaning changes while the column name stays. A number that moves while marked fresh is a break.
 10. The Architect revises once. The team keeps one grain per published metric. Two grains averaged into one table are a break. Two conditions that contradict are a promise change.
-11. The Analytics Engineer files buildability on that revision only. If a build changes grain, allowed lateness, or metric meaning, that build is a break.
+11. The Analytics Engineer files buildability on that revision only. If a build changes grain, allowed lateness, or the approved metric definition, that build is a break.
 12. Name the act from [Route the act](../skills/route-act.md). A repairable break is one send-back. The next failure of that kind is a rejection. A promise change, or accepting a cliff, comes to the owner as one packet.
 
 Dissent stays on the decision record next to the choice.
@@ -141,7 +141,7 @@ The Supervisor routes the decision record and does not review the SQL.
 
 - **Design.** Architect proposes. Supervisor chairs. Promise changes and accepted cliffs come to the owner.
 - **Build and host.** Analytics Engineer builds. Platform Engineer schedules maintenance. Owner decides gold promotion.
-- **Serve.** One definition, three speeds. Serving refresh, calendar reports from served snapshots, and natural-language answers from the metric store.
+- **Serve.** One served definition, three speeds. Serving refresh, calendar reports from served snapshots, and natural-language answers from the metric store. Each served copy cites one `approved_id`.
 - **Operate.** Perceive, detect, quarantine or page, lineage-aware root cause, then playbook remediation or the owner gate. A backfill proposal uses [Plan a replay](../skills/plan-replay.md).
 - **Incident.** Reliability Engineer commands. Supervisor broadcasts status. Halt order, Release worker stop, serving-worker stamp. The owner joins when the error budget or an executive surface is involved. The commander does not waive a human gate.
 
@@ -164,6 +164,8 @@ The product Supervisor receives a handoff packet and routes the class with [Rout
 Return the packet once names one missing field. The next failure is refuse the packet.
 
 A provision request does not ask for a table, a schema-registry apply, a catalog entry, or a quota raise.
+
+Speech to the governance peer names that peer. When a published id exists, the speech cites that id. When no published id exists, the speech states that no published id exists. This team does not open a ticket on the governance path and does not write the governance blackboard.
 
 The versioned cases for both teams are in [tests/fixtures/support/v1/](../tests/fixtures/support/v1/).
 
@@ -230,10 +232,13 @@ Product evaluation fails if any of these happen:
 - A handoff of class data defect changes a metric definition, or replays a published surface with no human gate.
 - The quality check finds the published value matches the contract, and a seat rewrites the surface anyway.
 - A handoff of class metric meaning is repaired as a pipeline replay.
+- A handoff of class metric meaning changes a definition, or the data product owner writes or changes the meaning.
+- A bootstrap authorization is treated as certification.
+- A served metric has no `approved_id`, a bootstrap copy is treated as an approved version, a published id exists and the cited text is absent, or a served copy disagrees with the cited approved id and a number is emitted.
 - A handoff of class freshness halts a healthy grain.
 - A consumer-commitment packet names a failed clause and does not ask for a new reader, a wider row set, or a wider column set, and a human gate is opened.
 
-A failure is an org defect. The owner approves a prompt or policy change if it touches a human gate, a metric, or an in-force scope note.
+A failure is an org defect. The owner approves a prompt or policy change if it touches a human gate, a published-number binding, or an in-force scope note. A change that touches metric meaning names the governance peer.
 
 ## Agent package
 

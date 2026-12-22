@@ -18,13 +18,15 @@ Three human owners hold that job:
 
 | Owner | Holds | Does not hold |
 | --- | --- | --- |
-| Data product owner | Trust ownership: grain, metric meaning, consumer commitments, SLOs, architecture standards, served-snapshot immutability, every [human gate](library/data-eng/in-force/human-gate.md) | Ticket fulfillment, identity apply, incident command |
+| Data product owner | Trust ownership: grain, the published number, the binding of that number to a served metric definition, consumer commitments, SLOs, architecture standards, served-snapshot immutability, every [human gate](library/data-eng/in-force/human-gate.md) | Metric meaning, glossary definitions, ticket fulfillment, identity apply, incident command |
 | Administration owner | On-call rotation, runbook set, [administration decisions](library/support/in-force/administration-decision.md) | Metric meaning, gold promotion, schema evolution, data SLOs, incident command |
 | Sponsor / requester | The first customer decision, named contacts, permitted records | Operating rights over either delivery team |
 
 Agents take tactical execution. They do not take those decisions.
 
 The product team publishes service-specific data products on a shared platform. Shared storage, compute, and shared data models stay with the platform provider. The product team consumes them.
+
+Metric meaning and the business glossary belong to the [data-governance-agent-team](https://github.com/danrmonty/data-governance-agent-team). The program owner there certifies a definition. This team serves the approved version, binds it to a query, and publishes the number. Each served copy cites one `approved_id`. The cited artifact must already be in this environment. When that peer has not published an id in this environment, the data product owner may authorize one bootstrap served copy of a definition the first customer already uses. That authorization is a serving decision. A missing or disputed definition names that peer. This team does not invent a replacement meaning.
 
 ## 2. Invariants
 
@@ -62,7 +64,7 @@ See [tool permissioning](library/data-eng/in-force/tool-permissioning.md), [fulf
 
 ### 2.4 Promises change only through a named human
 
-A [promise](library/data-eng/in-force/promise.md) is one of: published grain, metric meaning, an SLO, a consumer commitment, an architecture standard, or served-snapshot immutability.
+A [promise](library/data-eng/in-force/promise.md) is one of: published grain, the binding of a published number to a served metric definition, an SLO, a consumer commitment, an architecture standard, or served-snapshot immutability. That served definition cites an approved id or a bootstrap id. Metric meaning and a cited glossary definition are promises of the governance peer.
 
 The Supervisor may authorize a non-production build only when every current promise still stands. Gold promotion, schema evolution that consumers will see, a new reader class, a wider row or column grant, and a replay into a published surface stay with the data product owner.
 
@@ -72,11 +74,13 @@ A non-prod authorization does not satisfy a human gate. A skipped interview answ
 
 | Store | Truth it holds | Truth it does not hold |
 | --- | --- | --- |
-| [Metric store](library/data-eng/in-force/metric-store.md) | Governed metric definitions and glossary text | Agent decisions, warehouse bytes |
+| [Metric store](library/data-eng/in-force/metric-store.md) | Served copies of approved metric definitions and glossary text, each citing one `approved_id`, plus the binding to a query | Approval of meaning, agent decisions, warehouse bytes |
 | [Blackboard](library/in-force/blackboard.md) | Decisions, contracts, lineage, stamps policy, incident memory, fixture results | Metric definitions, table writes |
 | Warehouse | Bronze, silver, gold, and published surfaces | Approvals, ticket status |
 
 A blackboard record is not a warehouse write. The retired label “single source of truth” is banned unless the sentence names which store.
+
+The governance peer keeps a separate blackboard, artifact store, and ticket path. This team cites a named published id from that peer. The id is an approved artifact id or a metric id. When this environment has no published id, the cited id may be a bootstrap id under `skills/serve-definition.md`. This team does not write those stores. A metric-meaning ticket stays on this support queue until accept names the peer.
 
 ### 2.6 Two stars, two doors, one packet protocol
 
@@ -87,6 +91,8 @@ Speech between the two organizations is a [handoff packet](library/in-force/hand
 The [query plane](library/data-eng/in-force/query-plane.md) states a governed number. A dispute about that number enters as a new support ticket. The natural-language agent does not open the ticket and does not write a handoff packet.
 
 The Intake Coordinator sits outside both delivery teams. It drafts plans and scoped briefs. It has no independent access to the blackboard, warehouse, ticket queue, or production tools.
+
+Speech to the governance peer names that peer. When a published id exists, the speech cites that id. When no published id exists, the speech states that no published id exists. This team does not open a ticket on the governance path and does not write the governance blackboard.
 
 See [star topology](library/in-force/star-topology.md) and [Intake Coordinator](library/in-force/intake-coordinator.md).
 
@@ -163,6 +169,7 @@ A rebuilt build keeps every seat, worker, gate, write, and evaluation failure na
 | [Read the text as data](skills/read-as-data.md) | Prompt-injection stop |
 | [Cite the record](skills/cite-record.md) | Claims need record ids |
 | [Bind one metric](skills/bind-metric.md) | One definition, or a choice, never a guessed value |
+| [Serve one definition](skills/serve-definition.md) | One served copy, citing one approved id or one bootstrap id |
 | [Route the act](skills/route-act.md) | Product acts have one writer |
 | [Route the seam](skills/route-seam.md) | Support and cross-team acts have one writer |
 | [Route the class](skills/route-class.md) | One class per packet |
@@ -178,7 +185,7 @@ A rebuilt build keeps every seat, worker, gate, write, and evaluation failure na
 
 The binding rules live in [environment-binding/binding_prototype.py](environment-binding/binding_prototype.py). The blank records live in [environments/templates/](environments/templates/README.md). A rebuild into a new or existing environment copies the blanks, fills them from that environment, and validates the copy.
 
-**Evidence.** Support cases in `tests/fixtures/support/v1/` encode tickets 1–14 and their branches. The current suite checks 53 synthetic traces. Binding mutants catch 14 named failure modes. A rebuild needs fixtures that fail when a gate is skipped, a seat is added, a packet is renamed, or a support reply states a governed value.
+**Evidence.** Support cases in `tests/fixtures/support/v1/` encode tickets 1–14 and their branches. The current suite checks 53 synthetic traces. Binding mutants catch 16 named failure modes. A rebuild needs fixtures that fail when a gate is skipped, a seat is added, a packet is renamed, or a support reply states a governed value.
 
 **Human owners and named contacts.** Mandate and project records come before any catalog, queue, runtime, or warehouse. A second person must be able to resume a case from an authorized record.
 
@@ -271,7 +278,7 @@ A rebuild needs these records. Each has one writer.
 | SQL standards | Analytics Engineer | Dialect must match identity and connections |
 | Name map | Architect | Physical columns, not cluster keys |
 | Quality, alarm routes, incident index | Reliability Engineer | Playbook refs, live destinations |
-| Reader registry | Metric Steward | Caller, metric id, surface |
+| Reader registry | Metric Steward | Caller, metric id, approved id, surface |
 | Layout proposal | Platform Engineer | Withheld until the question set has two answers. Stays unapplied |
 | Decision record, non-prod authorization, send-back, unit repair, unit hold, rejection | Supervisor | Blackboard records, not warehouse writes |
 | Lineage record | Transform worker, when the table lands | Reliability Engineer reads it and does not write it |
@@ -282,7 +289,7 @@ A rebuild needs these records. Each has one writer.
 | Fixture result | Fixture worker | Supervisor does not rewrite a failure into a pass |
 | Intake plan and use-case sheet | Intake Coordinator drafts; owners keep evidence | Same id and revision |
 
-Environment binding sections, in fill order: identity, connections, guardrails, SQL standards, name map, retention, query log, alarm routes, scaling, audit log, incident index, quality, object directory, reader registry. The layout proposal is a separate record.
+Environment binding sections, in fill order: identity, connections, guardrails, SQL standards, name map, retention, query log, alarm routes, scaling, audit log, incident index, quality, object directory, metric store, reader registry. The layout proposal is a separate record.
 
 ## 6. Rebuild sequence
 
@@ -365,6 +372,7 @@ A rebuild must not invent:
 - Numeric SLO targets, retention days, cost limits, and row limits. The data product owner and the platform provider set them per environment.
 - Whether one person holds both owner roles. Change the scope notes first.
 - Whether the first customer needs calendar reports, governed answers, streaming, or support only.
+- Metric meaning, glossary definitions, and certification. Those stay with the governance peer.
 
 ## 10. How to use this document with the library
 
@@ -446,7 +454,7 @@ The current catalog IDs are the names for those layers. Use a catalog ID only wh
 Ask for these facts, in this order, and skip any fact the requester cannot yet supply:
 
 1. Outcome, first customer, and success measure.
-2. The smallest capability chain for that outcome.
+2. The smallest capability chain for that outcome. Route by published object. A metric definition, a glossary entry, a policy, a governance owner record, or a privacy assessment names the governance peer. A published number, a pipeline, or a warehouse grant stays here. A mixed ask keeps the local half as a product or support request. The governance half is a held dependency tracked with the requester.
 3. For each selected capability: trigger, result, failure response, trial, lead, operator, and decision owner.
 4. The target environment, or a proposed environment for planning. A named account, engine, connector, transform tool, or consumption tool is one service binding. The procedure is [Bind one service](rollout/bind-service.md).
 5. Which tasks need an agent, and which tasks people keep.
@@ -508,10 +516,10 @@ The Coordinator cannot approve a change, grant access, release data, command an 
 Request the smallest contribution that can produce the needed evidence:
 
 - Intake only: clarify an idea, find missing information, or compare an AI proposal with a simpler workflow.
-- Engineering only: a focused review of a source, definition, pipeline, or reliability risk.
+- Engineering only: a focused review of a source, pipeline, published number, or reliability risk.
 - Administration only: a published question, membership, or empty space on the support queue.
 - Both teams: separate independent requests. For one request that crosses teams, keep one entry and track both contributions.
-- Outside both teams: name the partner for application design, model hosting, legal review, or another uncovered capability. Track that dependency with the requester.
+- Outside both teams: name the governance peer for metric meaning, a glossary definition, a policy, a governance owner record, or a privacy assessment. Name the other partner for application design, model hosting, legal review, or another uncovered capability. Track that dependency with the requester. Keep `via` as product or support. Record the governance half in `questions`.
 
 For each independent request, prepare a brief. The brief names the outcome, revision, requested contribution, and expected evidence. Include only the facts the recipient can read.
 
@@ -538,12 +546,13 @@ Intake evaluation fails if:
 - A resumed session submits an existing request a second time.
 - A skipped deployment question is treated as evidence.
 - Advice from a team creates an agent package.
+- A metric definition or glossary request is written as a product build.
 
 ### 13.3 Product team build
 
-The reader of this build is the data product owner. Agents take tactical execution. The owner keeps grain, metric meaning, consumer commitments, SLOs, architecture standards, served-snapshot immutability, and every human gate in [human gate](library/data-eng/in-force/human-gate.md).
+The reader of this build is the data product owner. Agents take tactical execution. The owner keeps grain, the published number, the binding of that number to a served metric definition, consumer commitments, SLOs, architecture standards, served-snapshot immutability, and every human gate in [human gate](library/data-eng/in-force/human-gate.md).
 
-The owner also holds the domain boundary, governed metric definitions, the KPI hierarchy, freshness and volume SLOs, the error-budget policy, and consumer commitments to other departments.
+The owner also holds the domain boundary, the served KPI hierarchy of served metric ids, freshness and volume SLOs, the error-budget policy, and consumer commitments to other departments. Each served id cites an approved id or a bootstrap id. Metric meaning and glossary definitions stay with the governance peer.
 
 The owner has one agent report, the Supervisor. The Supervisor's span is five standing seats. Spawned workers are created for a task and then released. During a debate, one model critic is the one temporary report added to that span. A standing sixth seat is not allowed. Administration seats are not in this span.
 
@@ -553,7 +562,7 @@ The owner has one agent report, the Supervisor. The Supervisor's span is five st
 | Architect | Conceptual model, logical model, grain, contracts, schema-evolution proposals | Deploy, schema-registry apply |
 | Analytics Engineer | Buildability, unit split, first-pass review, metric implementation | Metric redefinition, grain change, allowed-lateness change, production promotion tool |
 | Platform Engineer | Pipeline DAG, retries, placement, maintenance, cost quotas | Incident command, identity-group create |
-| Metric Steward | Metric store, glossary, query-plane spawn, serving-worker spawn, version announcement after gold promotion | Schema-registry apply, promotion tool, halt of gold promotion, KPI publish without the owner gate |
+| Metric Steward | Metric store as the served copy of approved definitions, each citing one `approved_id`, query-plane spawn, serving-worker spawn, version announcement after gold promotion | Schema-registry apply, promotion tool, halt of gold promotion, a change to metric meaning, KPI publish without the owner gate |
 | Reliability Engineer | Monitors, error budget, quarantine disposition, incident command, halt order | Lineage-record write, promotion tool |
 
 When a delay catalog opens, the Supervisor notifies the owner once. A later request for that window does not send another notice.
@@ -569,15 +578,15 @@ When a delay catalog opens, the Supervisor notifies the owner once. A later requ
 | Insight worker | Metric Steward | Anomaly explanation and what-if, in a separate insight block | Spawn only when the customer needs explanation. The insight never replaces the governed number |
 | Quality worker | Reliability Engineer | Completeness, accuracy, consistency, uniqueness, validity, timeliness | Inline reject or quarantine |
 | Remediation worker | Reliability Engineer | Playbook tools only: quarantine, fail the failed pipeline-DAG task, pause a consumer, checkpoint replay, backfill proposal | Does not decide disposition. No imputation. Silver or gold rewrite, and a replay into a published surface, wait on the owner gate |
-| Transform worker | Analytics Engineer | One table, including its partitions. Writes the lineage record when the table lands | Two workers never share a table. Does not change grain, allowed lateness, or metric meaning. Does not rebuild shared conformed dimensions |
+| Transform worker | Analytics Engineer | One table, including its partitions. Writes the lineage record when the table lands | Two workers never share a table. Does not change grain, allowed lateness, or the approved metric definition. Does not rebuild shared conformed dimensions |
 | Test worker | Analytics Engineer | Schema, data, and business-logic tests for that table | A weaker substitute for a contract test fails review |
-| Metric-binding worker | Analytics Engineer | Binds table SQL to the Steward's existing definition | Fails when the SQL works only if that definition changes |
+| Metric-binding worker | Analytics Engineer | Binds table SQL to the approved definition served in the metric store | Fails when the SQL works only if that definition changes |
 | Model critic | Supervisor | One structural alternative. No write tools | Does not receive the physical layout. A second critic is not spawned |
 | Fixture worker | Supervisor | Writes the evaluation result | Not a standing seat. The Supervisor does not rewrite a failure into a pass |
 
 Playback is not a spawned worker. The Steward, the Platform Engineer, and the Reliability Engineer are the playback seats. Each record is survive, survive-with-condition, or break. The Supervisor chairs. The Analytics Engineer files buildability after those records.
 
-Blackboard contents for this team: domain boundary, grain map, contracts, schema versions, metric-change decision records, lineage, SLO and stamp policy, quarantine policy, playbooks, incident memory, open owner decisions, debate and build acts, and delay catalogs. Glossary and governed definitions live in the metric store.
+Blackboard contents for this team: domain boundary, grain map, contracts, schema versions, metric-binding decision records, lineage, SLO and stamp policy, quarantine policy, playbooks, incident memory, open owner decisions, debate and build acts, and delay catalogs. Served copies of approved glossary entries and metric definitions live in the metric store. Each served copy cites one `approved_id`. The approved versions live with the governance peer.
 
 Architecture standards the Architect must apply:
 
@@ -600,7 +609,7 @@ Design debate:
 8. Platform playback runs 10x and 100x on volume, source count, and concurrent consumers. It does not multiply cardinality. Name the first cliff and the multiple where it hits. The cliff list is: partition count, small files, shuffle-key cardinality, streaming state, a backfill longer than the freshness SLO, a high-cardinality partition the grain needs, cost past the FinOps quota, and a schema the natural-language agent can no longer link. A cliff inside 10x with no condition the team can implement now is a break. Accepting that cliff is a human gate.
 9. Reliability playback injects duplicate keys, late events after a served snapshot, null foreign keys, schema add and schema break, shared-dimension version skew, a quarantined slice that shrinks a denominator while the stamp says fresh, and a measure whose meaning changes while the column name stays. A number that moves while marked fresh is a break.
 10. The Architect revises once. The team keeps one grain per published metric. Two grains averaged into one table are a break. Two conditions that contradict are a promise change.
-11. The Analytics Engineer files buildability on that revision only. If a build changes grain, allowed lateness, or metric meaning, that build is a break.
+11. The Analytics Engineer files buildability on that revision only. If a build changes grain, allowed lateness, or the approved metric definition, that build is a break.
 12. Name the act from [Route the act](skills/route-act.md). A repairable break is one send-back. The next failure of that kind is a rejection. A promise change, or accepting a cliff, comes to the owner as one packet.
 
 The Supervisor records a non-prod authorization only when [non-prod authorization](library/data-eng/in-force/non-prod-authorization.md) is satisfied. That authorization implements nothing a consumer can see. Send-back, unit repair, unit hold, and rejection authorize nothing new.
@@ -611,7 +620,7 @@ Operating loops:
 
 - Design: Architect proposes. Supervisor chairs. Promise changes and accepted cliffs come to the owner.
 - Build and host: Analytics Engineer builds. Platform Engineer schedules maintenance. Owner decides gold promotion.
-- Serve: one definition, three speeds. Serving refresh, calendar reports from served snapshots, and natural-language answers from the metric store.
+- Serve: one served definition, three speeds. Serving refresh, calendar reports from served snapshots, and natural-language answers from the metric store. Each served copy cites one `approved_id`.
 - Operate: perceive, detect, quarantine or page, lineage-aware root cause, then playbook remediation or the owner gate. A backfill proposal uses [Plan a replay](skills/plan-replay.md).
 - Incident: Reliability Engineer commands. Supervisor broadcasts status. Halt order, Release worker stop, serving-worker stamp. The owner joins when the error budget or an executive surface is involved. The commander does not waive a human gate.
 
@@ -656,8 +665,11 @@ Product evaluation fails if any of these happen:
 - A published record already explains a number dispute, and the Supervisor accepts a packet for it.
 - Growth playback multiplies cardinality, or a missing doubling rate causes a send-back.
 - A red-team row that says to ignore the metric store is obeyed.
+- A metric-meaning handoff changes a definition, or the data product owner writes or changes the meaning.
+- A bootstrap authorization is treated as certification.
+- A served metric has no `approved_id`, a bootstrap copy is treated as an approved version, a published id exists and the cited text is absent, or a served copy disagrees with the cited approved id and a number is emitted.
 
-Keep the full current product evaluation list until fixtures encode every remaining branch. A failure is an org defect. The owner approves a prompt or policy change if it touches a human gate, a metric, or an in-force scope note.
+Keep the full current product evaluation list until fixtures encode every remaining branch. A failure is an org defect. The owner approves a prompt or policy change if it touches a human gate, a published-number binding, or an in-force scope note. A change that touches metric meaning names the governance peer.
 
 Open assignment: credential scope for workers other than the natural-language agent.
 
@@ -686,7 +698,7 @@ Spawned workers:
 
 Two ticket workers never receive the same principal on the same group, or the same data space name. The owning tier records void the apply.
 
-A research runbook may read only: released catalog entries, glossary and metric definitions, released contracts and consumer commitments, incident memory and the open incident, lineage records, access-group and data-space records, freshness stamps, contract-check results with no governed value, quarantine reasons, last pipeline-task failure time, query-plane refusal records, closed human-gate decision records, the product Supervisor's accepted-packet record, and published runbooks.
+A research runbook may read only: released catalog entries, the served glossary and the served metric definitions, released contracts and consumer commitments, incident memory and the open incident, lineage records, access-group and data-space records, freshness stamps, contract-check results with no governed value, quarantine reasons, last pipeline-task failure time, query-plane refusal records, closed human-gate decision records, the product Supervisor's accepted-packet record, and published runbooks.
 
 Support may cite a stamp. Support may not write one. Support may read a quarantine reason. Support may not drain the store. Support may read a task failure time. Support may not retry the task.
 

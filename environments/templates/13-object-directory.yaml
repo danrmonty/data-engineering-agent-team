@@ -1,6 +1,6 @@
 # Blackboard record.
 # Writer: Platform Engineer.
-# This record is a projection. Definitions stay in the metric store.
+# This record is a projection. Served copies stay in the metric store.
 # Add one list item per object.
 # After the Release worker finishes the rollout, set released to true.
 # When released is true, the natural-language agent reads that gold-layer row.

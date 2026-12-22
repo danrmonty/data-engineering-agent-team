@@ -30,7 +30,7 @@ CAUTION: A service with no SQL dialect stays on the infrastructure worksheet. It
 
 ## Records agents use first
 
-Agents read the identity, connections, guardrails, SQL standards, and name map first. The validator requires all 14 binding sections. Keep each designated writer and status unchanged.
+Agents read the identity, connections, guardrails, SQL standards, and name map first. The validator requires all 15 binding sections. Keep each designated writer and status unchanged.
 
 The natural-language agent also needs one released object in the gold layer. That row is in the object directory. When the rollout ends, the Release worker sets `released` to true.
 
@@ -53,8 +53,9 @@ The layout proposal stays withheld until the question set has two answers. It is
 | 11 | `11-incident-index.yaml` | Reliability Engineer | Watermark. The incident-memory ref is already set. |
 | 12 | `12-quality.yaml` | Reliability Engineer | Playbook ref and the first check |
 | 13 | `13-object-directory.yaml` | Platform Engineer | One row per observed object |
-| 14 | `14-reader-registry.yaml` | Metric Steward | Caller, caller version, metric id, and surface |
-| 15 | `15-layout-proposal.yaml` | Platform Engineer | Object name. Cluster keys stay empty. |
+| 14 | `14-metric-store.yaml` | Metric Steward | Served text, cited text, glossary copies, metric id, and approved id |
+| 15 | `15-reader-registry.yaml` | Metric Steward | Caller, caller version, metric id, approved id, and surface |
+| 16 | `16-layout-proposal.yaml` | Platform Engineer | Object name. Cluster keys stay empty. |
 
 ## Prove the records
 

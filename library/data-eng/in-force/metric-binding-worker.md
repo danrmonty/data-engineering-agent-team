@@ -16,11 +16,11 @@ Binding attaches a physical query to a governed metric definition so the query c
 
 ## Scope in this org
 
-Spawned when a table serves a governed metric. Fails when the SQL only works if the Steward’s definition changes.
+Spawned when a table serves a governed metric. Fails when the SQL only works if the approved definition changes.
 
 ## Not this term
 
-The Metric Steward holds the definition. The transform worker builds the table.
+The governance peer holds the approved definition. The Metric Steward serves it. The transform worker builds the table.
 
 ## Source
 

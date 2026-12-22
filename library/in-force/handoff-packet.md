@@ -41,7 +41,7 @@ Freshness uses the operate loop. The freshness stamp says fresh and the window i
 
 Pipeline uses `skills/plan-replay.md`. A replay into a published surface is a human gate. Data administration does not run the replay.
 
-Metric meaning is one human-gate packet. The Metric Steward prepares it. The glossary and the metric definitions do not contain the metric, or the asker says the written definition is the wrong rule. The tier does not calculate a value to choose this class. The Metric Steward does not repair a pipeline under this class.
+Metric meaning names the governance peer. The glossary and the metric definitions do not contain the metric, or the asker says the written definition is the wrong rule. The product Supervisor accepts the packet, names that peer on the blackboard record, and does not change the definition. The data product owner does not write or change the meaning. The tier does not calculate a value to choose this class. The Metric Steward does not repair a pipeline under this class. The owning tier closes the ticket by citing that accept record.
 
 Schema change uses `library/data-eng/in-force/schema-evolution.md`. The Architect proposes. The data product owner approves. The Release worker applies the registry. Data administration does not apply it.
 
@@ -51,7 +51,7 @@ FinOps quota stays with the Platform Engineer. When the quota is a promise, it a
 
 Incident attachment puts the ticket id on the open incident record. It spawns no worker and grants nothing. The Reliability Engineer stays incident commander. This is the one class whose support runbook may already have closed at T1.
 
-The data-product Supervisor writes a blackboard record for every accepted packet. On accept, the record names the packet id and the class. When the class produces a playbook id, a decision record, a consumer commitment, a freshness stamp, or incident memory, the same record names that id and the claim it supports. The record contains no draft SQL and no secret. The owning tier closes the ticket by citing that id. When the class ends in an apply that fulfillment allows, the provision request names the open ticket id. The owning tier replies. Then the ticket closes. The reply states no governed value.
+The data-product Supervisor writes a blackboard record for every accepted packet. On accept, the record names the packet id and the class. When the class is metric meaning, the same record names the governance peer. When the class produces a playbook id, a decision record, a consumer commitment, a freshness stamp, or incident memory, the same record names that id and the claim it supports. The record contains no draft SQL and no secret. The owning tier closes the ticket by citing that id. When the class ends in an apply that fulfillment allows, the provision request names the open ticket id. The owning tier replies. Then the ticket closes. The reply states no governed value.
 
 Return the packet once names one missing field. The administration supervisor fills that field on the same packet. The asker does not file a second ticket. Both supervisors have refused when the data-product Supervisor refused the handoff packet and no published runbook can fulfill the ticket. The administration owner then classifies it. The file is `library/support/in-force/administration-decision.md`. The owner names one existing class, or closes the ticket. The owner does not fulfill. A product class after that decision is a new handoff packet. The packet cites the decision id. It is not a renamed copy of the refused packet.
 

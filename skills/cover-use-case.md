@@ -56,7 +56,7 @@ Follow the affected line to other dependent decisions.
 
 - **A01, A02:** Name the customer's task and its trigger. Describe the cost of a late, wrong or unavailable result.
 - **B08 + F34:** Name who owns the business outcome and who operates the service. Record the escalation path.
-- **C14:** Agree on the business terms, units and time window. Cite the glossary or metric ID.
+- **C14:** Agree on the business terms, units and time window. Cite the served glossary or metric ID. A missing published id uses the bootstrap rule.
 - **D20:** List the approved tools and data paths. Identify any unofficial exports or AI services.
 
 ### 02 Understand

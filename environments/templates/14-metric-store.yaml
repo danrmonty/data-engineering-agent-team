@@ -1,0 +1,26 @@
+# Blackboard record.
+# Writer: Metric Steward.
+# One row per served metric id.
+# served_text and served_glossary are the copies in the metric store.
+# cited_text and cited_glossary are the cited artifact already in this environment.
+# approved_id is the published id from the governance peer, or bootstrap:// plus the metric id.
+# Do not paste SQL. The definition text is the served copy.
+# Replace each FILL.
+# Example metric_id: service_event_count.
+# Example approved_id: metric://service_event_count@3.
+
+record_type: environment_binding
+section: metric_store
+environment_id: FILL
+revision: FILL
+body:
+  status: observed
+  writer: metric_steward
+  watermark: FILL
+  entries:
+    - metric_id: FILL
+      approved_id: FILL
+      served_text: FILL
+      cited_text: FILL
+      served_glossary: FILL
+      cited_glossary: FILL

@@ -61,7 +61,7 @@ The catalog IDs in [buildouts.yaml](buildouts.yaml) are the names for those laye
 Ask for these facts, in this order, and skip any fact the requester cannot yet supply:
 
 1. Outcome, first customer, and success measure.
-2. The smallest capability chain for that outcome.
+2. The smallest capability chain for that outcome. Route by published object. A metric definition, a glossary entry, a policy, a governance owner record, or a privacy assessment names the governance peer. A published number, a pipeline, or a warehouse grant stays here. A mixed ask keeps the local half as a product or support request. The governance half is a held dependency tracked with the requester.
 3. For each selected capability: trigger, result, failure response, trial, lead, operator, and decision owner.
 4. The target environment, or a proposed environment for planning. A named account, engine, connector, transform tool, or consumption tool is one service binding. Follow [Bind one service](bind-service.md).
 5. Which tasks need an agent, and which tasks people keep.

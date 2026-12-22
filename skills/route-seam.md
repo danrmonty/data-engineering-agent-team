@@ -62,7 +62,7 @@ A published record explains the surprise. The record is a different metric id, a
 
 The freshness stamp says fresh and the asker says the window is late, or the stamp is missing. The act is a handoff packet. The class is freshness. A stamp that already says stale is the research reply above.
 
-The asker states the written definition and says that rule is the wrong rule. The act is a handoff packet. The class is metric meaning. The same class applies when the glossary and the metric definitions do not contain the metric.
+The asker states the written definition and says that rule is the wrong rule. The act is a handoff packet. The class is metric meaning. The same class applies when the glossary and the metric definitions do not contain the metric. Accept names the governance peer on the blackboard record. It does not change the definition. Close cites that accept record.
 
 One metric id is named. The asker is not disputing the definition text and is not saying the window is late. The freshness stamp for that window says fresh. The asker names a contradiction with a released contract or with that definition. No record in the research-reply case accounts for it. The contract check failed or is missing. The act is a handoff packet. The class is data defect.
 

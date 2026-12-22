@@ -26,6 +26,7 @@ Load each skill only on its trigger. [Public packs](../reference/public-skill-re
 
 ## Product team
 
+- [Serve one definition](serve-definition.md) before a served copy is written to the metric store.
 - [Route the act](route-act.md) before a product design or build decision. For a cross-team packet, use Route the seam.
 - [Review a unit](review-unit.md) after a table lands, before the Release worker takes the unit.
 - [Plan a replay](plan-replay.md) before a backfill proposal or a replay of history.

@@ -23,7 +23,7 @@ The product act is the matching paragraph. Obey that paragraph. The administrati
 | freshness | Write a freshness stamp, or halt a grain |
 | pipeline | Load `skills/plan-replay.md`, or run the replay |
 | schema change | Apply the schema registry |
-| metric meaning | Change the definition, or calculate a value to choose the class |
+| metric meaning | Change the definition, decide the meaning, or calculate a value to choose the class |
 | consumer commitment | Grant from the handoff packet |
 | FinOps quota | Raise the quota, or create the space from the handoff packet |
 | incident attachment | Grant a group, or take incident command |

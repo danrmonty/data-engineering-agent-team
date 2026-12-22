@@ -33,10 +33,10 @@ Procedure: [Intake a use case](../skills/intake-use-case.md).
 Request the smallest contribution that can produce the needed evidence:
 
 - **Intake only:** clarify an idea, find missing information, or compare an AI proposal with a simpler workflow.
-- **Engineering only:** a focused review of a source, definition, pipeline, or reliability risk.
+- **Engineering only:** a focused review of a source, pipeline, published number, or reliability risk.
 - **Administration only:** a published question, membership, or empty space on the support queue.
 - **Both teams:** separate independent requests. For one request that crosses teams, keep one entry and track both contributions.
-- **Outside both teams:** name the partner for application design, model hosting, legal review, or another uncovered capability. Track that dependency with the requester.
+- **Outside both teams:** name the governance peer for metric meaning, a glossary definition, a policy, a governance owner record, or a privacy assessment. Name the other partner for application design, model hosting, legal review, or another uncovered capability. Track that dependency with the requester. Keep `via` as product or support. Record the governance half in `questions`.
 
 ## Coordination boundary
 
@@ -91,6 +91,8 @@ Intake evaluation fails if:
 - Selecting engineering agents does not add `environment-binding`.
 - Selecting administration agents does not add `support-runbooks`.
 - Advice alone requires either package.
+- A metric definition or glossary request is written as a product build.
+- A mixed ask writes the governance half as `via: product` or `via: support`.
 
 The synthetic pilot is [intake.example.yaml](../rollout/intake.example.yaml). The requester expects administration alone. A new daily snapshot also needs engineering. The existing access ticket stays in support.
 

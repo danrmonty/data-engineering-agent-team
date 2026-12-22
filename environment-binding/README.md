@@ -34,7 +34,7 @@ Exit 0 means the rules caught every named failure mode. Exit 1 means the example
 
 ## What calls this module
 
-The [template checker](../environments/templates/check_templates.py) loads this file by path. It uses `valid_binding` to fill a copy in memory. With `--dir`, it reads the supplied records instead. The checker compares record IDs and revisions, including the separate layout proposal. It calls `validate_binding` for the 14 binding sections.
+The [template checker](../environments/templates/check_templates.py) loads this file by path. It uses `valid_binding` to fill a copy in memory. With `--dir`, it reads the supplied records instead. The checker compares record IDs and revisions, including the separate layout proposal. It calls `validate_binding` for the 15 binding sections.
 
 This folder has no `__init__.py` file. A caller loads the file by path.
 

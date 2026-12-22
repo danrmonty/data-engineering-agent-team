@@ -153,7 +153,7 @@ source_terms:
 
 A metric ontology names metrics, their grain, their dimensions, and the relations among them, so a question can be mapped to a metric id.
 
-The Metric Steward holds it. Natural-language agents use it. They do not extend it in an answer.
+The governance peer holds the approved metric meaning. The Metric Steward serves the ontology of those approved ids. Natural-language agents use it. They do not extend it in an answer.
 
 Source: Semantic-layer and ontology practice.
 
@@ -231,7 +231,7 @@ source_terms:
 
 Glossary integration links glossary terms to columns, metrics, and catalog entries so the word and the field stay attached.
 
-The Steward’s glossary is the source. Integration does not create a second definition.
+The approved glossary from the governance peer is the source. Integration does not create a second definition.
 
 Source: Catalog products.
 

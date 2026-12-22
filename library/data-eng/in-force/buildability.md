@@ -16,7 +16,7 @@ Buildability asks if a design can be built with the construction rules already a
 
 ## Scope in this org
 
-The Analytics Engineer files buildability on the revision only, after playback. Survive means pure tasks, one table each, the time policy intact, and the contract tests as the tests that will run. A build that changes grain, allowed lateness, or metric meaning is a break. A break that can be repaired without a promise change is one send-back. The next failure of that kind is a rejection. A promise change, or accepting a cliff, comes to the owner as one packet. The Supervisor does not reject that packet and does not authorize non-prod.
+The Analytics Engineer files buildability on the revision only, after playback. Survive means pure tasks, one table each, the time policy intact, and the contract tests as the tests that will run. A build that changes grain, allowed lateness, or the approved metric definition is a break. A break that can be repaired without a promise change is one send-back. The next failure of that kind is a rejection. A promise change, or accepting a cliff, comes to the owner as one packet. The Supervisor does not reject that packet and does not authorize non-prod.
 
 ## Not this term
 

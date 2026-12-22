@@ -2,9 +2,11 @@
 # Writer: Metric Steward.
 # One row per agent or report that queries a metric.
 # The metric definition stays in the metric store.
+# approved_id is the published id from the governance peer, or bootstrap:// plus the metric id.
 # caller_version is the prompt revision or the report revision.
 # Replace each FILL.
 # Example caller: nl-agent. Example metric_id: service_event_count.
+# Example approved_id: metric://service_event_count@3.
 
 record_type: environment_binding
 section: reader_registry
@@ -18,4 +20,5 @@ body:
     - caller: FILL
       caller_version: FILL
       metric_id: FILL
+      approved_id: FILL
       surface: FILL

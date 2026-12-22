@@ -192,16 +192,16 @@ inventory:
   metric-store:
     - id: metric-service
       source: builds/product.md#blackboard
-      records: [13-object-directory, 14-reader-registry]
-      ask: "Metric Steward: Where do the glossary, KPI hierarchy, versioned definitions and semantic bindings live?"
-      verify: Resolve two readers to the same metric ID, grain and window. An ambiguous term returns choices.
-      gap: Request a governed definition service and an owner decision for disputed meaning. Do not copy formulas into the blackboard.
+      records: [13-object-directory, 14-metric-store, 15-reader-registry]
+      ask: "Metric Steward: Where do the served glossary, KPI hierarchy, approved definition copies and semantic bindings live?"
+      verify: Resolve two readers to the same metric ID, grain and window. An ambiguous term returns choices. Each served definition cites one approved_id, and the served text matches the cited text already in this environment or the authorized bootstrap copy.
+      gap: Request a serving store for the approved definitions. Record the approved_id. Name the governance peer for disputed meaning. Do not copy formulas into the blackboard.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
 
   catalog:
     - id: asset-and-reader-index
       source: builds/product.md#architecture-standards-the-architect-must-apply
-      records: [13-object-directory, 14-reader-registry]
+      records: [13-object-directory, 14-metric-store, 15-reader-registry]
       ask: "Platform Engineer and Metric Steward: Which directory links assets to releases, commitments, reader versions and notice recipients?"
       verify: Resolve an observed test object to its contract, definition and affected readers. Verify that drafts stay hidden.
       gap: Request the catalog and reader register. Hold reader-impact claims and public discovery until the records reconcile.
@@ -236,7 +236,7 @@ inventory:
   domain-models:
     - id: transformation-workspace
       source: builds/product.md#parallel-build-and-first-pass-review
-      records: [04-sql-standards, 05-name-map, 15-layout-proposal]
+      records: [04-sql-standards, 05-name-map, 16-layout-proposal]
       ask: "Analytics Engineer: Which isolated workspace compiles versioned transforms, tests and metric bindings for each table?"
       verify: Build a test table once per assignment. Verify its grain and shared keys. Keep the layout proposal separate and unapplied.
       gap: Request a non-production workspace and table assignment controls. Hold builds without non-production authorization.
@@ -311,7 +311,7 @@ inventory:
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
     - id: maintenance-window
       source: builds/product.md#span
-      records: [07-query-log, 13-object-directory, 15-layout-proposal]
+      records: [07-query-log, 13-object-directory, 16-layout-proposal]
       ask: "Platform Engineer: What schedules compaction, vacuum, statistics and layout review outside critical reporting windows?"
       verify: Rehearse a maintenance job, a conflicting window and a safe stop. Compare query cost and retained history before and after.
       gap: Reserve a change window and recovery path. Defer destructive maintenance until retention and recovery checks pass.
@@ -320,7 +320,7 @@ inventory:
   release-control:
     - id: promotion-and-halt
       source: builds/product.md#decision-rights
-      records: [13-object-directory, 14-reader-registry]
+      records: [13-object-directory, 14-metric-store, 15-reader-registry]
       ask: "Data product owner and Platform Engineer: Which release tool enforces approval, halts, fallback and version announcements?"
       verify: Rehearse a registry-only change during a halt. No catalog publication or announcement follows. Rehearse a separate approved promotion and notice.
       gap: Reserve promotion for the Release worker and announcements for the Metric Steward. Keep the previous release until both paths work.
@@ -369,7 +369,7 @@ inventory:
   calendar-reports:
     - id: report-distribution
       source: builds/product.md#operating-loops
-      records: [14-reader-registry]
+      records: [14-metric-store, 15-reader-registry]
       ask: "Metric Steward and customer: What schedules reports, limits recipients and records delivery and failures?"
       verify: Deliver a test report to an eligible reader. Reconcile the snapshot and metric. Withhold distribution to an excluded reader.
       gap: Establish a controlled delivery route and failure notice. Do not use an unrestricted export as a fallback.
@@ -378,7 +378,7 @@ inventory:
   environment-binding:
     - id: binding-publication
       source: environments/templates/README.md#bring-the-records-onto-the-blackboard
-      ask: "Designated writers: Where do the 14 binding records and separate layout proposal come from for this environment and revision?"
+      ask: "Designated writers: Where do the 15 binding records and separate layout proposal come from for this environment and revision?"
       verify: Validate the filled directory. Verify the released view, named writers and withheld layout against actual records.
       gap: Return gaps to each designated writer. Do not publish blanks, example facts or the worksheet as a binding.
       answer: {state: unknown, service: FILL, owner: FILL, evidence: FILL, next: FILL}
@@ -395,7 +395,7 @@ inventory:
   governed-answers:
     - id: read-only-query
       source: builds/product.md#spawned-workers
-      records: [03-guardrails, 13-object-directory, 14-reader-registry]
+      records: [03-guardrails, 13-object-directory, 14-metric-store, 15-reader-registry]
       ask: "Metric Steward and provider: Which query endpoint enforces released-only reads, row and cost limits, timeouts and refusal records?"
       verify: Compare one permitted answer with its definition and lineage. Verify refusal on a restricted request and enforcement of each limit.
       gap: Hold automated answers. Request a bounded read path. Support cannot supply the governed number instead.

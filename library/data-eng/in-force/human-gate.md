@@ -23,12 +23,12 @@ A human gate stops an automated workflow until a named person decides. The agent
 
 ## Scope in this org
 
-The data product owner decides every human gate. The packet is one decision. The packet carries the ledger, both logical models, the playback records, the buildability record, the dissent, and the consequence of each side.
+The data product owner decides every human gate. The packet is one decision. A binding, grain, snapshot, SLO, commitment, architecture, cliff, gold, schema, or remediation packet carries the ledger, both logical models, the playback records, the buildability record, the dissent, and the consequence of each side. A first served-copy packet names the metric id, the cited id, the text to serve, and the requester source. That packet is a serving authorization. It is not certification. It is not a change to metric meaning.
 
 The gate list is:
 
 - Published grain, or what one row means to a consumer.
-- A governed metric or the KPI hierarchy, including which event types a named metric counts.
+- Binding a published number to a served metric definition, or serving a KPI hierarchy of served metric ids. Each served id cites an approved id or a bootstrap id. The first served copy of a definition, including a bootstrap copy, is this gate. A bootstrap id on that tree or binding stays unapproved. Which event types a named metric counts is metric meaning. Name the governance peer.
 - Whether a served snapshot can move after the organization has served it.
 - An architecture standard.
 - A shared-model contract, a new consumer commitment, or a narrower path that a department already uses.

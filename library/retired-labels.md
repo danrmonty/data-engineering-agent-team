@@ -34,4 +34,4 @@ Agent-state checkpoint and agent DAG stay recognized. The running words in this 
 
 The support source term Acknowledgment SLA is acknowledgment target. The file is `library/support/in-force/acknowledgment-target.md`. It is not a consumer commitment and not an SLO. The bare word SLA stays on the row above.
 
-The metric store is the metric source of truth. The blackboard is the source of truth for agents. Do not write “single source of truth” with no qualifier.
+The metric store serves the approved definitions. The blackboard is the source of truth for agents. The approved metric meaning lives with the governance peer. Do not write “single source of truth” with no qualifier.

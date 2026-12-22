@@ -24,7 +24,7 @@ source_terms:
 
 A business glossary defines business terms in words a domain expert accepts, and links them to the data that carries them.
 
-The Metric Steward holds it. The natural-language agent can read it.
+The governance peer holds the approved glossary. The Metric Steward serves the approved copy and cites its `approved_id`. A bootstrap copy may stand under `skills/serve-definition.md`. The natural-language agent can read it.
 
 Source: DAMA and catalog products.
 
@@ -89,7 +89,7 @@ source_terms:
 
 A refactor changes the shape of a model. The metric meaning stays the same. Incremental design chooses which slices are recomputed.
 
-A refactor that changes grain, lateness, or metric meaning is a break, not a refactor.
+A refactor that changes grain, lateness, or the approved metric definition is a break, not a refactor.
 
 Source: dbt and analytics engineering.
 

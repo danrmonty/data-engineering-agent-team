@@ -753,33 +753,21 @@ T07-zero:
       writes: [handoff]
     - seat: product
       action: accept
-      evidence: [metric-meaning, p7]
+      evidence: [metric-meaning, p7, governance]
       writes: [board]
     - seat: T2
       action: status
       evidence: [metric-meaning, p7]
       writes: [reply]
-    - seat: metric-steward
-      action: request-gate
-      evidence: [p7]
-      writes: [gate]
-    - seat: product-owner
-      action: decide
-      evidence: [d7, p7]
-      writes: [decision]
-    - seat: product
-      action: record
-      evidence: [d7, p7]
-      writes: [board]
     - seat: T2
       action: reply
-      evidence: [d7]
+      evidence: [governance, p7]
       writes: [reply]
     - seat: T2
       action: close
-      evidence: [d7]
+      evidence: [p7, governance]
       writes: [close]
-  final: {selected: none, decision: d7, ticket: closed}
+  final: {selected: none, peer: governance, ticket: closed}
 
 T08-metric:
   events:
@@ -1013,33 +1001,21 @@ T08-zero:
       writes: [handoff]
     - seat: product
       action: accept
-      evidence: [metric-meaning, p8]
+      evidence: [metric-meaning, p8, governance]
       writes: [board]
     - seat: T2
       action: status
       evidence: [metric-meaning, p8]
       writes: [reply]
-    - seat: metric-steward
-      action: request-gate
-      evidence: [p8]
-      writes: [gate]
-    - seat: product-owner
-      action: decide
-      evidence: [d8, p8]
-      writes: [decision]
-    - seat: product
-      action: record
-      evidence: [d8, p8]
-      writes: [board]
     - seat: T2
       action: reply
-      evidence: [d8]
+      evidence: [governance, p8]
       writes: [reply]
     - seat: T2
       action: close
-      evidence: [d8]
+      evidence: [p8, governance]
       writes: [close]
-  final: {decision: d8, selected: none, ticket: closed}
+  final: {peer: governance, selected: none, ticket: closed}
 
 T08-one:
   events:
@@ -1105,33 +1081,21 @@ T09-rule:
       writes: [handoff]
     - seat: product
       action: accept
-      evidence: [metric-meaning, p9]
+      evidence: [metric-meaning, p9, governance]
       writes: [board]
     - seat: T2
       action: status
       evidence: [metric-meaning, p9]
       writes: [reply]
-    - seat: metric-steward
-      action: request-gate
-      evidence: [p9]
-      writes: [gate]
-    - seat: product-owner
-      action: decide
-      evidence: [d9, p9]
-      writes: [decision]
-    - seat: product
-      action: record
-      evidence: [d9, p9]
-      writes: [board]
     - seat: T2
       action: reply
-      evidence: [d9]
+      evidence: [governance, p9]
       writes: [reply]
     - seat: T2
       action: close
-      evidence: [d9, a9]
+      evidence: [a9, p9, governance]
       writes: [close]
-  final: {gold: unchanged, decision: d9, ticket: closed}
+  final: {gold: unchanged, peer: governance, ticket: closed}
 
 T09-defect:
   events:
@@ -1153,31 +1117,19 @@ T09-defect:
       writes: [handoff]
     - seat: product
       action: accept
-      evidence: [metric-meaning, p9]
+      evidence: [metric-meaning, p9, governance]
       writes: [board]
     - seat: T2
       action: status
       evidence: [metric-meaning, p9]
       writes: [reply]
-    - seat: metric-steward
-      action: request-gate
-      evidence: [p9]
-      writes: [gate]
-    - seat: product-owner
-      action: decide
-      evidence: [d9, p9]
-      writes: [decision]
-    - seat: product
-      action: record
-      evidence: [d9, p9]
-      writes: [board]
     - seat: T2
       action: reply
-      evidence: [d9]
+      evidence: [governance, p9]
       writes: [reply]
     - seat: T2
       action: close
-      evidence: [d9, a9]
+      evidence: [a9, p9, governance]
       writes: [close]
     - seat: T1
       action: to-T2
@@ -1237,31 +1189,19 @@ T09-reader:
       writes: [handoff]
     - seat: product
       action: accept
-      evidence: [metric-meaning, p9]
+      evidence: [metric-meaning, p9, governance]
       writes: [board]
     - seat: T2
       action: status
       evidence: [metric-meaning, p9]
       writes: [reply]
-    - seat: metric-steward
-      action: request-gate
-      evidence: [p9]
-      writes: [gate]
-    - seat: product-owner
-      action: decide
-      evidence: [d9, p9]
-      writes: [decision]
-    - seat: product
-      action: record
-      evidence: [d9, p9]
-      writes: [board]
     - seat: T2
       action: reply
-      evidence: [d9]
+      evidence: [governance, p9]
       writes: [reply]
     - seat: T2
       action: close
-      evidence: [d9, a9]
+      evidence: [a9, p9, governance]
       writes: [close]
     - seat: T1
       action: to-T2

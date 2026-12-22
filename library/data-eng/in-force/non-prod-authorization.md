@@ -25,11 +25,11 @@ Non-prod authorization is permission to implement a revision where no consumer c
 
 The Supervisor can record a non-prod authorization only when all of these conditions hold:
 
-- Every current promise is unchanged. The promises are published grain, metric meaning, SLOs, consumer commitments, architecture standards, and served-snapshot immutability.
+- Every current promise is unchanged. The promises are published grain, the binding of a published number to a served metric definition, SLOs, consumer commitments, architecture standards, and served-snapshot immutability. That served definition cites an approved id or a bootstrap id.
 - Every playback record is present. Each record is survive or survive-with-condition. A break blocks authorization. A break that can be repaired without a promise change is one send-back. The next failure of that kind is a rejection. A promise change, or accepting a cliff, comes to the owner as one packet. The Supervisor does not reject that packet and does not authorize non-prod. If a record is missing after the timeout, the act is a send-back. A missing record is not permission.
 - Buildability is survive or survive-with-condition.
 - Every condition is a test or a contract clause.
-- A change to an SLO, an error budget, a grain, a metric, a consumer commitment, or a served snapshot is a promise change. That change is a human gate.
+- A change to an SLO, an error budget, a grain, a metric binding, a consumer commitment, or a served snapshot is a promise change. That change is a human gate. A change to metric meaning names the governance peer.
 - The remaining choice is silver shape, physical layout, incremental strategy, clustering, or a fail-closed test. The logical-model cliff list is not a remaining choice.
 - The proposal does not leave a published number able to move while the stamp still says fresh.
 

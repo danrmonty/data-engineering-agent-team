@@ -17,7 +17,7 @@ A transform worker builds one output table from declared inputs using the versio
 
 ## Scope in this org
 
-One transform worker per unit of work, and the unit is one table including all partitions. When the table lands, this worker writes the lineage record on the blackboard. That record is not a warehouse write. A missing record is a unit that does not match the decision record. The worker does not change grain, allowed lateness, or metric meaning. A quiet SQL edit does not change a promise. Overwrite-by-partition does not touch a served snapshot. Conformed dimensions are inputs.
+One transform worker per unit of work, and the unit is one table including all partitions. When the table lands, this worker writes the lineage record on the blackboard. That record is not a warehouse write. A missing record is a unit that does not match the decision record. The worker does not change grain, allowed lateness, or the approved metric definition. A quiet SQL edit does not change a promise. Overwrite-by-partition does not touch a served snapshot. Conformed dimensions are inputs.
 
 ## Not this term
 

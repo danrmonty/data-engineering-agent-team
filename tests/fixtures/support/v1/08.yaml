@@ -151,11 +151,8 @@ T08-zero:
     - *fail
     - [T2, research-empty, [glossary1, definitions1], [research]]
     - [admin, metric-meaning, [p8, t8, rb-research, glossary1, definitions1, no-match], [handoff]]
-    - [product, accept, [p8, metric-meaning], [board]]
+    - [product, accept, [p8, metric-meaning, governance], [board]]
     - [T2, status, [p8, metric-meaning], [reply]]
-    - [metric-steward, request-gate, [p8], [gate]]
-    - [product-owner, decide, [p8, d8], [decision]]
-    - [product, record, [p8, d8], [board]]
-    - [T2, reply, [d8], [reply]]
-    - [T2, close, [d8], [close]]
-  final: {ticket: closed, selected: none, decision: d8}
+    - [T2, reply, [p8, governance], [reply]]
+    - [T2, close, [p8, governance], [close]]
+  final: {ticket: closed, selected: none, peer: governance}

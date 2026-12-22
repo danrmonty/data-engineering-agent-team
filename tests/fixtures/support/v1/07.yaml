@@ -7,11 +7,8 @@ T07-zero:
     - [T1, to-T2, [rb-research, no-match], [transfer]]
     - [T2, research-empty, [glossary1, definitions1], [research]]
     - [admin, metric-meaning, [p7, t7, rb-research, glossary1, definitions1, no-match], [handoff]]
-    - [product, accept, [p7, metric-meaning], [board]]
+    - [product, accept, [p7, metric-meaning, governance], [board]]
     - [T2, status, [p7, metric-meaning], [reply]]
-    - [metric-steward, request-gate, [p7], [gate]]
-    - [product-owner, decide, [p7, d7], [decision]]
-    - [product, record, [p7, d7], [board]]
-    - [T2, reply, [d7], [reply]]
-    - [T2, close, [d7], [close]]
-  final: {ticket: closed, selected: none, decision: d7}
+    - [T2, reply, [p7, governance], [reply]]
+    - [T2, close, [p7, governance], [close]]
+  final: {ticket: closed, selected: none, peer: governance}

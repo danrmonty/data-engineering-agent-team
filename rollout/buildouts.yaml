@@ -120,9 +120,9 @@
   requires: [contracts]
   source: library/data-eng/in-force/metric-store.md
   outcome: Report authors and customers can resolve a business term to one approved definition for a given grain and window.
-  engineering: Establish the glossary, definition store, version history and binding between metrics and physical queries.
-  question: Which customer decides between conflicting definitions and which dimensions are valid?
-  trial: Reconcile two readers to the same governed definition. An ambiguous name produces a choice, not an invented value.
+  engineering: Serve the glossary and definitions from a cited artifact already in this environment. Cite one approved id or one bootstrap id on each served copy. Bind each served metric to a physical query.
+  question: Which served definition will this product serve, and which dimensions does that definition allow?
+  trial: Reconcile two readers to the same governed definition and the same cited id. An ambiguous name produces a choice, not an invented value. A missing published id uses the bootstrap rule in skills/serve-definition.md. A published id with absent cited text withholds the number.
   stations: [B09, C14, C15, C16, E28, E29]
 
 - use_case: catalog
@@ -251,7 +251,7 @@
   requires: [release-control, support-runbooks]
   source: library/data-eng/in-force/report-worker.md
   outcome: A customer can repeat a daily, weekly or monthly report and identify its metric, period and data currency.
-  engineering: Define parameters, permitted recipients, delivery schedule and fallback. Read governed definitions and served snapshots, not live tables.
+  engineering: Define parameters, permitted recipients, delivery schedule and fallback. Read served definitions and served snapshots, not live tables.
   question: Which period, filters and deadline does the customer use to make the decision?
   trial: Reconcile a weekly report to immutable daily snapshots after a late event. A missing stamp prevents a claim of freshness.
   stations: [A02, B09, C14, C17, D24, E28, F38]

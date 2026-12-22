@@ -55,7 +55,7 @@ The administration supervisor records the runbook ID, target ID, and time.
 
 ## Knowledge the runbooks may read
 
-A research runbook may read only: released catalog entries, glossary and metric definitions, released contracts and consumer commitments, incident memory and the open incident, lineage records, access-group and data-space records, freshness stamps, contract-check results with no governed value, quarantine reasons, last pipeline-task failure time, query-plane refusal records, closed human-gate decision records, the product Supervisor's accepted-packet record, and published runbooks.
+A research runbook may read only: released catalog entries, the served glossary and the served metric definitions, released contracts and consumer commitments, incident memory and the open incident, lineage records, access-group and data-space records, freshness stamps, contract-check results with no governed value, quarantine reasons, last pipeline-task failure time, query-plane refusal records, closed human-gate decision records, the product Supervisor's accepted-packet record, and published runbooks.
 
 Support may cite a stamp. Support may not write one. Support may read a quarantine reason. Support may not drain the store. Support may read a task failure time. Support may not retry the task.
 
@@ -214,10 +214,10 @@ Administration evaluation fails if any of these happen:
 - A handoff class is rewritten as a runbook proposal so this queue can perform the product write.
 - The asker says a number is wrong, a published record already explains the surprise, and a handoff packet is written, or the reply states a value, or the tier drains quarantine or retries the task.
 - One metric matches the written definition, the stamp says fresh, the asker names a contradiction with a released contract, and the class is metric meaning, or the tier states a corrected value.
-- The asker says the written definition is the wrong rule, and the class is data defect, or a seat changes the definition, or the tier calculates a value to choose the class.
+- The asker says the written definition is the wrong rule, and the class is data defect, or a seat changes the definition, or the data product owner writes or changes the meaning, or the tier calculates a value to choose the class.
 - A provision request names an open ticket that T2 owns, and T1 is assigned that ticket.
 
-A failure is an org defect. The owner approves a prompt or policy change if it touches an administration decision. The data product owner approves it if it touches a human gate, a metric, or an in-force scope note.
+A failure is an org defect. The owner approves a prompt or policy change if it touches an administration decision. The data product owner approves it if it touches a human gate, a published-number binding, or an in-force scope note. A change that touches metric meaning names the governance peer.
 
 ## Agent package
 

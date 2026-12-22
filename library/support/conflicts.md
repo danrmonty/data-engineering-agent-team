@@ -44,7 +44,7 @@ If a label in `library/registry.md` and `library/support/registry.md` still poin
 
 **Single point of contact.** One definition, in `library/in-force/star-topology.md`. Askers enter through the support queue. The administration supervisor is the center of the support star. The data-product Supervisor remains the center of the product star. The support bullet is recorded in `library/support/recognized/tiers.md` and does not define a second center. One door does not merge the two supervisors.
 
-**Knowledge base.** One definition, in `library/support/in-force/support-tier.md`. It is the published runbooks plus the product records the research runbook may cite. Knowledge base / wiki is the same store. A wiki is a tool parameter. The support bullets are recorded in `library/support/recognized/tiers.md` and do not define a second glossary or a second metric store. Those stay in `library/data-eng/in-force/metric-store.md`.
+**Knowledge base.** One definition, in `library/support/in-force/support-tier.md`. It is the published runbooks plus the product records the research runbook may cite. Knowledge base / wiki is the same store. A wiki is a tool parameter. The support bullets are recorded in `library/support/recognized/tiers.md` and do not define a second glossary or a second metric store. The served copies stay in `library/data-eng/in-force/metric-store.md`. The approved versions live with the governance peer.
 
 **Burn-rate alerting.** One definition, in `library/data-eng/in-force/service-level.md`. A burn alert fires before an error budget is exhausted. The Reliability Engineer uses that alert. The support bullet is recorded in `library/support/recognized/reliability.md`. This queue does not add a second alert and does not clear one.
 

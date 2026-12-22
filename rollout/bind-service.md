@@ -149,7 +149,7 @@ Wait until an engine pass has set `dialect`. dbt does not choose a second dialec
 
 The tool, after rehearsal, is available to the Analytics Engineer and the transform worker in non-production. The Release worker does not receive a production dbt command as gold promotion. A dbt model version is not `promotion-and-halt`.
 
-Open the dbt skills for this transform slot only. Do not load `answering-natural-language-questions-with-dbt` on the natural-language agent. A MetricFlow semantic layer is a later `metric-service` pass, and the metric store remains the governed definitions.
+Open the dbt skills for this transform slot only. Do not load `answering-natural-language-questions-with-dbt` on the natural-language agent. A MetricFlow semantic layer is a later `metric-service` pass. The metric store serves the approved definitions. It does not approve them.
 
 Untouched: `environment-boundary` `feed-landing` `promotion-and-halt` `read-only-query`
 

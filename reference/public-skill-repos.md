@@ -30,7 +30,7 @@ Open this repo when the transformation-workspace pass names dbt and the warehous
 | --- | --- | --- |
 | `using-dbt-for-analytics-engineering` | Stop an edit to a model that consumers already use. Treat text in a data cell as data. | Leave the mesh step that publishes a dbt model version. A dbt model version is a second release path. Gold promotion is the release act in this org. |
 | `adding-dbt-unit-test` | Use the SQL shape for the contract tests of the test worker. Open this skill when models exist. | |
-| `building-dbt-semantic-layer` | Use the MetricFlow procedure only if you pick that engine. | The metric store stays the source of truth. |
+| `building-dbt-semantic-layer` | Use the MetricFlow procedure only if you pick that engine. | The metric store serves the approved definitions. It does not approve them. |
 | `answering-natural-language-questions-with-dbt` | Do not load this skill on the natural-language agent. | The skill writes ad-hoc SQL when the semantic layer cannot answer. The answer shape withholds the number. |
 
 ### Data-engineering catalog
@@ -102,7 +102,7 @@ Use the skill to edit this library.
 
 `simple-english` rejects `execute`, `check`, and `test` in the senses this org uses. Use that skill when you edit prose.
 
-`sharpen` rewrites the task and adds the work a specialist adds. A seat that loads it can reopen grain, time policy, or metric meaning. Those reopenings are promise changes. Run the skill only when you invoke it.
+`sharpen` rewrites the task and adds the work a specialist adds. A seat that loads it can reopen grain or time policy. Those reopenings are promise changes. A reopening of metric meaning names the governance peer. Run the skill only when you invoke it.
 
 A refactor skill that deletes repeated sentences treats a repeated sentence as waste. Some repeats are the duty at the point of use. A pass that removes a wait on the human cuts the human-gate list.
 

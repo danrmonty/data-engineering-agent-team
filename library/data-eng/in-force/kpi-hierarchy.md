@@ -17,7 +17,7 @@ A KPI hierarchy arranges metrics so a top indicator decomposes into the drivers 
 
 ## Scope in this org
 
-You own the hierarchy executives will act on. Changing it is a human gate. The Metric Steward serves the tree through the semantic layer. The blackboard keeps the decision record and the metric id. An agent does not add a sibling KPI to answer an ambiguous question.
+The data product owner decides which served metric ids the hierarchy exposes. Each id cites an approved id or a bootstrap id. Changing that served tree is a human gate. A bootstrap id on that tree stays unapproved. A change to a node's meaning names the governance peer. The Metric Steward serves the tree through the semantic layer. The blackboard keeps the decision record and the metric id. An agent does not add a sibling KPI to answer an ambiguous question.
 
 ## Not this term
 

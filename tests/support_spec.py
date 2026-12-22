@@ -177,18 +177,30 @@ def check_case(name, case):
     elif name == "T07-zero":
         _require(name, "metric-meaning" in actions and "value" not in writes,
                  "no glossary match is a metric-meaning handoff with no value")
+        _require(name, "accept" in actions and "governance" in _evidence(case, "accept")
+                 and "name-peer" not in actions and "decide" not in actions,
+                 "accept names the governance peer")
     elif name.startswith("T08-") and name not in {"T08-wider", "T08-ask", "T08-zero", "T08-one", "T08-many"}:
         _require(name, "handoff" not in writes, "an explained number dispute stays on the queue")
     elif name == "T08-one":
         _require(name, "m9" in _evidence(case, "research"), "rejected id stays in research")
         _require(name, "m9" not in _evidence(case, "reply-match"),
                  "reply must not cite the rejected metric id")
+    elif name == "T08-zero":
+        _require(name, "metric-meaning" in actions and "value" not in writes,
+                 "no glossary match is a metric-meaning handoff with no value")
+        _require(name, "accept" in actions and "governance" in _evidence(case, "accept")
+                 and "name-peer" not in actions and "decide" not in actions,
+                 "accept names the governance peer")
     elif name == "T08-wider":
         _require(name, actions[0] == "split" and "consumer-commitment" in actions,
                  "a wider row request is a separate ticket 2 record")
     elif name == "T09-rule":
         _require(name, "metric-meaning" in actions and "data-defect" not in actions,
                  "a disputed definition is metric meaning, not data defect")
+        _require(name, "accept" in actions and "governance" in _evidence(case, "accept")
+                 and "name-peer" not in actions and "decide" not in actions,
+                 "accept names the governance peer")
     elif name == "T10-passed":
         _require(name, "handoff" not in writes, "a passed contract check stays on the queue")
     elif name == "T10-stands":

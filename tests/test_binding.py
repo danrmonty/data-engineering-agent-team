@@ -142,7 +142,8 @@ class BindingTests(unittest.TestCase):
             ("alarm_routes", "payload"), ("scaling", "pools"),
             ("audit_log", "destination"), ("incident_index", "ref"),
             ("quality", "sampling"), ("object_directory", "objects"),
-            ("reader_registry", "readers"), ("layout_proposal", "object"),
+            ("metric_store", "entries"), ("reader_registry", "readers"),
+            ("layout_proposal", "object"),
         ):
             body = self.records[section]["body"]
             with self.subTest(section=section), patch.dict(body):
@@ -162,6 +163,30 @@ class BindingTests(unittest.TestCase):
             body = self.records[section]["body"]
             with self.subTest(section=section, field=field), patch.dict(body, {field: value}):
                 self.rejected(section, field, reason)
+
+    def test_missing_approved_id(self):
+        del self.records["reader_registry"]["body"]["readers"][0]["approved_id"]
+        self.rejected("reader_registry", "readers[0].approved_id", "required")
+
+    def test_bootstrap_id_must_name_metric(self):
+        self.records["reader_registry"]["body"]["readers"][0]["approved_id"] = "bootstrap://other_metric"
+        self.rejected("reader_registry", "readers[0].approved_id", "bootstrap")
+
+    def test_served_text_must_match_cited_text(self):
+        self.records["metric_store"]["body"]["entries"][0]["served_text"] = (
+            "Count of service events plus returns."
+        )
+        self.rejected("metric_store", "entries[0].served_text", "cited text")
+
+    def test_missing_cited_text(self):
+        self.records["metric_store"]["body"]["entries"][0]["cited_text"] = ""
+        self.rejected("metric_store", "entries[0].cited_text", "required")
+
+    def test_reader_approved_id_must_match_store(self):
+        self.records["reader_registry"]["body"]["readers"][0]["approved_id"] = (
+            "metric://service_event_count@2"
+        )
+        self.rejected("reader_registry", "readers[0].approved_id", "metric-store")
 
     def test_missing_released(self):
         del self.records["object_directory"]["body"]["objects"][0]["released"]

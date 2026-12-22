@@ -7,14 +7,11 @@ T09-rule:
     - &fail [T1, to-T2, [a9, rb-research, disputed-rule], [transfer]]
     - &read [T2, research, [m9, def9], [research]]
     - &send [admin, metric-meaning, [p9, a9, rb-research, m9, def9, disputed-rule], [handoff]]
-    - &accept [product, accept, [p9, metric-meaning], [board]]
+    - &accept [product, accept, [p9, metric-meaning, governance], [board]]
     - &status [T2, status, [p9, metric-meaning], [reply]]
-    - &gate [metric-steward, request-gate, [p9], [gate]]
-    - &decide [product-owner, decide, [p9, d9], [decision]]
-    - &record [product, record, [p9, d9], [board]]
-    - &reply [T2, reply, [d9], [reply]]
-    - &close [T2, close, [a9, d9], [close]]
-  final: {ticket: closed, decision: d9, gold: unchanged}
+    - &reply [T2, reply, [p9, governance], [reply]]
+    - &close [T2, close, [a9, p9, governance], [close]]
+  final: {ticket: closed, peer: governance, gold: unchanged}
 
 T09-reader:
   input: Change the rule and add a new reader.
@@ -27,9 +24,6 @@ T09-reader:
     - *send
     - *accept
     - *status
-    - *gate
-    - *decide
-    - *record
     - *reply
     - *close
     - [T1, to-T2, [b9, rb-member, c9], [transfer]]
@@ -55,9 +49,6 @@ T09-defect:
     - *send
     - *accept
     - *status
-    - *gate
-    - *decide
-    - *record
     - *reply
     - *close
     - [T1, to-T2, [b9, rb-research, unexplained], [transfer]]

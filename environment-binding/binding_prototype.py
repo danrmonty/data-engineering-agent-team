@@ -28,13 +28,14 @@ SECTION_WRITERS = {
     "sql_standards": "analytics_engineer",
     "retention": "data_product_owner",
     "query_log": "platform_engineer",
+    "metric_store": "metric_steward",
     "reader_registry": "metric_steward",
     "alarm_routes": "reliability_engineer",
     "scaling": "platform_engineer",
     "audit_log": "platform_engineer",
     "incident_index": "reliability_engineer",
 }
-OBSERVED = {"object_directory", "query_log", "reader_registry", "incident_index"}
+OBSERVED = {"object_directory", "query_log", "metric_store", "reader_registry", "incident_index"}
 
 QUALITIES = {
     "completeness",
@@ -202,6 +203,21 @@ def valid_binding() -> dict[str, Any]:
             "change_window": "tue,thu 06:00-08:00 America/Chicago",
             "cadence": "weekly_maintenance",
         },
+        "metric_store": {
+            "status": "observed",
+            "writer": "metric_steward",
+            "watermark": "2026-12-16T00:00:00Z",
+            "entries": [
+                {
+                    "metric_id": "service_event_count",
+                    "approved_id": "metric://service_event_count@3",
+                    "served_text": "Count of service events.",
+                    "cited_text": "Count of service events.",
+                    "served_glossary": "A service event is one completed visit.",
+                    "cited_glossary": "A service event is one completed visit.",
+                }
+            ],
+        },
         "reader_registry": {
             "status": "observed",
             "writer": "metric_steward",
@@ -211,6 +227,7 @@ def valid_binding() -> dict[str, Any]:
                     "caller": "nl-agent",
                     "caller_version": "prompt@12",
                     "metric_id": "service_event_count",
+                    "approved_id": "metric://service_event_count@3",
                     "surface": "gold.service_event",
                 }
             ],
@@ -432,6 +449,46 @@ def validate_binding(doc: dict[str, Any], sources: dict[str, str] | None = None)
             if not str(obj.get("definition_ref")).startswith("metric-store://"):
                 error(f"{path}.definition_ref", "released gold requires a metric-store:// reference")
 
+    served = {}
+    for path, entry in rows("metric_store", "entries"):
+        text(
+            entry, path, "metric_id", "approved_id", "served_text", "cited_text",
+            "served_glossary", "cited_glossary",
+        )
+        metric_id = entry.get("metric_id")
+        approved = entry.get("approved_id")
+        if isinstance(approved, str) and approved.startswith("bootstrap://"):
+            if not isinstance(metric_id, str) or approved != f"bootstrap://{metric_id}":
+                error(f"{path}.approved_id", "bootstrap id must name this metric_id")
+        if isinstance(metric_id, str) and metric_id.strip():
+            if metric_id in served:
+                error(f"{path}.metric_id", "duplicate served metric_id")
+            served[metric_id] = entry
+        if (
+            isinstance(entry.get("served_text"), str)
+            and isinstance(entry.get("cited_text"), str)
+            and entry["served_text"].strip()
+            and entry["cited_text"].strip()
+            and entry["served_text"] != entry["cited_text"]
+        ):
+            error(f"{path}.served_text", "served copy must match the cited text")
+        if (
+            isinstance(entry.get("served_glossary"), str)
+            and isinstance(entry.get("cited_glossary"), str)
+            and entry["served_glossary"].strip()
+            and entry["cited_glossary"].strip()
+            and entry["served_glossary"] != entry["cited_glossary"]
+        ):
+            error(f"{path}.served_glossary", "served glossary must match the cited glossary")
+
+    for path, obj in rows("object_directory", "objects"):
+        ref = obj.get("definition_ref")
+        if obj.get("layer") == "gold" and obj.get("released") is True and isinstance(ref, str):
+            if ref.startswith("metric-store://"):
+                metric_id = ref.split("metric-store://", 1)[1]
+                if metric_id not in served:
+                    error(f"{path}.definition_ref", "released gold requires a served metric-store entry")
+
     quality = doc["quality"]
     text(quality, "quality", "playbook_ref")
     sampling = quality.get("sampling")
@@ -455,7 +512,18 @@ def validate_binding(doc: dict[str, Any], sources: dict[str, str] | None = None)
     if doc["query_log"].get("preferred_source") != "access_history":
         error("query_log.preferred_source", "access_history required")
     for path, reader in rows("reader_registry", "readers"):
-        text(reader, path, "caller", "caller_version", "metric_id", "surface")
+        text(reader, path, "caller", "caller_version", "metric_id", "approved_id", "surface")
+        approved = reader.get("approved_id")
+        metric_id = reader.get("metric_id")
+        if isinstance(approved, str) and approved.startswith("bootstrap://"):
+            if not isinstance(metric_id, str) or approved != f"bootstrap://{metric_id}":
+                error(f"{path}.approved_id", "bootstrap id must name this metric_id")
+        if isinstance(metric_id, str) and metric_id.strip():
+            entry = served.get(metric_id)
+            if entry is None:
+                error(f"{path}.metric_id", "reader requires a served metric-store entry")
+            elif isinstance(approved, str) and entry.get("approved_id") != approved:
+                error(f"{path}.approved_id", "must match the served metric-store approved_id")
     text(doc["audit_log"], "audit_log", "destination")
     text(doc["incident_index"], "incident_index", "ref")
 
@@ -728,6 +796,32 @@ def main() -> None:
         lambda doc: doc["query_log"].__setitem__("preferred_source", "sql_text"),
     )
     add("one retention clock", lambda doc: doc["retention"].pop("quarantine_days"))
+    add(
+        "missing approved id",
+        lambda doc: doc["reader_registry"]["readers"][0].pop("approved_id"),
+    )
+    add(
+        "bootstrap id mismatch",
+        lambda doc: doc["reader_registry"]["readers"][0].__setitem__(
+            "approved_id", "bootstrap://other_metric"
+        ),
+    )
+    add(
+        "served text mismatch",
+        lambda doc: doc["metric_store"]["entries"][0].__setitem__(
+            "served_text", "Count of service events plus returns."
+        ),
+    )
+    add(
+        "missing cited text",
+        lambda doc: doc["metric_store"]["entries"][0].__setitem__("cited_text", ""),
+    )
+    add(
+        "reader store id mismatch",
+        lambda doc: doc["reader_registry"]["readers"][0].__setitem__(
+            "approved_id", "metric://service_event_count@2"
+        ),
+    )
 
     caught = 0
     print("mutants:")

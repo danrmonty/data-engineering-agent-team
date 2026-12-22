@@ -61,6 +61,8 @@ If the answer can change the work, ask:
 > Where do you expect data engineering or data administration to help? Is either team already involved?
 > If you are unsure, I can recommend the split.
 
+Route by published object. A metric definition, a glossary entry, a policy, a governance owner record, or a privacy assessment names the governance peer. A published number stays with engineering. A mixed ask keeps the local half as a product or support request. Record the governance half in `questions` as a held dependency tracked with the requester. Keep `via` as product or support.
+
 If the request already makes the split clear, propose it directly. Ask about the underlying decision instead of team names.
 For example, ask whether analysts need access under an existing rule or a new department needs permission.
 If a specific team is out of bounds, do not contact it. Explain which result remains unavailable.

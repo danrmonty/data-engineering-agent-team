@@ -21,7 +21,7 @@ The Analytics Engineer files buildability. The seat splits work into units of on
 
 ## Not this term
 
-The Metric Steward owns the definition. The transform worker writes one table.
+The governance peer holds the approved definition. The Metric Steward serves it. The transform worker writes one table.
 
 ## Source
 

@@ -21,7 +21,7 @@ A promise change is a revision that alters a promise. It is a product decision. 
 Each of these acts is a promise change and a human gate:
 
 - A new published grain.
-- A metric change or a KPI-hierarchy change.
+- A change to the binding of a published number, or to the served KPI hierarchy of served metric ids. Each served id cites an approved id or a bootstrap id. A bootstrap id stays unapproved. A change to metric meaning names the governance peer.
 - An SLO change or an error-budget change, including a change made so that playback can pass.
 - A new consumer commitment, or a narrower consumer commitment.
 - An architecture-standard change.

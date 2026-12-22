@@ -29,7 +29,7 @@ Say gold layer, gold promotion, or serving refresh. Unqualified “gold” is re
 
 - Gold promotion is the human gate that exposes a new gold-layer version to consumers.
 - Serving refresh is an update of an already promoted near-real-time surface.
-- The metric store is the semantic definition of a number. The gold layer is the table that number reads.
+- The metric store holds the served copy of a number's definition. The gold layer is the table that number reads.
 - An information mart is this gold layer. The Data Vault glossary is `library/data-eng/recognized/data-vault.md`. An error mart, a raw mart, and a quality mart are not this layer.
 
 ## Source
