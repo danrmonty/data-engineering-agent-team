@@ -10,6 +10,7 @@ The [saved image](source-map.png) is a screenshot of that map.
 For a new environment, start with [no service available by default](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
 The [capability list](buildouts.yaml) supplies candidates for intake and scoped evidence. The map is a guideline for those capabilities. It is not a service inventory.
 Use the [worksheet](infrastructure.yaml) to identify services, verify evidence and route gaps.
+Bind one named account, engine, connector, transform tool, or consumption tool per pass with [Bind one service](bind-service.md).
 
 For a new request, start with the [Intake Coordinator](../builds/intake.md).
 The [intake plan](intake.yaml) tracks source claims, questions and who needs to contribute.

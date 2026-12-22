@@ -31,7 +31,8 @@ def documented_support():
         for row in group:
             row["answer"].update(
                 state="verified", service="Synthetic service v1", owner="Test operator",
-                evidence="Drill 1: expected outcome observed", next="Repeat after a change",
+                evidence=f"Drill {row['id']}: expected outcome observed",
+                next="Repeat after a change",
             )
     return plan
 
@@ -114,6 +115,32 @@ class InfrastructureTests(unittest.TestCase):
         self.assertIn("case-archive: missing row", issues)
         self.assertIn("duty-roster: missing row", issues)
         self.assertIn("trial changed", issues)
+
+    def test_one_trial_cannot_verify_two_rows(self):
+        plan = documented_support()
+        rows = [row for group in plan["inventory"].values() for row in group]
+        rows[1]["answer"]["evidence"] = rows[0]["answer"]["evidence"]
+        rows[1]["answer"]["service"] = rows[0]["answer"]["service"]
+        issues = "\n".join(gaps(plan))
+        self.assertIn(f"same trial as mandate/{rows[0]['id']}", issues)
+        self.assertIn(rows[1]["id"], issues)
+        self.assertNotIn(rows[2]["id"], issues)
+
+    def test_bind_service_ports_are_worksheet_rows(self):
+        inventory = yaml.safe_load(TEMPLATE.read_text())["inventory"]
+        known = {row["id"] for rows in inventory.values() for row in rows}
+        text = (ROOT / "rollout" / "bind-service.md").read_text()
+        cited = set()
+        for line in text.splitlines():
+            if line.startswith(("Port:", "Untouched:")):
+                cited.update(re.findall(r"`([a-z0-9-]+)`", line))
+        required = {
+            "environment-boundary", "compute-pools", "storage-retention",
+            "feed-landing", "transformation-workspace", "report-distribution",
+            "read-only-query", "promotion-and-halt", "metric-service",
+        }
+        self.assertLessEqual(required, cited)
+        self.assertLessEqual(cited, known)
 
     def test_duplicate_question_or_invalid_state_is_an_error(self):
         plan = documented_support()

@@ -1,4 +1,6 @@
 # Working copy for rollout/infrastructure.yaml. No installation is presumed.
+# Bind one named service per pass. See rollout/bind-service.md.
+# The same evidence text cannot verify two rows.
 # Use one copy per environment and customer case revision. Keep real answers in controlled records.
 # Select buildout IDs in targets, for example [support-entry]. Include prerequisites in the review.
 # Edit only the header and answer fields. Quote numbers, dates and text that contains a colon.

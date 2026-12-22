@@ -28,6 +28,7 @@ After [setup](#run-the-checks), run `python3 -m rollout.buildouts` for the full 
 Use `python3 -m rollout.buildouts --case mandate` for the first interview.
 
 Fill the [worksheet](rollout/infrastructure.yaml) with the operator, service, trial result and next action for each gap.
+When the requester names a platform or a tool, bind that one service with [Bind one service](rollout/bind-service.md).
 For a first support interview, run `python3 -m rollout.infrastructure --target support-entry`.
 
 ## Start a use case

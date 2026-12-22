@@ -18,7 +18,7 @@ role_specs:
     prompt_and_model_ref: FILL
     procedures: []
     permitted_inputs: []
-    tools: []              # Empty means none. Existence of a tool never grants its use.
+    tools: []              # Empty means none. A tool names one verified worksheet row and a secret:// handle. A service named on another row grants nothing.
     prohibited_actions: []
     output_and_recipient: FILL
     decision_or_escalation: FILL

@@ -448,7 +448,7 @@ Ask for these facts, in this order, and skip any fact the requester cannot yet s
 1. Outcome, first customer, and success measure.
 2. The smallest capability chain for that outcome.
 3. For each selected capability: trigger, result, failure response, trial, lead, operator, and decision owner.
-4. The target environment, or a proposed environment for planning.
+4. The target environment, or a proposed environment for planning. A named account, engine, connector, transform tool, or consumption tool is one service binding. The procedure is [Bind one service](rollout/bind-service.md).
 5. Which tasks need an agent, and which tasks people keep.
 6. For each selected team: roles and builder.
 7. Pilot audience and window, stop condition, and fallback owner.

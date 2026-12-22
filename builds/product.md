@@ -237,7 +237,7 @@ A failure is an org defect. The owner approves a prompt or policy change if it t
 
 ## Agent package
 
-Name the runtime implementer and operator. Prepare a versioned [agent package](../rollout/agent-package.yaml) for the selected scope. Start with simulated tools. Rehearse a refused decision, a failed quality gate, a stale window, and an interrupted release. Keep unresolved credential scopes unassigned. Keep the package disabled until the handoff review.
+Name the runtime implementer and operator. Prepare a versioned [agent package](../rollout/agent-package.yaml) for the selected scope. Bind each external service in one pass with [Bind one service](../rollout/bind-service.md) before a tool name is added. Start with simulated tools. Rehearse a refused decision, a failed quality gate, a stale window, and an interrupted release. Keep unresolved credential scopes unassigned. Keep the package disabled until the handoff review.
 
 No agent package authorizes a non-production product build, promotion, replay, or new access.
 

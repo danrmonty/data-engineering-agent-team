@@ -8,7 +8,7 @@ An agent does not load these packs from `skills/`.
 
 ## How to use this file
 
-Open this file after the seats exist and after you pick an engine.
+Open this file after the seats exist and after that engine's worksheet row is verified. The pass is [Bind one service](../rollout/bind-service.md).
 
 Before you copy a sentence, read the upstream file again. This list is a snapshot from 2026-12-16.
 
@@ -24,7 +24,7 @@ Do not add a seat, a human gate, or a write from this file.
 
 Repo: [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills)
 
-Open this repo when the engine is dbt.
+Open this repo when the transformation-workspace pass names dbt and the warehouse dialect is already set. dbt is not the engine row.
 
 | Skill | Take | Leave |
 | --- | --- | --- |

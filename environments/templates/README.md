@@ -26,6 +26,8 @@ CAUTION: Put only a `secret://` handle in `secret_handle`. A raw password in the
 
 CAUTION: Do not put a cluster key on the name map. The name map stores the physical column. The layout proposal stores the cluster key.
 
+CAUTION: A service with no SQL dialect stays on the infrastructure worksheet. It does not become a connection item. A second SQL dialect needs another copy of this folder. Follow [Bind one service](../../rollout/bind-service.md).
+
 ## Records agents use first
 
 Agents read the identity, connections, guardrails, SQL standards, and name map first. The validator requires all 14 binding sections. Keep each designated writer and status unchanged.

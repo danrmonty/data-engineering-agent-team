@@ -49,6 +49,7 @@ def gaps(plan):
     if not targets:
         return issues + ["targets: select a buildout, starting with mandate if the scope is unknown"]
 
+    seen_evidence = {}
     for feature, questions in draft(targets)["inventory"].items():
         rows = plan["inventory"].get(feature, [])
         if not isinstance(rows, list):
@@ -79,6 +80,14 @@ def gaps(plan):
                     if not filled(answer.get(field))
                 ]
                 if not missing:
+                    evidence = " ".join(str(answer.get("evidence", "")).split()).casefold()
+                    prior = seen_evidence.get(evidence)
+                    if prior:
+                        issues.append(
+                            f"{feature}/{key} (same trial as {prior}) — {question['verify']}"
+                        )
+                    else:
+                        seen_evidence[evidence] = f"{feature}/{key}"
                     continue
                 reason = "incomplete verification: " + ", ".join(missing)
             else:
