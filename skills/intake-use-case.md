@@ -20,12 +20,12 @@ Resume the [checkpoint](../rollout/deployment.yaml) before asking for details. R
 Distinguish the teams that advise from the teams that need [agent packages](../rollout/agent-package.yaml).
 Keep the feature walkthrough, operator, safe fallback and next contact visible, even if other answers are missing.
 
-1. Identify the target environment and customer scope. Without evidence, start with [no available services](../FIRST-PRINCIPLES.md).
+1. Identify the target environment and customer scope. Without evidence, start with [no available services](../docs/FIRST-PRINCIPLES.md).
 2. Compare each need with the [buildout list](../rollout/buildouts.yaml). Include partner services, controls, support and recovery.
 3. For each dependency, find the current case and verified result in that scope. Link the ID and revision in `requires`.
 4. For a missing capability, draft a separate intake and evidence sheet. Reuse one draft across dependent requests. Use the map as a guideline.
 5. If no responsible people or channels exist, start with the `mandate` interview. Do not simulate a submission.
-6. Hold dependent requests until the evidence applies. Before each brief, repeat the [dependency review](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
+6. Hold dependent requests until the evidence applies. Before each brief, repeat the [dependency review](../docs/FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
 
 At rollout or after an infrastructure change, resume the [infrastructure plan](../rollout/infrastructure.yaml) with the requester.
 Use the [worksheet](../rollout/infrastructure.yaml) to identify each actual service, operator and trial result.

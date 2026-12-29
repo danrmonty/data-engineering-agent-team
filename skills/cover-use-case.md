@@ -12,7 +12,7 @@ The required intersections are [handoffs](../library/in-force/handoff-packet.md)
 A recommendation is not a commitment. Other stations are worth considering when they change the next decision.
 Do not open a six-stage deployment plan for each feature or infrastructure item.
 Keep [human gates](../library/data-eng/in-force/human-gate.md), access rules and live controls mandatory.
-Feature reuse depends on [scoped evidence](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default), not on 40 completed stations.
+Feature reuse depends on [scoped evidence](../docs/FIRST-PRINCIPLES.md#211-no-service-is-available-by-default), not on 40 completed stations.
 
 ## Start or reuse a record
 
@@ -21,7 +21,7 @@ Use the [handoff checklist](../rollout/interview.md#handoff-review) before live 
 Include each agent package and version in `applies_to` once it exists. Keep future pilot results unknown until observed.
 A feature or infrastructure record can keep the same sheet. Fill only the stations that change the next decision.
 
-1. At rollout, identify required capabilities with the first customer. Follow [no service is available by default](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default) for each unverified capability.
+1. At rollout, identify required capabilities with the first customer. Follow [no service is available by default](../docs/FIRST-PRINCIPLES.md#211-no-service-is-available-by-default) for each unverified capability.
 2. For a new outcome, start a record with a stable ID. Include internal and partner-supplied features.
 3. For a change, start a new revision. Keep the prior evidence only where the scope and assumptions still match.
 4. List each workflow, job, contract or runbook ID and version in `applies_to`. Link the work to the use-case ID and revision.
@@ -104,7 +104,7 @@ python3 rollout/check_use_case.py rollout/daily-close.example.yaml
 
 Exit `0` means that the required fields and all 40 stations have entries. The checker cannot verify the cited evidence or agreement.
 If the check fails, correct the reported gaps before you claim full coverage of a customer outcome.
-A failed coverage check does not by itself block feature reuse. Reuse uses the [availability review](../FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
+A failed coverage check does not by itself block feature reuse. Reuse uses the [availability review](../docs/FIRST-PRINCIPLES.md#211-no-service-is-available-by-default).
 
 Review the evidence with the representatives. Record the recommendation, its reason and the next review.
 If the target fails or a disagreement remains, do not recommend expansion.

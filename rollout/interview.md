@@ -40,7 +40,7 @@ python3 -m rollout.deployment rollout/deployment.example.yaml
 python3 -m rollout.deployment --draft --target freshness-stamps --team engineering
 ```
 
-The helper prints one next question, or prints a new draft. It writes nothing to the working copy. It claims no readiness. A complete interview still ends at the [handoff review](../FIRST-PRINCIPLES.md#7-acceptance-for-a-rebuild).
+The helper prints one next question, or prints a new draft. It writes nothing to the working copy. It claims no readiness. A complete interview still ends at the [handoff review](../docs/FIRST-PRINCIPLES.md#7-acceptance-for-a-rebuild).
 
 The helper resumes from a checkpoint record. The files are [deployment.yaml](deployment.yaml) and [deployment.example.yaml](deployment.example.yaml). `FILL` means unknown. A checkpoint is not an approval.
 
@@ -50,10 +50,10 @@ To skip a question, put the displayed question ID and a follow-up in `deferred`.
 
 The interview selects from:
 
-- The customer outcome and the two owners in [FIRST-PRINCIPLES.md section 1](../FIRST-PRINCIPLES.md#1-the-job).
-- The capability layers and prerequisite chains in [section 4](../FIRST-PRINCIPLES.md#4-capability-layers).
-- The records and writers in [section 5](../FIRST-PRINCIPLES.md#5-record-types-and-writers), including environment binding.
-- The three authorities in [section 3.2](../FIRST-PRINCIPLES.md#32-chosen-organization-not-a-law-of-nature), and only the teams the outcome needs.
+- The customer outcome and the two owners in [FIRST-PRINCIPLES.md section 1](../docs/FIRST-PRINCIPLES.md#1-the-job).
+- The capability layers and prerequisite chains in [section 4](../docs/FIRST-PRINCIPLES.md#4-capability-layers).
+- The records and writers in [section 5](../docs/FIRST-PRINCIPLES.md#5-record-types-and-writers), including environment binding.
+- The three authorities in [section 3.2](../docs/FIRST-PRINCIPLES.md#32-chosen-organization-not-a-law-of-nature), and only the teams the outcome needs.
 - Scoped evidence for this environment.
 
 The catalog IDs in [buildouts.yaml](buildouts.yaml) are the names for those layers. Use a catalog ID only when it names a layer, a prerequisite, or a selected team need.

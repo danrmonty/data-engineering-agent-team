@@ -201,7 +201,7 @@ class DeploymentTests(unittest.TestCase):
         catalog = ordered_features(yaml.safe_load(CATALOG.read_text()))
         coupled = "\n".join(
             path.read_text()
-            for path in (ROOT / "FIRST-PRINCIPLES.md", ROOT / "rollout/interview.md", CATALOG)
+            for path in (ROOT / "docs/FIRST-PRINCIPLES.md", ROOT / "rollout/interview.md", CATALOG)
         )
         missing = [key for key in catalog if key not in coupled]
         self.assertEqual(missing, [])

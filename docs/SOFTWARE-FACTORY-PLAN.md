@@ -1,10 +1,10 @@
 # Software factory maturity plan
 
-This document is a review plan. It is not an operating duty, a gate, or a write. The live specification remains [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md), the [library](library/README.md), the [builds](builds/README.md), and the [skills](skills/README.md).
+This document is a review plan. It is not an operating duty, a gate, or a write. The live specification remains [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md), the [library](../library/README.md), the [builds](../builds/README.md), and the [skills](../skills/README.md).
 
 The audit that produced this plan inspected HEAD `b999378` on 29 Dec 2026. `python3 tests/run.py` passed on that HEAD. Mean factory score was 2.6 / 5. The repository is a specification factory. It is not ready for unattended 24/7 operation.
 
-Dan reviews this plan first. Later pull requests implement it. This pull request adds only this file.
+Dan reviews this plan first. Later pull requests implement it. This pull request places the plan in `docs/`.
 
 ## 1. Purpose and measurable goals
 
@@ -20,8 +20,8 @@ Each goal below is an end state. A later implementation pull request is complete
 | ID | End-state goal | Testable result |
 | --- | --- | --- |
 | G1 | Product evaluation is executable evidence. | `tests/fixtures/product/v1/` encodes the four acceptance failures in [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 item 5. A checker fails closed when any of those four cases is missing or a recorded trace violates the case. |
-| G2 | Product evaluation lists stay aligned. | The evaluation bullets in [builds/product.md](builds/product.md) and [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 13.3 name the same failures. A drift check fails when one list gains, loses, or rewords a bullet. |
-| G3 | Claimed prompt fixtures exist. | A scan of live builds, skills, and versioned prompt fixtures fails when a banned retired label from [library/retired-labels.md](library/retired-labels.md) appears, or when a prompt names the wrong act for a built-unit mismatch. |
+| G2 | Product evaluation lists stay aligned. | The evaluation bullets in [builds/product.md](../builds/product.md) and [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 13.3 name the same failures. A drift check fails when one list gains, loses, or rewords a bullet. |
+| G3 | Claimed prompt fixtures exist. | A scan of live builds, skills, and versioned prompt fixtures fails when a banned retired label from [library/retired-labels.md](../library/retired-labels.md) appears, or when a prompt names the wrong act for a built-unit mismatch. |
 | G4 | Numeric claims in first principles match checker output. | The binding-mutant count, support-trace count, and in-force note count printed by the suite match the counts written in [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 3.1. |
 | G5 | Repository-maintenance agents have one procedure file. | `AGENTS.md` names `python3 tests/run.py`, the one-home rule, the archive ban, and the human-gate file list. |
 | G6 | `main` accepts reviewed changes only. | GitHub branch protection on `main` requires a pull request, the `checks` job, and a reviewer who did not author the diff. Direct pushes fail. |
@@ -53,14 +53,14 @@ Implement in this order. Stop after any pull request if Dan wants a new review.
 - `tests/fixtures/product/v1/` with case files and `traces.yaml`, in the same shape as `tests/fixtures/support/v1/`.
 - `tests/check_product.py` that loads those cases and fails closed on a missing case, a wrong writer, a moved served snapshot, a stamp tool on a query-plane worker, a Metric Steward halt of gold promotion, or a retired label in a versioned prompt fixture.
 - `tests/test_product.py` with mutation tests that prove the checker rejects those violations.
-- A drift check, in `tests/test_documentation.py` or a new `tests/test_kernel_drift.py`, that compares the product evaluation bullets in `builds/product.md` with `FIRST-PRINCIPLES.md` section 13.3.
+- A drift check, in `tests/test_documentation.py` or a new `tests/test_kernel_drift.py`, that compares the product evaluation bullets in `builds/product.md` with `docs/FIRST-PRINCIPLES.md` section 13.3.
 - A retired-label scan of live `builds/`, `skills/`, and product prompt fixtures. Exact banned phrases only, for example `episodic memory` and unqualified `single source of truth`. Do not ban ordinary English words such as `close` or `write` without the qualifier rules already in `library/retired-labels.md`.
-- A count lock that reads checker output and fails when `FIRST-PRINCIPLES.md` section 3.1 states a stale number. Current stale claim: “Binding mutants catch 16 named failure modes.” The suite reports 19.
+- A count lock that reads checker output and fails when `docs/FIRST-PRINCIPLES.md` section 3.1 states a stale number. Current stale claim: “Binding mutants catch 16 named failure modes.” The suite reports 19.
 
 **Edit:**
 
 - `tests/run.py` to run the new product checker.
-- `FIRST-PRINCIPLES.md` section 3.1 counts, and section 13.3 product evaluation list, so the drift lock can pass. Prefer one home: keep the full list in `builds/product.md` and make section 13.3 cite that list. If Dan wants both lists kept, both lists must match bullet for bullet.
+- `docs/FIRST-PRINCIPLES.md` section 3.1 counts, and section 13.3 product evaluation list, so the drift lock can pass. Prefer one home: keep the full list in `builds/product.md` and make section 13.3 cite that list. If Dan wants both lists kept, both lists must match bullet for bullet.
 - `README.md` “Run the checks” so the new command is named.
 
 **Do not touch:**
@@ -70,7 +70,7 @@ Implement in this order. Stop after any pull request if Dan wants a new review.
 - GitHub branch protection.
 - Live agents, warehouses, or identity providers.
 
-**Human gate:** Editing `FIRST-PRINCIPLES.md` section 13.3 or any in-force note requires Dan’s review. Fixture and checker code can be reviewed by a cold agent after that human review.
+**Human gate:** Editing `docs/FIRST-PRINCIPLES.md` section 13.3 or any in-force note requires Dan’s review. Fixture and checker code can be reviewed by a cold agent after that human review.
 
 ### PR 2 — AGENTS.md and cold-review guardrails
 
@@ -78,8 +78,8 @@ Implement in this order. Stop after any pull request if Dan wants a new review.
 
 **Add:**
 
-- `AGENTS.md` at the repository root. Contents: run `python3 tests/run.py` before any claim of readiness. Follow the one-home rule in `FIRST-PRINCIPLES.md` section 2.1. Do not copy `archive/`. Do not edit human-gated paths listed in section 4 of this plan. Do not treat this plan as a duty.
-- `.github/CODEOWNERS` that names Dan as owner of `library/**/in-force/`, `FIRST-PRINCIPLES.md`, `builds/`, and `library/data-eng/in-force/human-gate.md`.
+- `AGENTS.md` at the repository root. Contents: run `python3 tests/run.py` before any claim of readiness. Follow the one-home rule in `docs/FIRST-PRINCIPLES.md` section 2.1. Do not copy `archive/`. Do not edit human-gated paths listed in section 4 of this plan. Do not treat this plan as a duty.
+- `.github/CODEOWNERS` that names Dan as owner of `library/**/in-force/`, `docs/FIRST-PRINCIPLES.md`, `builds/`, and `library/data-eng/in-force/human-gate.md`.
 - A CI path check, in `.github/workflows/checks.yml` or a second workflow, that fails when a pull request edits a human-gated path and the pull request lacks a review from the code owner.
 
 **GitHub settings (human, outside the tree):**
@@ -222,7 +222,7 @@ If PR 1 places the check in `tests/test_documentation.py`, run:
 python3 -m unittest tests.test_documentation
 ```
 
-**Pass condition:** exit 0. The test reports that `builds/product.md` and `FIRST-PRINCIPLES.md` section 13.3 name the same product evaluation failures.
+**Pass condition:** exit 0. The test reports that `builds/product.md` and `docs/FIRST-PRINCIPLES.md` section 13.3 name the same product evaluation failures.
 
 **Mutant:**
 
@@ -270,11 +270,11 @@ python3 tests/run.py
 python3 -m unittest tests.test_kernel_drift
 ```
 
-**Pass condition:** exit 0. The count lock reads `19` from binding-mutant output, `53` from support-trace output, and `134` from in-force files, and those numbers match `FIRST-PRINCIPLES.md` section 3.1.
+**Pass condition:** exit 0. The count lock reads `19` from binding-mutant output, `53` from support-trace output, and `134` from in-force files, and those numbers match `docs/FIRST-PRINCIPLES.md` section 3.1.
 
 **Mutant:**
 
-1. Edit `FIRST-PRINCIPLES.md` so the mutant sentence again says `16 named failure modes`.
+1. Edit `docs/FIRST-PRINCIPLES.md` so the mutant sentence again says `16 named failure modes`.
 2. Run `python3 -m unittest tests.test_kernel_drift`.
 3. Pass condition for the mutant: exit code 1, diagnostic names the stale count `16` and the checker count `19`.
 
@@ -381,7 +381,7 @@ PR 2 adds this test, or an equivalent CI script. The test reads the pull-request
 1. Run the gate check with `--files library/data-eng/in-force/human-gate.md`.
 2. Pass condition for the mutant: exit code 1, diagnostic names `human-gate.md` and `human review required`.
 
-Repeat the mutant with `library/data-eng/in-force/promise.md` and `FIRST-PRINCIPLES.md`. Each run exits 1.
+Repeat the mutant with `library/data-eng/in-force/promise.md` and `docs/FIRST-PRINCIPLES.md`. Each run exits 1.
 
 ### G9 — Suite remains the contract
 
@@ -415,7 +415,7 @@ After G6 is in force, an unattended agent can open a pull request and, after col
 - `library/check_coverage.py`, `environments/templates/check_templates.py`, `environment-binding/binding_prototype.py`, and `rollout/*.py` checker or helper code, when the change adds a failing mutant or repairs a false diagnostic.
 - `tests/run.py` and `.github/workflows/checks.yml`, when the change wires a new checker that already has a mutant.
 - `AGENTS.md` procedure text that restates an existing check command.
-- Count-lock repairs that copy a number from checker output into `FIRST-PRINCIPLES.md` section 3.1, after Dan has approved the count-lock design in PR 1.
+- Count-lock repairs that copy a number from checker output into `docs/FIRST-PRINCIPLES.md` section 3.1, after Dan has approved the count-lock design in PR 1.
 
 Cold review means a second agent or person who did not write the diff. The fixture worker rule in the product build applies here: a failure stays a failure. The author must not rewrite a failing check into a pass.
 
@@ -423,7 +423,7 @@ Cold review means a second agent or person who did not write the diff. The fixtu
 
 Dan, or the named owner in the live builds, reviews every change to these paths before merge:
 
-- `FIRST-PRINCIPLES.md`
+- `docs/FIRST-PRINCIPLES.md`
 - `library/**/in-force/*.md`
 - `library/retired-labels.md`
 - `library/support/conflicts.md`
@@ -470,6 +470,6 @@ Decisions that change later pull requests:
 1. For G2, keep one product evaluation list in `builds/product.md`, or keep two matching lists.
 2. For G6, name the cold reviewer: a second agent, a person, or both.
 3. For G7, pick refuse-to-overwrite or byte-identical rerun for artifacts.
-4. Confirm that PR 1 can edit `FIRST-PRINCIPLES.md` counts and section 13.3 under your review.
+4. Confirm that PR 1 can edit `docs/FIRST-PRINCIPLES.md` counts and section 13.3 under your review.
 
 Until those decisions land, later agents must not start PR 1.

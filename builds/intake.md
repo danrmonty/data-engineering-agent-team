@@ -61,7 +61,7 @@ The interview grants no access, approval, or release. The Coordinator asks one q
 
 The requester can answer, or can say Not sure, Skip, Recommend, Pause, or Resume. The conversation rules, five-line status, Python helper, and catalog coupling are in the [planning interview](../rollout/interview.md).
 
-Select capabilities from [FIRST-PRINCIPLES.md section 4](../FIRST-PRINCIPLES.md#4-capability-layers). The catalog IDs in [buildouts.yaml](../rollout/buildouts.yaml) are the names for those layers.
+Select capabilities from [FIRST-PRINCIPLES.md section 4](../docs/FIRST-PRINCIPLES.md#4-capability-layers). The catalog IDs in [buildouts.yaml](../rollout/buildouts.yaml) are the names for those layers.
 
 If engineering agents are selected, add `environment-binding` to the chain. If administration agents are selected, add `support-runbooks`. Advice from a team does not require an agent package.
 
