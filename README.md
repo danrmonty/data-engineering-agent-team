@@ -6,7 +6,7 @@ For a machine-learning or data-science agent team, use [data-science-agent-team]
 
 The Markdown files define the operating rules. The Python programs check intake plans, use-case coverage, vocabulary, environment records and recorded ticket actions. They do not start agents, submit requests, connect to a warehouse or change access. An external runtime must supply the agents, tools and shared record store (the **blackboard**).
 
-This repository was rebuilt from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md). Use the live [builds](builds/README.md), [skills](skills/README.md), [library](library/README.md), and [planning interview](rollout/interview.md). A later rebuild still starts from FIRST-PRINCIPLES.md. Do not copy files from [archive/](archive/README.md).
+This repository was rebuilt from [FIRST-PRINCIPLES.md](docs/FIRST-PRINCIPLES.md). Use the live [builds](builds/README.md), [skills](skills/README.md), [library](library/README.md), and [planning interview](rollout/interview.md). A later rebuild still starts from docs/FIRST-PRINCIPLES.md. Do not copy files from [archive/](archive/README.md).
 
 ## Plan a deployment
 
@@ -22,7 +22,7 @@ After [setup](#run-the-checks), `python3 -m rollout.deployment` suggests the fir
 
 ## Start with an empty environment
 
-Start with the first customer's decision and the sponsor who can name the owners. See [FIRST-PRINCIPLES.md section 4](FIRST-PRINCIPLES.md#4-capability-layers).
+Start with the first customer's decision and the sponsor who can name the owners. See [FIRST-PRINCIPLES.md section 4](docs/FIRST-PRINCIPLES.md#4-capability-layers).
 Each [capability](rollout/buildouts.yaml) uses intake and scoped evidence. The [Limestone map](skills/cover-use-case.md) is a guideline for features and infrastructure. No service is available by default.
 
 After [setup](#run-the-checks), run `python3 -m rollout.buildouts` for the full list or `python3 -m rollout.buildouts --target freshness-stamps` for one dependency chain.
